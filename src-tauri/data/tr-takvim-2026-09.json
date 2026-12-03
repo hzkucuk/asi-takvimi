@@ -1,0 +1,239 @@
+{
+ "surum": "2026-09",
+ "kaynak_ozet": "Ulusal Çocukluk Dönemi Aşılama Takvimi, 1 Eylül 2026 itibarıyla güncellenmiş sürüm (HSGM aşı kartı 2026)",
+ "kaynak_url": "https://hsgm.saglik.gov.tr/depo/birimler/asi-ile-onlenebilir-hastaliklar-db/dokumanlar/asi_karti_2026.pdf",
+ "asilar": [
+  {
+   "kod": "HEPB",
+   "ad": "Hepatit B",
+   "tam_ad": "Hepatit B Aşısı (Hep-B)",
+   "aciklama": "Karaciğeri etkileyen hepatit B virüsüne karşı korur. Doğumda bir doz yapılır; sonraki dozlar altılı karma aşının içinde verilir.",
+   "kisa_ad": "Hepatit B",
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 0,
+     "yas_metin": "Doğumda"
+    }
+   ]
+  },
+  {
+   "kod": "BCG",
+   "ad": "BCG (Verem)",
+   "tam_ad": "BCG Aşısı (Verem Aşısı)",
+   "aciklama": "Veremin (tüberkülozun) özellikle çocuklarda görülen ağır formlarına karşı korur.",
+   "kisa_ad": "BCG",
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 2,
+     "yas_metin": "2. ay sonu"
+    }
+   ]
+  },
+  {
+   "kod": "KPA",
+   "ad": "Zatürre (Pnömokok)",
+   "tam_ad": "Konjuge Pnömokok Aşısı (KPA)",
+   "aciklama": "Pnömokok bakterisinin yol açtığı zatürre, menenjit ve kulak enfeksiyonu gibi ağır hastalıklara karşı korur.",
+   "kisa_ad": "KPA",
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 2,
+     "yas_metin": "2. ay sonu"
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 4,
+     "yas_metin": "4. ay sonu"
+    },
+    {
+     "doz": 3,
+     "etiket": "Rapel",
+     "yas_ay": 12,
+     "yas_metin": "12. ay sonu"
+    }
+   ]
+  },
+  {
+   "kod": "ALTILI",
+   "ad": "Altılı karma",
+   "tam_ad": "DaBT-İPA-Hib-HepB (Difteri, asellüler boğmaca, tetanos, inaktif polio, Hib, Hepatit B) altılı karma aşı",
+   "aciklama": "Tek iğneyle difteri, boğmaca, tetanos, çocuk felci, Hib (menenjit/zatürre yapan bakteri) ve hepatit B'ye karşı korur.",
+   "kisa_ad": "Altılı karma",
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 2,
+     "yas_metin": "2. ay sonu"
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 4,
+     "yas_metin": "4. ay sonu"
+    },
+    {
+     "doz": 3,
+     "etiket": "3. doz",
+     "yas_ay": 6,
+     "yas_metin": "6. ay sonu"
+    },
+    {
+     "doz": 4,
+     "etiket": "Rapel",
+     "yas_ay": 18,
+     "yas_metin": "18. ay sonu"
+    }
+   ]
+  },
+  {
+   "kod": "OPA",
+   "ad": "Çocuk felci (Oral)",
+   "tam_ad": "Oral Polio Aşısı (OPA)",
+   "aciklama": "Ağızdan damla olarak verilir; çocuk felcine (polio) karşı korur. İğneli polio zaten altılı karma aşının içinde.",
+   "kisa_ad": "OPA",
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 6,
+     "yas_metin": "6. ay sonu"
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 18,
+     "yas_metin": "18. ay sonu"
+    }
+   ]
+  },
+  {
+   "kod": "KKK",
+   "ad": "Kızamık-Kızamıkçık-Kabakulak",
+   "tam_ad": "KKK (Kızamık, Kızamıkçık, Kabakulak) Aşısı",
+   "aciklama": "Kızamık, kızamıkçık ve kabakulak hastalıklarına karşı tek aşıyla korur.",
+   "kisa_ad": "KKK",
+   "dozlar": [
+    {
+     "doz": 0,
+     "etiket": "Ek doz",
+     "yas_ay": 9,
+     "yas_metin": "9. ay sonu"
+    },
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 12,
+     "yas_metin": "12. ay sonu"
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 48,
+     "yas_metin": "48. ay (4 yaş)"
+    }
+   ]
+  },
+  {
+   "kod": "SUCICEGI",
+   "ad": "Su çiçeği",
+   "tam_ad": "Suçiçeği (Varisella) Aşısı",
+   "aciklama": "Su çiçeği hastalığına karşı korur.",
+   "kisa_ad": "Su çiçeği",
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 12,
+     "yas_metin": "12. ay sonu"
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 48,
+     "yas_metin": "48. ay (4 yaş)"
+    }
+   ]
+  },
+  {
+   "kod": "HEPA",
+   "ad": "Hepatit A",
+   "tam_ad": "Hepatit A Aşısı (Hep-A)",
+   "aciklama": "Kirli su ve gıdayla bulaşan, karaciğeri etkileyen sarılık (hepatit A) hastalığına karşı korur.",
+   "kisa_ad": "Hepatit A",
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 18,
+     "yas_metin": "18. ay sonu"
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 24,
+     "yas_metin": "24. ay sonu"
+    }
+   ]
+  },
+  {
+   "kod": "DABTIPA",
+   "ad": "DaBT-İPA (4'lü rapel)",
+   "tam_ad": "DaBT-İPA (Difteri, asellüler boğmaca, tetanos, inaktif polio) Rapel",
+   "aciklama": "Okul öncesi pekiştirme dozu; difteri, boğmaca, tetanos ve çocuk felcine karşı korumayı tazeler.",
+   "kisa_ad": "DaBT-İPA",
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "Rapel",
+     "yas_ay": 48,
+     "yas_metin": "48. ay (4 yaş)"
+    }
+   ]
+  },
+  {
+   "kod": "TD",
+   "ad": "Td (Tetanos-difteri)",
+   "tam_ad": "Td (Erişkin tipi Tetanos-difteri) Aşısı Rapel",
+   "aciklama": "Ergenlik döneminde tetanos ve difteriye karşı koruma tazelenir.",
+   "kisa_ad": "Td",
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "Rapel",
+     "yas_ay": 156,
+     "yas_metin": "13 yaş"
+    }
+   ]
+  }
+ ],
+ "ozel_oneriler": [
+  {
+   "ad": "HPV (Human Papilloma Virüsü)",
+   "not": "GBP'de YOK (2026 kartında yok). Haziran 2025'te Bakan 13 yaş için ücretsiz olacağını açıklamıştı; 2026 başında Bakanlık henüz kapsamda olmadığını bildirmiş (haber kaynaklı, resmi sayfadan doğrulanmadı). Özel olarak yapılıyor; 9-14 yaşta 2 doz, 15+ yaşta 3 doz (genel öneri, doktora danışılmalı)."
+  },
+  {
+   "ad": "Rotavirüs",
+   "not": "GBP'de YOK (kartta yok). Özel olarak ücretli; bebeklik döneminde ağır ishale karşı. Başlangıç yaşı/dozu markaya göre değişir, hekime danışılmalı."
+  },
+  {
+   "ad": "Meningokok (ACWY ve B)",
+   "not": "GBP'de YOK. Özel/ücretli; risk gruplarında ve umre/hac gibi seyahatlerde ACWY zorunlu/önerilir."
+  },
+  {
+   "ad": "Grip (influenza)",
+   "not": "Çocuklar için rutin takvimde yok; risk grubu çocuklara ve 6 ay üstü isteyenlere önerilir (genel bilgi, resmi kaynaktan ayrıca doğrulanmadı)."
+  },
+  {
+   "ad": "Herpes zoster, RSV vb.",
+   "not": "Çocukluk takviminde yok; kapsam dışı."
+  }
+ ]
+}

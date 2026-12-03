@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Yalnızca debug: `tauri android dev` Vite dev sunucusuna bağlanır. Release'e girmez. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+</manifest>

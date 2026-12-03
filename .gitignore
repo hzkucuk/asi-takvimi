@@ -1,0 +1,29 @@
+node_modules
+dist
+src-tauri/target
+src-tauri/gen/schemas
+*.log
+.DS_Store
+
+# 2013 Flex/AIR sürümü: yalnızca yerel başvuru
+legacy/
+
+# Rust derleme çıktıları ve üretilen eklenti dosyaları
+target/
+src-tauri/plugins/*/.tauri/
+src-tauri/plugins/*/target/
+
+# İmza: anahtar depo dışında; yolu/parolası hiçbir zaman depoya girmez
+*.jks
+*.keystore
+*.p12
+*.p8
+*.mobileprovision
+keystore.properties
+key.properties
+
+# Yerel ortam
+.env
+.env.*
+.vscode/
+.idea/

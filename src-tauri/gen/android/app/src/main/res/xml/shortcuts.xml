@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Statik kısayollar. Her ikisi de yalnızca uygulamayı açar: veritabanına yazmaz.
+     "Aşı kaydet": Bugün ekranına götürür, çocuk/aşı orada seçilir. "Sıradaki aşı": Bugün ekranı. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="kaydet"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_kaydet_short"
+        android:shortcutLongLabel="@string/shortcut_kaydet_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="asitakvimi://kaydet"
+            android:targetPackage="com.zafersoftware.asitakvimi"
+            android:targetClass="com.zafersoftware.asitakvimi.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="siradaki"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_siradaki_short"
+        android:shortcutLongLabel="@string/shortcut_siradaki_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="asitakvimi://siradaki"
+            android:targetPackage="com.zafersoftware.asitakvimi"
+            android:targetClass="com.zafersoftware.asitakvimi.MainActivity" />
+    </shortcut>
+</shortcuts>

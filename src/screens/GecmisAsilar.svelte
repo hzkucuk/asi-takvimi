@@ -1,0 +1,104 @@
+<script lang="ts">
+  import { api, errorMessage } from "../lib/api";
+  import { app, childById, dosesOf, refresh } from "../lib/state.svelte";
+  import { formatShort } from "../lib/date";
+  import { groupDoses, isPending } from "../lib/schedule";
+  import { replace } from "../lib/router.svelte";
+  import BackButton from "../components/BackButton.svelte";
+
+  interface Props { childId: number }
+  let { childId }: Props = $props();
+
+  const child = $derived(childById(childId));
+  // Geçmişte kalmış, henüz işaretlenmemiş dozlar
+  const past = $derived(dosesOf(childId).filter((d) => isPending(d) && d.due_date <= app.today));
+  const groups = $derived(groupDoses(past, app.index));
+  let off = $state<Record<number, boolean>>({});
+  let busy = $state(false);
+  let error = $state("");
+
+  const total = $derived(past.length);
+  const on = $derived(past.filter((d) => !off[d.id]).length);
+
+  function next() {
+    replace(!app.onboardingDone ? `/izin/${childId}` : `/cocuk/${childId}`);
+  }
+
+  async function save() {
+    if (busy) return;
+    busy = true;
+    error = "";
+    try {
+      const ids = past.filter((d) => !off[d.id]).map((d) => d.id);
+      if (ids.length > 0) await api.bulkMarkDoses(ids, "done");
+      await refresh();
+      next();
+    } catch (e) {
+      error = errorMessage(e);
+    } finally {
+      busy = false;
+    }
+  }
+</script>
+
+<main class="screen">
+  <header>
+    <div class="top">
+      <BackButton fallback="/cocuk-ekle" />
+      <span class="step">Adım 2 / 2</span>
+    </div>
+    <h1>Bugüne kadarki aşılar yapıldı mı?</h1>
+    <p>{child?.name} için hepsini yapıldı saydık. Yapılmayanların işaretini kaldırmanız yeterli.</p>
+  </header>
+
+  <div class="list">
+    {#if groups.length === 0}
+      <p class="note">Bu çocuk için geçmişte kalan aşı yok.</p>
+    {/if}
+    {#each groups as g (g.key)}
+      <section class="card">
+        <div class="gh">
+          <h2>{g.title}</h2>
+          <span>{formatShort(g.date)}</span>
+        </div>
+        {#each g.doses as d (d.id)}
+          <label class="item">
+            <input type="checkbox" class="check" checked={!off[d.id]} onchange={() => (off[d.id] = !off[d.id])} />
+            <span class="t">
+              <b>{d.vaccine_name}</b>
+              <span>{d.dose_label}</span>
+            </span>
+          </label>
+        {/each}
+      </section>
+    {/each}
+    <p class="note">Emin değilseniz aşı kartına ya da e-Nabız'daki aşı listesine bakabilirsiniz. Sonradan da değiştirebilirsiniz.</p>
+  </div>
+
+  <div class="foot">
+    <span class="sum" aria-live="polite">{on} / {total} doz yapıldı olarak kaydedilecek</span>
+    {#if error}<p class="err" role="alert">{error}</p>{/if}
+    <button type="button" class="btn" disabled={busy} onclick={save}>Kaydet</button>
+  </div>
+</main>
+
+<style>
+  .screen { padding-top: var(--top); }
+  header { display: flex; flex-direction: column; gap: 10px; padding: 0 calc(24px + env(safe-area-inset-right, 0px)) 16px calc(24px + env(safe-area-inset-left, 0px)); }
+  .top { display: flex; align-items: center; gap: 12px; }
+  .step { font-size: 14px; color: var(--text-2); font-weight: 500; }
+  h1 { font-weight: 800; font-size: 24px; line-height: 1.25; letter-spacing: -0.4px; }
+  header p { font-size: 15px; line-height: 1.45; color: var(--text-2); }
+  .list { flex: 1; min-height: 0; overflow-y: auto; padding: 0 calc(24px + env(safe-area-inset-right, 0px)) 16px calc(24px + env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 14px; }
+  section { padding: 6px 16px; }
+  .gh { display: flex; justify-content: space-between; align-items: center; padding: 10px 0 6px; }
+  h2 { font-weight: 700; font-size: 15px; }
+  .gh span { font-size: 13px; color: var(--text-2); }
+  .item { display: flex; align-items: center; gap: 12px; min-height: 48px; border-top: 1px solid var(--line-soft); cursor: pointer; }
+  .t { display: flex; flex-direction: column; gap: 2px; }
+  .t b { font-size: 15px; font-weight: 600; }
+  .t span { font-size: 13px; color: var(--text-2); }
+  .note { font-size: 13px; line-height: 1.45; color: var(--text-2); }
+  .foot { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; padding-left: calc(24px + env(safe-area-inset-left, 0px)); padding-right: calc(24px + env(safe-area-inset-right, 0px)); }
+  .sum { font-size: 14px; color: var(--text-2); text-align: center; }
+</style>

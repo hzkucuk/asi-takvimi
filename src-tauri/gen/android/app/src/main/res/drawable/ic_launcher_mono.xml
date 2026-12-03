@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 13+ temalı simge: yalnızca alfa kullanılır. Takvim çerçevesi + halkalar + onay. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="1024" android:viewportHeight="1024">
+  <path android:strokeColor="#FF000000" android:strokeWidth="40" android:pathData="M366,338h292a44,44 0 0 1 44,44v272a44,44 0 0 1 -44,44h-292a44,44 0 0 1 -44,-44v-272a44,44 0 0 1 44,-44z"/>
+  <path android:fillColor="#FF000000" android:pathData="M322,382a44,44 0 0 1 44,-44h292a44,44 0 0 1 44,44v48h-380z"/>
+  <path android:fillColor="#FF000000" android:pathData="M414,270a22,22 0 0 1 22,22v60a22,22 0 0 1 -44,0v-60a22,22 0 0 1 22,-22z"/>
+  <path android:fillColor="#FF000000" android:pathData="M610,270a22,22 0 0 1 22,22v60a22,22 0 0 1 -44,0v-60a22,22 0 0 1 22,-22z"/>
+  <path android:strokeColor="#FF000000" android:strokeWidth="58" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M418,578L488,646L610,520"/>
+</vector>

@@ -1,0 +1,15 @@
+[package]
+name = "tauri-plugin-asi-share"
+version = "0.1.0"
+description = "Sistem paylasim menusu (Android ACTION_SEND chooser, iOS UIActivityViewController)"
+authors = ["Zafer Software"]
+edition = "2021"
+rust-version = "1.77"
+links = "tauri-plugin-asi-share"
+
+[dependencies]
+tauri = { version = "2", default-features = false }
+serde_json = "1"
+
+[build-dependencies]
+tauri-plugin = { version = "2", features = ["build"] }

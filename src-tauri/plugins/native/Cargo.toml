@@ -1,0 +1,15 @@
+[package]
+name = "tauri-plugin-asi-native"
+version = "0.1.0"
+description = "iOS AlarmKit alarmi ve takvime ekle (Android ACTION_INSERT, iOS EventKitUI)"
+authors = ["Zafer Software"]
+edition = "2021"
+rust-version = "1.77"
+links = "tauri-plugin-asi-native"
+
+[dependencies]
+tauri = { version = "2", default-features = false }
+serde_json = "1"
+
+[build-dependencies]
+tauri-plugin = { version = "2", features = ["build"] }

@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">"Aşı Takvimi"</string>
+    <string name="main_activity_title">"Aşı Takvimi"</string>
+    <string name="shortcut_kaydet_short">Aşı kaydet</string>
+    <string name="shortcut_kaydet_long">Aşı kaydet</string>
+    <string name="shortcut_siradaki_short">Sıradaki aşı</string>
+    <string name="shortcut_siradaki_long">Sıradaki aşı</string>
+</resources>

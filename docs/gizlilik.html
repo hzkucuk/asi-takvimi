@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aşı Takvimi Gizlilik Politikası</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sakin, açık, güven veren; bir ebeveynin tek oturuşta okuyacağı kurallar belgesi.
+   IDEA: uygulamanın kendi aşı karnesi — beyaz kâğıt, yeşil-mavi şerit, sade tablo.
+   PICTURE: uygulama simgesi + "veriniz telefonunuzda kalır" özet şeridi; dört kısa gerçek.
+   COLOUR and TYPE: uygulamanın #0F6B5C'si baskın, açık nane destek, turuncu yalnızca uyarıda; Manrope başlık, Inter metin.
+   LAYOUT: tek sütun belge, en fazla 760px; üstte özet kartları, altta numarasız başlıklı bölümler, sonda İngilizce özet. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#F4F7F6,#0E1513);--paper:light-dark(#FFFFFF,#16201D);--ink:light-dark(#13221F,#E7EFEC);
+  --ink2:light-dark(#4A5A56,#A9BAB5);--pri:light-dark(#0F6B5C,#5CC2AC);--soft:light-dark(#E2EFEC,#1D332D);
+  --line:light-dark(#DCE5E2,#26332F);--warnbg:light-dark(#FFF4EB,#2A1D14);--warnline:light-dark(#F6D2B4,#5A3A22);--warn:light-dark(#9A3412,#F2B48A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.top{background:var(--pri);color:#fff}
+.top .in,.doc{max-width:760px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.brand svg{width:64px;height:64px;border-radius:16px;flex:none;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.brand b{font:800 18px/1.2 Manrope,sans-serif;display:block}
+.brand span{font-size:14px;opacity:.85}
+h1{font:800 clamp(32px,5vw,46px)/1.08 Manrope,sans-serif;margin:0 0 14px;text-wrap:balance}
+.lead{font-size:18px;max-width:60ch;margin:0;opacity:.95}
+.meta{margin-top:18px;font-size:14px;opacity:.85}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:-36px auto 0;max-width:760px;padding:0 max(5vw,16px);position:relative}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 8px 24px rgba(15,60,52,.08)}
+.fact b{font:700 16px/1.3 Manrope,sans-serif;display:block;margin-bottom:4px;color:var(--pri)}
+.fact p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.5}
+.toc{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;margin:28px 0 8px}
+.toc a{color:var(--pri);text-decoration:none;border-bottom:1px solid transparent}
+.toc a:hover,.toc a:focus-visible{border-bottom-color:currentColor}
+h2{font:700 22px/1.25 Manrope,sans-serif;margin:40px 0 10px;scroll-margin-top:16px}
+h3{font:700 17px/1.3 Manrope,sans-serif;margin:22px 0 6px}
+p,li{max-width:68ch}
+ul{padding-left:1.2em;margin:8px 0}li{margin:4px 0}
+a{color:var(--pri)}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px;margin:12px 0}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-top:1px solid var(--line)}
+th{background:var(--soft);font-weight:600;border-top:0}
+.note{background:var(--warnbg);border:1px solid var(--warnline);color:var(--warn);border-radius:14px;padding:14px 16px;margin:16px 0}
+.note p{margin:0;color:inherit}
+.en{border-top:1px solid var(--line);margin-top:48px;padding-top:8px}
+footer{color:var(--ink2);font-size:14px;margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(8em + 14px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top">
+  <div class="in">
+    <div class="brand">
+      <svg viewBox="0 0 1024 1024" role="img" aria-label="Aşı Takvimi simgesi">
+        <defs><linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#15876F"/><stop offset="1" stop-color="#0B4A40"/></linearGradient><clipPath id="cd"><rect x="302" y="318" width="420" height="400" rx="64"/></clipPath></defs>
+        <rect width="1024" height="1024" fill="url(#bg)"/>
+        <rect x="302" y="318" width="420" height="400" rx="64" fill="#fff"/>
+        <rect x="302" y="318" width="420" height="112" fill="#CDEBE3" clip-path="url(#cd)"/>
+        <rect x="392" y="270" width="44" height="104" rx="22" fill="#fff"/><rect x="588" y="270" width="44" height="104" rx="22" fill="#fff"/>
+        <rect x="402" y="282" width="24" height="84" rx="12" fill="#0F6B5C"/><rect x="598" y="282" width="24" height="84" rx="12" fill="#0F6B5C"/>
+        <polyline points="418,578 488,646 610,520" fill="none" stroke="#0F6B5C" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div><b>Aşı Takvimi</b><span>Zafer Software · Android ve iOS</span></div>
+    </div>
+    <h1>Gizlilik Politikası</h1>
+    <p class="lead">Çocuğunuzun aşı bilgileri yalnızca sizin telefonunuzda kalır. Uygulamanın sunucusu, hesabı, reklamı ve analitiği yoktur; geliştiriciye hiçbir veri gelmez.</p>
+    <p class="meta">Yürürlük tarihi: 3 Aralık 2026 · Uygulama sürümü 2.0</p>
+  </div>
+</header>
+
+<section class="facts" aria-label="Özet">
+  <div class="fact"><b>Telefonda kalır</b><p>Girdiğiniz her şey cihazdaki uygulama veritabanında saklanır. Hiçbir yere gönderilmez.</p></div>
+  <div class="fact"><b>İnternet yok</b><p>Uygulama internete bağlanmaz; Android sürümü internet izni bile istemez.</p></div>
+  <div class="fact"><b>Reklam ve izleme yok</b><p>Ücretsizdir. Reklam, analitik, çökme raporlama ya da izleme kitaplığı içermez.</p></div>
+  <div class="fact"><b>Paylaşım sizin elinizde</b><p>Rapor ya da yedek ancak siz bir düğmeye bastığınızda, sizin seçtiğiniz yere gider.</p></div>
+</section>
+
+<main class="band doc">
+  <nav class="toc" aria-label="Bölümler">
+    <a href="#veriler">Hangi bilgiler</a><a href="#izinler">İzinler</a><a href="#yedek">Yedekleme</a><a href="#paylasim">Paylaşım</a><a href="#asistan">Sesli asistan</a><a href="#cocuklar">Çocuklar</a><a href="#silme">Silme</a><a href="#saglik">Sağlık uyarısı</a><a href="#iletisim">İletişim</a><a href="#english">English</a>
+  </nav>
+
+  <h2 id="veriler">Uygulama hangi bilgileri tutar?</h2>
+  <p>Yalnızca sizin uygulamaya yazdığınız bilgileri tutar. Bunların tamamı telefonunuzdaki uygulama veritabanında saklanır; geliştirici bu bilgileri göremez, alamaz ve işlemez.</p>
+  <table class="stack">
+    <thead><tr><th>Bilgi</th><th>Ne için</th></tr></thead>
+    <tbody>
+      <tr><td>Çocuğun adı, doğum tarihi, isteğe bağlı cinsiyeti ve kart rengi</td><td>Sağlık Bakanlığı aşı takvimine göre doz tarihlerini hesaplamak</td></tr>
+      <tr><td>Aşı kayıtları: yapıldığı ya da ertelendiği tarih, isteğe bağlı yer, seri/lot numarası ve not</td><td>Takibi ve raporu oluşturmak</td></tr>
+      <tr><td>Doktor ve aile hekimi kişileri: ad, görev, isteğe bağlı telefon, e-posta, not</td><td>Doktoru aramak, mesaj göndermek, raporu paylaşmak</td></tr>
+      <tr><td>Ayarlar: hatırlatma günü ve saati, tema, içerik gizleme, alarm</td><td>Uygulamanın sizin tercihinize göre çalışması</td></tr>
+    </tbody>
+  </table>
+  <p>Uygulama konum, rehber, fotoğraf, mikrofon, cihaz kimliği ya da reklam kimliği toplamaz. Hesap açma ya da oturum açma yoktur.</p>
+
+  <h2 id="izinler">İstenen izinler</h2>
+  <ul>
+    <li><strong>Bildirim:</strong> aşı günü yaklaşınca ve aşı geciktiğinde hatırlatmak için. İzni ilk çocuğu ekledikten sonra sorarız; vermezseniz uygulama hatırlatma olmadan çalışır.</li>
+    <li><strong>Android, açılışta başlatma ve uyanık tutma</strong> (<em>RECEIVE_BOOT_COMPLETED</em>, <em>WAKE_LOCK</em>): telefon yeniden başladığında hatırlatmaların kaybolmaması için.</li>
+    <li><strong>iPhone, alarm</strong> (iOS 26 ve sonrası, isteğe bağlı, varsayılan kapalı): aşı günü sabahı sessiz modda da duyulan bir alarm kurmak için.</li>
+    <li><strong>Takvime ekleme:</strong> izin istemez. Telefonunuzun takvim ekranı açılır; etkinliği siz onaylarsanız eklenir. Uygulama takviminizi okumaz.</li>
+    <li><strong>Dosya seçimi:</strong> yalnızca yedek kaydederken ya da geri yüklerken, sizin seçtiğiniz dosya için.</li>
+  </ul>
+  <p>Kilit ekranında bildirim ve alarm metinleri çocuğun adını ve aşının adını gösterebilir. Ayarlar'daki <em>Bildirimlerde içeriği gizle</em> seçeneği açıkken bu metinler genel bir ifadeyle değiştirilir ve çocuk adlı ana ekran kısayolları kaldırılır.</p>
+
+  <h2 id="yedek">Yedekleme</h2>
+  <p>Telefonun otomatik bulut ya da bilgisayar yedeği bu uygulamanın verilerini almaz. Veriler yalnızca sizin elle aldığınız yedekle taşınır:</p>
+  <ul>
+    <li>Yedek dosyası, sizin belirlediğiniz parolayla şifrelenir (Argon2id ile türetilen anahtar, XChaCha20-Poly1305 şifreleme). Parolasız yedek alınamaz.</li>
+    <li>Dosya, sizin seçtiğiniz yere kaydedilir ya da paylaşılır (örneğin kendi bulut sürücünüz). Oradaki saklama o hizmetin kurallarına tabidir.</li>
+    <li>Parola geliştiricide yoktur ve kurtarılamaz. Parolayı unutursanız yedek açılamaz.</li>
+  </ul>
+
+  <h2 id="paylasim">Rapor paylaşma ve doktorla iletişim</h2>
+  <p>Aşı raporu ya da doktora mesaj yalnızca siz istediğinizde oluşturulur. Gönderme seçenekleri telefonunuzdaki uygulamaları açar: WhatsApp, e-posta, SMS, telefon ya da sistemin paylaşım menüsü. Gönderdiğiniz anda bilgi o uygulamaya ve alıcıya ulaşır; bundan sonrası seçtiğiniz uygulamanın gizlilik politikasına tabidir. Rapor çocuğunuzun sağlık bilgilerini içerir; yalnızca güvendiğiniz kişilerle paylaşın. Doktorun telefon ve e-postası rapora eklenmez.</p>
+
+  <h2 id="asistan">Sesli asistan ve kısayollar</h2>
+  <ul>
+    <li><strong>Siri ve Kestirmeler (iPhone):</strong> "sıradaki aşı" ve "aşı kaydet" komutlarını kullanırsanız söyledikleriniz Apple tarafından işlenir. Uygulama asistana yalnızca çocuk adını ve sıradaki aşı bilgisini verir. Telefon kilitliyken bu bilgiyi söylemez. Sesle kayıt doğrudan yapılmaz; uygulama açılır ve siz onaylarsınız.</li>
+    <li><strong>Android kısayolları:</strong> ana ekran simgesine uzun basınca çocuk adlarıyla kısayollar görünür. Bunlar telefonunuzda kalır; içerik gizleme açıkken gösterilmez.</li>
+    <li>Google Asistan ya da Gemini gibi bir asistanı kendiniz kullanırsanız, söyledikleriniz o hizmetin sağlayıcısına iletilir.</li>
+  </ul>
+
+  <h2 id="cocuklar">Çocukların gizliliği</h2>
+  <p>Aşı Takvimi ebeveynler ve vasiler içindir; çocukların kendisinin kullanması için tasarlanmamıştır. Uygulama çocuklardan ya da herhangi bir kullanıcıdan bilgi toplamaz ve geliştiriciye bilgi aktarmaz.</p>
+
+  <h2 id="silme">Saklama ve silme</h2>
+  <p>Bilgiler siz silene kadar telefonunuzda kalır. Bir çocuğu sildiğinizde ona ait bütün aşı kayıtları da silinir. Uygulamayı kaldırdığınızda bütün veriler telefondan silinir. Aldığınız yedek dosyalarını siz silersiniz. Geliştiricinin elinde silinecek bir veri yoktur.</p>
+  <p>Kişisel verileriniz geliştiriciye aktarılmadığı için 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamındaki başvurularınızda geliştiricinin size sunabileceği ya da silebileceği bir kayıt bulunmaz. Sorularınız için aşağıdaki adresten yazabilirsiniz.</p>
+
+  <h2 id="saglik">Sağlık uyarısı</h2>
+  <div class="note"><p>Aşı Takvimi bir hatırlatma ve kayıt aracıdır; tıbbi tavsiye vermez ve resmi belge değildir. Takvim, T.C. Sağlık Bakanlığı Halk Sağlığı Genel Müdürlüğü'nün 1 Eylül 2026 tarihli Ulusal Çocukluk Dönemi Aşılama Takvimi'ne dayanır. Çocuğunuzun aşıları için aile hekiminize danışın; resmi kayıt e-Nabız'dadır.</p></div>
+
+  <h2 id="degisiklik">Bu politikadaki değişiklikler</h2>
+  <p>Politika değişirse yeni metin bu sayfada yayımlanır ve yürürlük tarihi güncellenir. Uygulama bir gün veri toplamaya başlayacak olursa, bu değişiklik uygulamada açıkça duyurulur ve sizden onay istenir.</p>
+
+  <h2 id="iletisim">İletişim</h2>
+  <p>Zafer Software<br>E-posta: <a href="mailto:hzkucuk@zaferbilgisayar.com">hzkucuk@zaferbilgisayar.com</a></p>
+
+  <section class="en" id="english" lang="en">
+    <h2>Privacy summary in English</h2>
+    <p>Aşı Takvimi (Vaccine Calendar) is a free, ad-free app that helps parents in Türkiye track their children's vaccinations according to the Ministry of Health schedule.</p>
+    <ul>
+      <li>All data you enter (child name, birth date, vaccination records, doctor contacts, settings) is stored only on your device. The developer receives no data. There are no accounts, servers, ads, analytics or tracking SDKs. The Android release does not request the Internet permission.</li>
+      <li>Device cloud/computer backups exclude the app's data. Manual backups are encrypted with a password you choose (Argon2id + XChaCha20-Poly1305) and saved only where you choose.</li>
+      <li>Reports and messages are sent only when you tap a button, through apps you choose (WhatsApp, email, SMS, share sheet); those apps' policies then apply.</li>
+      <li>If you use Siri, Shortcuts or another voice assistant, your requests are processed by that provider. The app only exposes the child's name and next vaccine, never on a locked device, and never records a vaccine without your confirmation.</li>
+      <li>Permissions: notifications (reminders), boot/wake lock on Android (to restore reminders), optional AlarmKit alarms on iOS 26+. Adding to your calendar uses the system editor and needs no calendar access.</li>
+      <li>Delete data by deleting a child or uninstalling the app. Not medical advice. Contact: hzkucuk@zaferbilgisayar.com</li>
+    </ul>
+  </section>
+
+  <footer>© 2026 Zafer Software · Aşı Takvimi 2.0 · Bu sayfa uygulamanın Google Play ve App Store gizlilik politikasıdır.</footer>
+</main>
+</body>
+</html>

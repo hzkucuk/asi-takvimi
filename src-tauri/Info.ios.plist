@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>tr</string>
+	<key>CFBundleDisplayName</key>
+	<string>Aşı Takvimi</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.zafersoftware.asitakvimi</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>asitakvimi</string>
+			</array>
+		</dict>
+	</array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSAlarmKitUsageDescription</key>
+	<string>Aşı günü sabahı, telefon sessizdeyken de duyulan bir alarm kurmak için.</string>
+	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+	<string>Aşı gününü takviminize yalnızca siz onayladığınızda eklemek için. Uygulama takviminizi okumaz.</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+</dict>
+</plist>
