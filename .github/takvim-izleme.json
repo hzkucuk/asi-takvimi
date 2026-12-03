@@ -1,0 +1,12 @@
+{
+  "aciklama": "Sağlık Bakanlığı aşı takvimi kaynaklarının son incelenen hali. Değişiklik açılan konu incelenip uygulamadaki takvim (src-tauri/data/) güncellendikten sonra bu dosya da güncellenir.",
+  "son_inceleme": "2026-12-03",
+  "uygulamadaki_takvim": "src-tauri/data/tr-takvim-2026-09.json",
+  "sayfa": "https://asi.saglik.gov.tr/bagisiklama-programi-ve-asi-takvimi/asi-takvimi.html",
+  "sayfadaki_pdfler": [
+    "https://hsgm.saglik.gov.tr/depo/birimler/asi-ile-onlenebilir-hastaliklar-db/dokumanlar/asi_karti_2026.pdf"
+  ],
+  "pdf_parmak_izleri": {
+    "https://hsgm.saglik.gov.tr/depo/birimler/asi-ile-onlenebilir-hastaliklar-db/dokumanlar/asi_karti_2026.pdf": "b743182542c142c7b7683b5ba435b9f8a98d09273faeb45d5261339338e4460a"
+  }
+}

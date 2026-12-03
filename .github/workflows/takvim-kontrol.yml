@@ -1,0 +1,25 @@
+name: Aşı takvimi değişiklik kontrolü
+
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Her pazartesi 09:17 (Türkiye)
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: takvim-kontrol
+  cancel-in-progress: false
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bakanlık kaynaklarını kayıtlı halle karşılaştır
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/takvim-kontrol.sh
