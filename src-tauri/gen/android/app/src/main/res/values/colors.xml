@@ -7,4 +7,6 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <!-- Gözbebeği: açılış zemini (simge ve karşılama ile aynı kobalt) -->
+    <color name="asi_kobalt">#FF0B1E66</color>
 </resources>

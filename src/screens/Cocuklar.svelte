@@ -1,8 +1,8 @@
 <script lang="ts">
   import { app, dosesOf } from "../lib/state.svelte";
   import { ageText, formatLong } from "../lib/date";
-  import { progress } from "../lib/schedule";
-  import Avatar from "../components/Avatar.svelte";
+  import { groupDoses, progress, ringSegs } from "../lib/schedule";
+  import Nazar from "../components/Nazar.svelte";
   import BottomNav from "../components/BottomNav.svelte";
   import Icon from "../components/Icon.svelte";
 </script>
@@ -25,7 +25,7 @@
           {@const p = progress(dosesOf(c.id), app.today)}
           <li>
             <a href="#/cocuk/{c.id}">
-              <Avatar name={c.name} color={c.color} size={48} />
+              <Nazar size={64} tone={c.color} segs={ringSegs(groupDoses(dosesOf(c.id), app.index), app.today)} />
               <span class="t">
                 <b>{c.name}</b>
                 <span>{ageText(c.birth_date, app.today)} · {formatLong(c.birth_date)}</span>

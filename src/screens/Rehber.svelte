@@ -12,7 +12,6 @@
   const ozelHref = $derived(
     app.children.length === 1 ? `#/cocuk/${app.children[0].id}/ozel` : app.children.length > 1 ? "#/ozel" : null,
   );
-  const upper = (s: string) => s.toLocaleUpperCase("tr-TR");
 </script>
 
 <main class="screen">
@@ -26,7 +25,7 @@
   </header>
 
   <div class="list">
-    <span class="eyebrow" aria-live="polite">{upper(`Ulusal takvim · ${list.length} aşı`)}</span>
+    <h2 class="subh" aria-live="polite">Ulusal takvim · {list.length} aşı</h2>
     {#each list as v (v.kod)}
       <a class="v" href="#/asi/{encodeURIComponent(v.kod)}">
         <span class="code">{v.kisa_ad}</span>
@@ -41,7 +40,7 @@
     {/each}
 
     {#if !needle}
-      <span class="eyebrow sec">{upper("Program dışı (özel) aşılar")}</span>
+      <h2 class="subh sec">Program dışı (özel) aşılar</h2>
       {#if ozelHref}
         <a class="v col" href={ozelHref}>
           <b>Rotavirüs, meningokok, grip, HPV</b>

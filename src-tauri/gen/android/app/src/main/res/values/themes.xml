@@ -1,6 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Theme.asi_takvimi" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <!-- Customize your theme here. -->
+        <!-- Açılışta WebView yüklenene dek beyaz parlama yerine kobalt zemin. -->
+        <item name="android:windowBackground">@color/asi_kobalt</item>
     </style>
 </resources>

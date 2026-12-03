@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Catalog, Dose } from "./api";
-import { buildIndex, doseListText, groupDoses, isOverdue, progress, sameVisit, shortName, visitGroups } from "./schedule";
+import { buildIndex, doseListText, groupDoses, isOverdue, progress, ringSegs, sameVisit, shortName, visitGroups } from "./schedule";
 
 const cat: Catalog = {
   surum: "2026-09", kaynak_ozet: "", kaynak_url: "", ozel_oneriler: [],
@@ -85,5 +85,18 @@ describe("sameVisit / visitGroups / metin", () => {
     const b = dose({ vaccine_code: "OZEL", vaccine_name: "Grip", dose_label: "Rapel", is_custom: true });
     expect(shortName(idx, a)).toBe("KKK");
     expect(doseListText(idx, [a, b])).toBe("KKK ek doz, Grip rapel");
+  });
+});
+
+describe("ringSegs", () => {
+  it("dönemleri yapıldı / gecikti / sıradaki / plan olarak işaretler, özel aşıyı almaz", () => {
+    const list = [
+      dose({ vaccine_code: "HEPB", dose_label: "1. doz", due_date: "2026-03-14", status: "done" }),
+      dose({ dose_label: "Ek doz", due_date: "2026-11-14" }),
+      dose({ dose_label: "1. doz", due_date: "2027-03-14" }),
+      dose({ vaccine_code: "OZEL", vaccine_name: "Grip", is_custom: true, due_date: "2026-12-21" }),
+    ];
+    expect(ringSegs(groupDoses(list, idx), "2026-12-03")).toEqual(["done", "late", "next"]);
+    expect(ringSegs(groupDoses(list, idx), "2026-11-01")).toEqual(["done", "next", "plan"]);
   });
 });

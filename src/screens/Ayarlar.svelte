@@ -49,7 +49,7 @@
     {/if}
 
     <section aria-labelledby="s1">
-      <h2 id="s1">HATIRLATMA VE VERİ</h2>
+      <h2 id="s1">Hatırlatma ve veri</h2>
       <div class="card list">
         <a class="row" href="#/ayarlar/bildirim">
           <span class="t"><b>Bildirimler</b><span>{notifSub}</span></span>
@@ -67,7 +67,7 @@
     </section>
 
     <section aria-labelledby="s2">
-      <h2 id="s2">GİZLİLİK</h2>
+      <h2 id="s2">Gizlilik</h2>
       <div class="card list">
         <label class="row">
           <span class="t"><b>Bildirimde içeriği gizle</b><span>Kilit ekranında yalnızca "Aşı hatırlatması"</span></span>
@@ -83,7 +83,7 @@
     </section>
 
     <section aria-labelledby="s3">
-      <h2 id="s3">GÖRÜNÜM</h2>
+      <h2 id="s3">Görünüm</h2>
       <div class="seg themes" role="radiogroup" aria-label="Tema">
         {#each THEMES as t (t.id)}
           <button type="button" role="radio" aria-checked={theme === t.id} class:on={theme === t.id} onclick={() => change("theme", t.id)}>{t.label}</button>
@@ -92,7 +92,7 @@
     </section>
 
     <section aria-labelledby="s4">
-      <h2 id="s4">HAKKINDA</h2>
+      <h2 id="s4">Hakkında</h2>
       <div class="card list">
         <div class="row plain"><span>Aşı takvimi sürümü</span><span class="v">{app.catalog ? formatMonthYear(app.catalog.surum) : "-"}</span></div>
         {#if app.catalog}
@@ -111,7 +111,7 @@
   .scroll { gap: 18px; }
   h1 { font-weight: 800; font-size: 28px; letter-spacing: -0.5px; }
   section { display: flex; flex-direction: column; gap: 8px; }
-  h2 { margin: 0 4px; font-family: var(--font-body); font-size: 13px; font-weight: 600; color: var(--text-2); letter-spacing: 0.3px; }
+  h2 { margin: 0 4px; font-family: var(--font-head); font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
   .list { padding: 0 16px; }
   .row > :global(svg) { color: var(--icon-muted); flex-shrink: 0; }
   .t { display: flex; flex-direction: column; }

@@ -127,7 +127,7 @@
       </div>
       <label class="show"><input type="checkbox" class="check" bind:checked={show} /> Parolayı göster</label>
       <div class="meter">
-        <div class="track"><div class="fill" class:warn={strength.warn} style:width="{pw ? strength.w : 0}%"></div></div>
+        <div class="track"><div class="fill" class:warn={strength.warn} style:transform="scaleX({pw ? strength.w / 100 : 0})"></div></div>
         <span class="hint" aria-live="polite">Parola gücü: {pw ? strength.t : "-"}</span>
       </div>
       <p class="hint">Dosya bu parolayla şifrelenir. Parolayı unutursanız yedek açılamaz; bir yere not edin.</p>
@@ -179,9 +179,9 @@
   .show { display: flex; align-items: center; gap: 10px; font-size: 14px; min-height: 44px; }
   .meter { display: flex; flex-direction: column; gap: 6px; }
   .track { height: 6px; border-radius: 3px; background: var(--track); overflow: hidden; }
-  .fill { height: 6px; background: var(--primary-solid); transition: width 0.2s; }
+  .fill { height: 6px; width: 100%; transform-origin: left center; background: var(--primary-solid); transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1); }
   .fill.warn { background: var(--amber); }
-  .big { height: 54px; font-family: var(--font-head); font-size: 16px; font-weight: 700; border-radius: 14px; }
+  .big { height: 54px; font-family: var(--font-head); font-size: 16px; font-weight: 700; border-radius: 999px; }
   .foot2 { margin-top: auto; font-size: 12px; line-height: 1.5; color: var(--text-2); text-align: center; }
   .mbtns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
   .mbtns .btn { height: auto; min-height: 50px; padding: 8px; font-size: 15px; }

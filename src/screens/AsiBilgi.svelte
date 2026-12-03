@@ -18,7 +18,6 @@
   const child = $derived(app.children.find((c) => c.id === childId));
   const doses = $derived(childId === null ? [] : dosesOf(childId).filter((d) => d.vaccine_code === kod));
   const nextDose = $derived(doses.find(isPending));
-  const upper = (s: string) => s.toLocaleUpperCase("tr-TR");
 </script>
 
 <main class="screen">
@@ -29,8 +28,8 @@
       <p class="none">Bu aşı rehberde bulunamadı.</p>
     {:else}
       <div class="top">
-        <span class="badge">Ulusal takvimde · ücretsiz</span>
         <h1>{vaccine.ad}</h1>
+        <span class="badge">Ulusal takvimde · ücretsiz</span>
         <p class="full">{vaccine.tam_ad}</p>
         <p class="lead">{vaccine.aciklama}</p>
       </div>
@@ -49,7 +48,7 @@
             {#each doses as d (d.id)}
               {@const meta = app.index.doses.get(`${kod}|${d.dose_label}`)}
               <div class="dz" class:next={nextDose?.id === d.id}>
-                <span class="lbl" class:nx={nextDose?.id === d.id}>{upper(d.dose_label)}</span>
+                <span class="lbl" class:nx={nextDose?.id === d.id}>{d.dose_label}</span>
                 <b>{meta?.yasMetin ?? ""}</b>
                 <span class="dt">
                   {#if d.status === "done"}Yapıldı{:else if d.status === "skipped"}Yapılmayacak
@@ -63,7 +62,7 @@
           {:else}
             {#each vaccine.dozlar as d (d.etiket)}
               <div class="dz">
-                <span class="lbl">{upper(d.etiket)}</span>
+                <span class="lbl">{d.etiket}</span>
                 <b>{d.yas_metin}</b>
               </div>
             {/each}
@@ -103,7 +102,7 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
   .dz { border: 1px solid var(--line); border-radius: 14px; padding: 12px 10px; display: flex; flex-direction: column; gap: 4px; }
   .dz.next { border: 1.5px solid var(--primary); }
-  .lbl { font-size: 12px; font-weight: 700; color: var(--text-2); }
+  .lbl { font-size: 13px; font-weight: 700; color: var(--text-2); }
   .lbl.nx { color: var(--primary); }
   .dz b { font-family: var(--font-head); font-weight: 800; font-size: 16px; }
   .dt { font-size: 12px; color: var(--text-2); }

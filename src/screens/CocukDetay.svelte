@@ -1,13 +1,13 @@
 <script lang="ts">
   import { app, childById, contactById, dosesOf, ROLE_LABELS } from "../lib/state.svelte";
   import { ageText, diffDays, formatLong, formatShort } from "../lib/date";
-  import { groupDoses, isOverdue, isPending, progress, type DoseGroup } from "../lib/schedule";
+  import { groupDoses, isOverdue, isPending, progress, ringSegs, type DoseGroup } from "../lib/schedule";
   import type { Dose } from "../lib/api";
   import { router, withQuery } from "../lib/router.svelte";
-  import Avatar from "../components/Avatar.svelte";
   import BackButton from "../components/BackButton.svelte";
   import ContactActions from "../components/ContactActions.svelte";
   import Icon from "../components/Icon.svelte";
+  import Nazar from "../components/Nazar.svelte";
 
   interface Props { childId: number }
   let { childId }: Props = $props();
@@ -25,6 +25,7 @@
   const doses = $derived(dosesOf(childId));
   const prog = $derived(progress(doses, app.today));
   const groups = $derived(groupDoses(doses, app.index));
+  const segs = $derived(ringSegs(groups, app.today));
   // Zaman çizgisinde vurgulanan "sıradaki" grup: bekleyen dozu olan ilk grup.
   const nextKey = $derived(groups.find((g) => g.doses.some(isPending))?.key ?? null);
 
@@ -56,7 +57,7 @@
       <a class="iconbtn soft" href="#/cocuk/{childId}/duzenle" aria-label="Düzenle"><Icon name="pencil" size={20} /></a>
     </div>
     <div class="who">
-      {#if child}<Avatar name={child.name} color={child.color} size={60} />{/if}
+      {#if child}<span class="nz"><Nazar size={84} tone={child.color} {segs} /></span>{/if}
       <div class="wt">
         <h1>{child?.name}</h1>
         {#if child}<span>{ageText(child.birth_date, app.today)} · {formatLong(child.birth_date)}</span>{/if}
@@ -126,6 +127,7 @@
   header { padding: var(--top) calc(20px + env(safe-area-inset-right, 0px)) 14px calc(20px + env(safe-area-inset-left, 0px)); background: var(--card); display: flex; flex-direction: column; gap: 16px; border-bottom: 1px solid var(--line); }
   .bar { display: flex; justify-content: space-between; align-items: center; }
   .who { display: flex; align-items: center; gap: 14px; }
+  .nz { flex-shrink: 0; filter: drop-shadow(0 6px 12px var(--shadow)); }
   .wt { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
   h1 { font-weight: 800; font-size: 24px; letter-spacing: -0.4px; overflow-wrap: anywhere; }
   .wt span { font-size: 14px; color: var(--text-2); }

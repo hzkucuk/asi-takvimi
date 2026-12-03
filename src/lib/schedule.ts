@@ -123,3 +123,21 @@ export const INTERVALS: Interval[] = [
   { id: "6m", label: "6 ay", kind: "months", n: 6 },
   { id: "1y", label: "1 yıl", kind: "months", n: 12 },
 ];
+
+export type RingSeg = "done" | "next" | "late" | "plan";
+
+/**
+ * Nazar halkası dilimleri: Bakanlık takvimindeki her yaş dönemi bir dilim. Özel aşılar halkaya girmez.
+ * Bekleyen dozu olmayan dönem "done"; gecikmiş dozu olan "late"; ilk bekleyen dönem "next"; kalanlar "plan".
+ */
+export function ringSegs(groups: DoseGroup[], today: string): RingSeg[] {
+  let nextGiven = false;
+  return groups
+    .filter((g) => g.order < CUSTOM_ORDER - 1)
+    .map((g) => {
+      if (!g.doses.some(isPending)) return "done";
+      if (g.doses.some((d) => isOverdue(d, today))) return "late";
+      if (!nextGiven) { nextGiven = true; return "next"; }
+      return "plan";
+    });
+}

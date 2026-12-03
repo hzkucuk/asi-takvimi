@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 13+ temalı simge: yalnızca alfa kullanılır. Takvim çerçevesi + halkalar + onay. -->
+<!-- Android 13+ temalı simge: yalnız alfa. Boncuk halkası, bebek yüzü, askı. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="1024" android:viewportHeight="1024">
-  <path android:strokeColor="#FF000000" android:strokeWidth="40" android:pathData="M366,338h292a44,44 0 0 1 44,44v272a44,44 0 0 1 -44,44h-292a44,44 0 0 1 -44,-44v-272a44,44 0 0 1 44,-44z"/>
-  <path android:fillColor="#FF000000" android:pathData="M322,382a44,44 0 0 1 44,-44h292a44,44 0 0 1 44,44v48h-380z"/>
-  <path android:fillColor="#FF000000" android:pathData="M414,270a22,22 0 0 1 22,22v60a22,22 0 0 1 -44,0v-60a22,22 0 0 1 22,-22z"/>
-  <path android:fillColor="#FF000000" android:pathData="M610,270a22,22 0 0 1 22,22v60a22,22 0 0 1 -44,0v-60a22,22 0 0 1 22,-22z"/>
-  <path android:strokeColor="#FF000000" android:strokeWidth="58" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M418,578L488,646L610,520"/>
+  <path android:pathData="M278.84000000000003,548a233.16,233.16 0 1,0 466.32,0a233.16,233.16 0 1,0 -466.32,0z" android:strokeColor="#FF000000" android:strokeWidth="69.7" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+  <group android:translateX="330.45" android:translateY="359.97" android:scaleX="1.8155" android:scaleY="1.8155">
+    <path android:pathData="M38,108a62,62 0 1,0 124,0a62,62 0 1,0 -124,0z" android:strokeColor="#FF000000" android:strokeWidth="9" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M100,47c-5,-17 19,-24 24,-9 3,9 -8,14 -13,7" android:strokeColor="#FF000000" android:strokeWidth="9" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M71,110a7,7 0 1,0 14,0a7,7 0 1,0 -14,0z" android:fillColor="#FF000000"/>
+    <path android:pathData="M115,110a7,7 0 1,0 14,0a7,7 0 1,0 -14,0z" android:fillColor="#FF000000"/>
+    <path android:pathData="M89,137q11,10 22,0" android:strokeColor="#FF000000" android:strokeWidth="9" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+  </group>
+  <path android:pathData="M482.52,263.92a29.48,29.48 0 1,0 58.96,0a29.48,29.48 0 1,0 -58.96,0z" android:strokeColor="#FF000000" android:strokeWidth="13.4" android:strokeLineCap="round" android:strokeLineJoin="round"/>
 </vector>

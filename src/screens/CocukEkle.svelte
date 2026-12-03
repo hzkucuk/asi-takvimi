@@ -1,10 +1,11 @@
 <script lang="ts">
   import { untrack } from "svelte";
   import { api, errorMessage, type Gender } from "../lib/api";
-  import { ageDetail, isValidISO, initialOf } from "../lib/date";
+  import { ageDetail, isValidISO } from "../lib/date";
   import { app, childById, dosesOf, refresh, ROLE_LABELS } from "../lib/state.svelte";
   import { goBack, replace } from "../lib/router.svelte";
   import { showToast } from "../lib/toast.svelte";
+  import Avatar from "../components/Avatar.svelte";
   import BackButton from "../components/BackButton.svelte";
   import Icon from "../components/Icon.svelte";
   import Modal from "../components/Modal.svelte";
@@ -15,7 +16,7 @@
   const editing = $derived(editId !== undefined ? childById(editId) : undefined);
   const initial = untrack(() => editing); // yalnızca ilk değerler için; sonrasında form durumu kullanılır
 
-  const COLORS = ["Yeşil", "Şeftali", "Mavi", "Lila"];
+  const COLORS = ["Kıvırcık, mavi", "Perçemli, şeftali", "Bereli, sarı", "Topuzlu, lila"];
   const GENDERS: { v: Gender; label: string }[] = [
     { v: "k", label: "Kız" },
     { v: "e", label: "Erkek" },
@@ -104,15 +105,15 @@
     </header>
 
     <div class="who">
-      <span class="avatar av{color}" aria-hidden="true">{initialOf(name)}</span>
+      <Avatar name={name} color={color} size={76} />
       <div class="pick">
-        <span class="hint" id="renk-lbl">Renk seçin</span>
+        <span class="hint" id="renk-lbl">Portre seçin</span>
         <div class="swatches" role="group" aria-labelledby="renk-lbl">
           {#each COLORS as label, i (label)}
             <button
               type="button" class="sw" class:sel={color === i} aria-pressed={color === i}
-              aria-label="{label} renk" onclick={() => (color = i)}
-            ><span class="dotc dot{i}"></span></button>
+              aria-label="{label} portre" onclick={() => (color = i)}
+            ><Avatar name={name} color={i} size={36} /></button>
           {/each}
         </div>
       </div>
@@ -187,17 +188,11 @@
   header { display: flex; align-items: center; gap: 12px; }
   h1 { font-weight: 800; font-size: 20px; }
   .who { display: flex; align-items: center; gap: 16px; }
-  .avatar { width: 76px; height: 76px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-weight: 800; font-size: 30px; flex-shrink: 0; }
-  .av0 { background: var(--av0-bg); color: var(--av0-fg); }
-  .av1 { background: var(--av1-bg); color: var(--av1-fg); }
-  .av2 { background: var(--av2-bg); color: var(--av2-fg); }
-  .av3 { background: var(--av3-bg); color: var(--av3-fg); }
   .pick { display: flex; flex-direction: column; gap: 4px; }
   .swatches { display: flex; gap: 4px; }
   .sw { width: 44px; height: 44px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; }
-  .dotc { width: 32px; height: 32px; border-radius: 50%; border: 2px solid transparent; }
-  .sel .dotc { border-color: var(--text); }
-  .dot0 { background: var(--av0-bg); } .dot1 { background: var(--av1-bg); } .dot2 { background: var(--av2-bg); } .dot3 { background: var(--av3-bg); }
+  .sw :global(svg) { border-radius: 50%; outline: 2.5px solid transparent; outline-offset: 2px; }
+  .sel :global(svg) { outline-color: var(--primary); }
   .addlink { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--primary); font-weight: 600; font-size: 15px; text-decoration: none; align-self: flex-start; }
   .opt { font-weight: 400; color: var(--text-2); }
   fieldset { display: flex; flex-direction: column; gap: 8px; }

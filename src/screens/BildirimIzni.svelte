@@ -57,7 +57,7 @@
 
     {#if nextDose}
       <div class="next card">
-        <span class="eyebrow">SIRADAKİ AŞI</span>
+        <h2 class="subh">Sıradaki aşı</h2>
         <div class="nrow">
           <div class="tile" aria-hidden="true">
             <b>{dayOf(nextDose.due_date)}</b>

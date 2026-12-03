@@ -97,7 +97,7 @@
     </fieldset>
 
     <section aria-labelledby="onizleme">
-      <h2 id="onizleme">ÖNİZLEME</h2>
+      <h2 id="onizleme">Önizleme</h2>
       <!-- svelte-ignore a11y_no_noninteractive_tabindex (kaydırılabilir alan klavye ile odaklanabilmeli) -->
       <div class="preview card" aria-busy={loading} tabindex="0" role="region" aria-label="Rapor önizlemesi">
         {#if loadError}
@@ -111,7 +111,7 @@
     </section>
 
     <section aria-labelledby="gonder">
-      <h2 id="gonder">GÖNDER</h2>
+      <h2 id="gonder">Gönder</h2>
 
       {#if app.contacts.length > 0}
         <div class="field">
@@ -164,7 +164,7 @@
   header { display: flex; align-items: center; gap: 12px; }
   h1 { font-weight: 800; font-size: 20px; overflow-wrap: anywhere; }
   section { display: flex; flex-direction: column; gap: 10px; }
-  h2 { margin: 0 4px; font-family: var(--font-body); font-size: 13px; font-weight: 600; color: var(--text-2); letter-spacing: 0.3px; }
+  h2 { margin: 0 4px; font-family: var(--font-head); font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
   .opts { padding: 0 16px; display: flex; flex-direction: column; }
   .opts .row { font-size: 15px; font-weight: 500; cursor: pointer; }
   .preview { padding: 14px 16px; max-height: 320px; overflow: auto; border: 1px solid var(--line); }

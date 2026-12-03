@@ -1,0 +1,494 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T15:38:03Z",
+  "title": "Design System: Aşı Takvimi",
+  "extensions": {
+    "colorMeta": {
+      "cob": {
+        "role": "primary",
+        "displayName": "Kobalt Cam",
+        "canonical": "#1745c8",
+        "tonalRamp": [
+          "#081845",
+          "#0e2a79",
+          "#143cad",
+          "#1a4ee1",
+          "#4b75ea",
+          "#809df0",
+          "#b4c5f6",
+          "#e8edfc"
+        ],
+        "dark": "#8ec5ff"
+      },
+      "deep": {
+        "role": "neutral",
+        "displayName": "Derin Lacivert",
+        "canonical": "#0b1e66",
+        "tonalRamp": [
+          "#071445",
+          "#0d247a",
+          "#1333ae",
+          "#1843e3",
+          "#4a6ceb",
+          "#7f97f1",
+          "#b3c1f7",
+          "#e8ecfd"
+        ],
+        "dark": "#0b1e66"
+      },
+      "sky": {
+        "role": "secondary",
+        "displayName": "Gök Mavisi",
+        "canonical": "#8ec5ff",
+        "tonalRamp": [
+          "#00254c",
+          "#004287",
+          "#005ec1",
+          "#007afb",
+          "#3798ff",
+          "#71b6ff",
+          "#abd4ff",
+          "#e5f2ff"
+        ]
+      },
+      "brass": {
+        "role": "tertiary",
+        "displayName": "Pirinç",
+        "canonical": "#e8b84a",
+        "tonalRamp": [
+          "#443209",
+          "#78580f",
+          "#ab7e16",
+          "#dfa41c",
+          "#e8b94d",
+          "#efce81",
+          "#f6e2b5",
+          "#fcf6e8"
+        ]
+      },
+      "coral": {
+        "role": "tertiary",
+        "displayName": "Mercan",
+        "canonical": "#ff8e6e",
+        "tonalRamp": [
+          "#4c1100",
+          "#871e00",
+          "#c12b00",
+          "#fb3700",
+          "#ff6337",
+          "#ff9071",
+          "#ffbeab",
+          "#ffebe5"
+        ]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Buz Mavisi Zemin",
+        "canonical": "#eaf1ff",
+        "tonalRamp": [
+          "#00194c",
+          "#002d87",
+          "#0040c1",
+          "#0054fb",
+          "#3779ff",
+          "#71a0ff",
+          "#abc7ff",
+          "#e5eeff"
+        ],
+        "dark": "#0b1e66"
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Beyaz Kart",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7e7e7e",
+          "#9b9b9b",
+          "#b8b8b8",
+          "#d5d5d5",
+          "#f2f2f2"
+        ],
+        "dark": "#142c86"
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Gece Mavisi Metin",
+        "canonical": "#0e1a4a",
+        "tonalRamp": [
+          "#0c1740",
+          "#152871",
+          "#1f39a2",
+          "#284ad3",
+          "#5772df",
+          "#889be8",
+          "#b9c4f2",
+          "#eaedfb"
+        ],
+        "dark": "#ffffff"
+      },
+      "text-2": {
+        "role": "neutral",
+        "displayName": "Orta Mavi Metin",
+        "canonical": "#46548a",
+        "tonalRamp": [
+          "#1a1f33",
+          "#2d3659",
+          "#414e80",
+          "#5566a7",
+          "#7a88bc",
+          "#a1aacf",
+          "#c7cde3",
+          "#eef0f6"
+        ],
+        "dark": "#c4d6ff"
+      },
+      "warn": {
+        "role": "neutral",
+        "displayName": "Uyarı Kiremit",
+        "canonical": "#b8401f",
+        "tonalRamp": [
+          "#41170b",
+          "#732813",
+          "#a5391c",
+          "#d74b24",
+          "#e27254",
+          "#eb9b85",
+          "#f3c4b7",
+          "#fbede9"
+        ],
+        "dark": "#ffa385"
+      },
+      "warn-soft": {
+        "role": "neutral",
+        "displayName": "Uyarı Zemin",
+        "canonical": "#ffede6",
+        "tonalRamp": [
+          "#4c1500",
+          "#872600",
+          "#c13600",
+          "#fb4600",
+          "#ff6f37",
+          "#ff9971",
+          "#ffc3ab",
+          "#ffede5"
+        ],
+        "dark": "#2d2468"
+      },
+      "warn-line": {
+        "role": "neutral",
+        "displayName": "Uyarı Çizgi",
+        "canonical": "#ffc4ae",
+        "tonalRamp": [
+          "#4c1500",
+          "#872500",
+          "#c13400",
+          "#fb4400",
+          "#ff6d37",
+          "#ff9871",
+          "#ffc2ab",
+          "#ffece5"
+        ],
+        "dark": "#ff8e6e"
+      },
+      "primary-soft": {
+        "role": "neutral",
+        "displayName": "Soluk Kobalt",
+        "canonical": "#dce8ff",
+        "tonalRamp": [
+          "#001a4c",
+          "#002e87",
+          "#0042c1",
+          "#0056fb",
+          "#377bff",
+          "#71a2ff",
+          "#abc8ff",
+          "#e5eeff"
+        ],
+        "dark": "#1b3a9e"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Çizgi",
+        "canonical": "#dce4f7",
+        "tonalRamp": [
+          "#0e1c3e",
+          "#19326e",
+          "#24489d",
+          "#2f5ecd",
+          "#5c81da",
+          "#8ba6e5",
+          "#bbcaef",
+          "#eaeffa"
+        ],
+        "dark": "#24409a"
+      },
+      "chip": {
+        "role": "neutral",
+        "displayName": "Çip",
+        "canonical": "#e2eafb",
+        "tonalRamp": [
+          "#091c43",
+          "#103176",
+          "#1746aa",
+          "#1e5bdd",
+          "#4f80e7",
+          "#82a5ee",
+          "#b5caf5",
+          "#e9effc"
+        ],
+        "dark": "#1b3794"
+      },
+      "card-alt": {
+        "role": "neutral",
+        "displayName": "Soluk Kart",
+        "canonical": "#f5f8ff",
+        "tonalRamp": [
+          "#00174c",
+          "#002887",
+          "#003ac1",
+          "#004bfb",
+          "#3773ff",
+          "#719cff",
+          "#abc4ff",
+          "#e5edff"
+        ],
+        "dark": "#112677"
+      },
+      "primary-ink": {
+        "role": "neutral",
+        "displayName": "Kobalt Mürekkep",
+        "canonical": "#0b1e66",
+        "tonalRamp": [
+          "#071445",
+          "#0d247a",
+          "#1333ae",
+          "#1843e3",
+          "#4a6ceb",
+          "#7f97f1",
+          "#b3c1f7",
+          "#e8ecfd"
+        ],
+        "dark": "#dcebff"
+      },
+      "on-primary": {
+        "role": "neutral",
+        "displayName": "Kobalt Üstü Metin",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7e7e7e",
+          "#9b9b9b",
+          "#b8b8b8",
+          "#d5d5d5",
+          "#f2f2f2"
+        ],
+        "dark": "#0b1e66"
+      },
+      "danger-solid": {
+        "role": "neutral",
+        "displayName": "Tehlike Dolgu",
+        "canonical": "#c2401e",
+        "tonalRamp": [
+          "#42160a",
+          "#752712",
+          "#a7371a",
+          "#da4822",
+          "#e47051",
+          "#ec9a84",
+          "#f4c3b6",
+          "#fcede9"
+        ],
+        "dark": "#ff8e6e"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Bugün ve Karşılama başlıkları."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Ekran başlıkları, Nazar altı aşı adı."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Açıklama ve liste metni."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Düğme, çip, liste ana metni."
+      }
+    },
+    "shadows": [
+      {
+        "name": "button",
+        "value": "0 10px 24px var(--shadow)",
+        "purpose": "Birincil düğme."
+      },
+      {
+        "name": "nav",
+        "value": "0 10px 28px var(--shadow)",
+        "purpose": "Yüzen gezinme."
+      },
+      {
+        "name": "nazar-panel",
+        "value": "0 18px 36px var(--shadow)",
+        "purpose": "Kobalt Nazar paneli."
+      },
+      {
+        "name": "portrait",
+        "value": "drop-shadow(0 6px 12px var(--shadow))",
+        "purpose": "Küçük Nazar boncuğu."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Düğme basma (160ms) ve gezinme geçişi (200ms)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "screen-max",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Birincil Düğme",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ekranın tek ana eylemi; tam genişlik hap.",
+      "html": "<button class=\"ds-btn-primary\">Yapıldı olarak işaretle</button>",
+      "css": ".ds-btn-primary{display:flex;align-items:center;justify-content:center;width:100%;height:56px;border:0;border-radius:999px;background:var(--primary-solid,#1745c8);color:var(--on-primary,#fff);font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:18px;letter-spacing:-0.2px;box-shadow:0 10px 24px var(--shadow,rgba(11,30,102,.14));transition:transform 160ms cubic-bezier(.16,1,.3,1)}.ds-btn-primary:active{transform:scale(.97)}.ds-btn-primary:focus-visible{outline:3px solid #8ec5ff;outline-offset:2px}"
+    },
+    {
+      "name": "Çerçeveli Düğme",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "İkincil eylem.",
+      "html": "<button class=\"ds-btn-outline\">Sonra hatırlat</button>",
+      "css": ".ds-btn-outline{display:flex;align-items:center;justify-content:center;width:100%;height:52px;border-radius:999px;border:1px solid var(--line-strong,#c8d3ee);background:var(--card,#fff);color:var(--text,#0e1a4a);font-family:Onest,system-ui,sans-serif;font-size:15px;font-weight:600}.ds-btn-outline:active{transform:scale(.97)}.ds-btn-outline:focus-visible{outline:3px solid #8ec5ff;outline-offset:2px}"
+    },
+    {
+      "name": "Metin Alanı",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "52px yükseklik, 14px köşe, 16px yazı.",
+      "html": "<label class=\"ds-lbl\">Çocuğun adı</label><input class=\"ds-input\" placeholder=\"Örn. Elif\">",
+      "css": ".ds-lbl{display:block;font:600 14px Onest,system-ui,sans-serif;margin-bottom:8px;color:var(--text,#0e1a4a)}.ds-input{height:52px;width:100%;border-radius:14px;border:1px solid var(--line-strong,#c8d3ee);background:var(--card,#fff);padding:0 16px;font:16px Onest,system-ui,sans-serif;color:var(--text,#0e1a4a)}.ds-input::placeholder{color:var(--text-2,#46548a);opacity:.8}.ds-input:focus-visible{outline:3px solid #8ec5ff;outline-offset:1px}"
+    },
+    {
+      "name": "Yüzen Gezinme",
+      "kind": "nav",
+      "refersTo": "nav-pill",
+      "description": "Dört sekmeli hap; etkin sekme dolu.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-on\" href=\"#\">Bugün</a><a href=\"#\">Çocuklar</a><a href=\"#\">Rehber</a><a href=\"#\">Ayarlar</a></nav>",
+      "css": ".ds-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px;border-radius:999px;background:var(--card,#fff);box-shadow:0 10px 28px var(--shadow,rgba(11,30,102,.14))}.ds-nav a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;color:var(--text-2,#46548a);text-decoration:none;font:600 11px Onest,system-ui,sans-serif;transition:background-color 200ms cubic-bezier(.16,1,.3,1)}.ds-nav a.ds-on{background:var(--primary-solid,#1745c8);color:var(--on-primary,#fff);font-weight:700}.ds-nav a:focus-visible{outline:3px solid #8ec5ff;outline-offset:2px}"
+    },
+    {
+      "name": "Durum Etiketi",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Doz durumu: yapıldı, yaklaşan, geciken.",
+      "html": "<span class=\"ds-tag\">Yapıldı</span> <span class=\"ds-tag ds-late\">Geciken</span>",
+      "css": ".ds-tag{display:inline-block;font:600 12px Onest,system-ui,sans-serif;border-radius:8px;padding:4px 8px;color:var(--primary-ink,#0b1e66);background:var(--primary-soft,#dce8ff)}.ds-tag.ds-late{color:var(--warn,#b8401f);background:var(--warn-soft,#ffede6);border:1px solid var(--warn-line,#ffc4ae)}"
+    },
+    {
+      "name": "Kart",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "22px köşeli, gölgesiz liste kartı.",
+      "html": "<div class=\"ds-card\"><b>Altılı karma · 2. doz</b><span>12 Mar · 5 gün sonra</span></div>",
+      "css": ".ds-card{display:flex;flex-direction:column;gap:2px;background:var(--card,#fff);border-radius:22px;padding:14px;color:var(--text,#0e1a4a);font-family:Onest,system-ui,sans-serif}.ds-card b{font-weight:600;font-size:15px}.ds-card span{font-size:13px;color:var(--text-2,#46548a)}"
+    },
+    {
+      "name": "Geciken Kartı",
+      "kind": "card",
+      "refersTo": "card-late",
+      "description": "Mercan çizgili uyarı yüzeyi; sakin dil.",
+      "html": "<div class=\"ds-lc\"><b>1 aşı gecikmiş</b><span>Doktorunuzla görüşüp tarih belirleyin.</span><a class=\"ds-act\" href=\"#\">Yapıldı</a></div>",
+      "css": ".ds-lc{display:flex;flex-direction:column;gap:8px;background:var(--warn-soft,#ffede6);border:1.5px solid var(--warn-line,#ffc4ae);border-radius:24px;padding:16px;color:var(--warn-ink,#7a2812);font-family:Onest,system-ui,sans-serif}.ds-lc b{font:700 17px 'Bricolage Grotesque',system-ui,sans-serif}.ds-lc span{font-size:14px;line-height:1.4}.ds-act{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;background:var(--danger-solid,#c2401e);color:var(--on-danger,#fff);font-weight:700;font-size:15px;text-decoration:none}.ds-act:focus-visible{outline:3px solid #8ec5ff;outline-offset:2px}"
+    },
+    {
+      "name": "Nazar (özet)",
+      "kind": "custom",
+      "refersTo": "panel-nazar",
+      "description": "Kobalt cam panel ve gözbebeği boncuk; basitleştirilmiş görünüm.",
+      "html": "<div class=\"ds-glass\"><svg width=\"120\" height=\"120\" viewBox=\"0 0 300 300\" aria-hidden=\"true\"><circle cx=\"150\" cy=\"150\" r=\"108\" fill=\"#1745c8\" stroke=\"#5f8cff\" stroke-width=\"3\"/><circle cx=\"150\" cy=\"150\" r=\"80\" fill=\"#fff\"/><circle cx=\"150\" cy=\"150\" r=\"65\" fill=\"#8ec5ff\"/><circle cx=\"150\" cy=\"150\" r=\"52\" fill=\"#ffe0c8\"/></svg><b>Altılı karma · 2. doz</b></div>",
+      "css": ".ds-glass{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px;border-radius:28px;color:#fff;background:radial-gradient(120% 90% at 30% 10%,#2f63f0 0%,#1745c8 45%,#0b1e66 100%);box-shadow:0 18px 36px var(--shadow,rgba(11,30,102,.14))}.ds-glass b{font:800 22px 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.6px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Gözbebeği",
+    "overview": "Çocuk, nazar boncuğunun gözbebeğidir; her aşı dönemi boncuğun çevresine bir halka dilimi ekler. Arayüz kobalt camın içinden bakar: açık temada buz mavisi bir zemin, koyu temada kobaltın kendisi. Üzerinde beyaz kartlar, hap biçimli düğmeler ve yuvarlak portreler durur. Sağlık uygulamalarının yeşil-teal kart listesi reddedilmiştir (PRODUCT.md: önceki teal/Manrope tasarım \"yapay zeka gibi\" bulunup atıldı).\n\nTon sakin ve güven vericidir; korkutmaz. Yoğunluk düşüktür: tek elle, kısa oturumlarda \"sıradaki aşı ne, geciken var mı\" sorusuna ilk bakışta yanıt verilir. Sanatsal öğe tek ve işlevseldir: bebek çizimli Nazar boncuğu, aşı durumunu halkasında taşır.",
+    "keyCharacteristics": [
+      "Kobalt cam ailesi (deep, cob, cob-hi) tek renk ailesidir; sıcak vurgular yalnız anlam taşır (pirinç = sıradaki, mercan = geciken).",
+      "Hap ve yuvarlak formlar; keskin köşe yok.",
+      "Temalı yüzeyler çiftli çalışır: aynı belirteç adı açık ve koyu temada farklı değer alır.",
+      "Bebek çizimi ve Nazar tamamen SVG, pakete gömülü; uzak görsel yok.",
+      "Düz kartlar, tek gölge ailesi (`--shadow`), bezeme yok."
+    ],
+    "rules": [
+      {
+        "name": "The Anlam Rengi Rule",
+        "body": "Pirinç yalnız \"sıradaki\", mercan/warn yalnız \"geciken\" der. Süs için kullanılmaz; ikisi yan yana görünüyorsa durum gerçekten ikisini de içeriyordur.",
+        "section": "colors"
+      },
+      {
+        "name": "The Çift Tema Rule",
+        "body": "Hiçbir bileşen ham hex yazmaz; renk her zaman belirteçten gelir ki açık ve koyu tema bedavaya çalışsın. İstisna: Nazar boncuğu ve `.glass` paneli (iki temada da kobalt, beyaz metin).",
+        "section": "colors"
+      },
+      {
+        "name": "The Kobalt Panel Rule",
+        "body": "Bir ekranda tek kobalt `.glass` paneli (Bugün'deki Nazar) ana odaktır; ikincisi eklenmez.",
+        "section": "colors"
+      },
+      {
+        "name": "The Küçük Harf Rule",
+        "body": "Etiketler cümle düzeninde yazılır; büyük harfe zorlama ve geniş harf aralığı yoktur. Başlıklarda eksi harf aralığı (-0.2 ile -1px) vardır, gövdede hiç yok.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Tarih, gün ve sayaç sayıları `font-variant-numeric: tabular-nums` (`.tnum`) alır.",
+        "section": "typography"
+      },
+      {
+        "name": "The Okunur Boyut Rule",
+        "body": "Gövde metni 13px altına inmez; 12px yalnız tamamlayıcı üst bilgi için.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tek Gölge Rule",
+        "body": "Gölge rengi daima `--shadow` belirtecidir (kobalt-lacivert, yumuşak, dikey). Sert ofset gölge ya da siyah gölge yoktur. İkincil düğmeler ve kartlar gölgesizdir; derinlik yüzeyin açıklık farkından gelir.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** rengi belirteçten ver (`var(--primary)` vb.); her yeni yüzeyi hem açık hem koyu temada doğrula.",
+      "**Do** sıradaki aşıyı pirinç, geciken aşıyı mercan/`warn` ile söyle ve her durumu metinle de yaz (renk tek başına taşıyıcı değil).",
+      "**Do** dokunma hedefini en az 44px yap; hap düğme ve yuvarlak portre dilini sürdür.",
+      "**Do** başlığı Bricolage Grotesque 700-800, gövdeyi Onest ile kur; yazıyı `rem`/px olarak sistem yazı boyutu büyütmesine dayanıklı bırak.",
+      "**Do** dinamik stili Svelte `style:` yönergesiyle ya da sınıfla ver.",
+      "**Do** tonu sakin tut: \"gecikti\" yerine ne yapılacağını söyle, ünlem ve alarm dili kullanma."
+    ],
+    "donts": [
+      "**Don't** yeşil-teal sağlık kartı listesine, basılı karne taklidine, düz renk bloklarına ya da platform-native görünüme dön (PRODUCT.md'de reddedilen yönler).",
+      "**Don't** markup'ta `style=\"\"`, `{@html}` ya da `svelte/transition` kullanma; CSP `style-src 'self'` bunu kırar.",
+      "**Don't** uzak font, uzak görsel, CDN simgesi ekle; hepsi pakete gömülü olmalı.",
+      "**Don't** arayüze Türkçe dışında metin koyma.",
+      "**Don't** sert ofset gölge, siyah gölge ya da ikinci bir kobalt panel ekle.",
+      "**Don't** pirinç ve mercanı süs için kullanma.",
+      "**Don't** AA altı kontrast kabul et; `disabled` dışında soluk metin yok."
+    ]
+  }
+}

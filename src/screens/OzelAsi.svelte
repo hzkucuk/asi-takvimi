@@ -132,7 +132,7 @@
       </div>
 
       <div class="prev card">
-        <span class="eyebrow">Oluşacak tarihler</span>
+        <h2 class="subh">Oluşacak tarihler</h2>
         <ul>
           {#each dates as d, i (i)}<li>{label(i)} · {formatShort(d)}</li>{/each}
         </ul>

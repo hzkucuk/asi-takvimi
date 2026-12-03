@@ -1,138 +1,144 @@
-/* Renk belirteçleri: tasarımdaki açık tema + türetilmiş koyu tema.
+/* Görsel dil: "Gözbebeği". Nazar boncuğunun kobalt camı; bebek, boncuğun gözbebeğinde.
+   Açık tema buz mavisi zemin, koyu tema kobalt cam. Nazar paneli (.glass) iki temada da kobalttır.
    Tema: <html data-theme="light|dark">; öznitelik yoksa sistem tercihi (prefers-color-scheme). */
 :root {
-  --font-body: "Inter", system-ui, sans-serif;
-  --font-head: "Manrope", system-ui, sans-serif;
+  --font-body: "Onest", system-ui, sans-serif;
+  --font-head: "Bricolage Grotesque", system-ui, sans-serif;
 
-  --bg: #f4f7f6;
+  /* Sabit marka renkleri: temaya göre değişmez */
+  --deep: #0b1e66;
+  --cob: #1745c8;
+  --cob-hi: #2f63f0;
+  --cob-lo: #0e2c93;
+  --sky: #8ec5ff;
+  --ice: #dcebff;
+  --brass: #e8b84a;
+  --coral: #ff8e6e;
+  --skin0: #ffe0c8; --skin1: #f6cfae; --skin2: #e9b98f; --skin3: #c98f63;
+  /* Portre zeminleri iki temada da açık: yazı/çizgi hep lacivert */
+  --av0-fg: #0b1e66; --av1-fg: #0b1e66; --av2-fg: #0b1e66; --av3-fg: #0b1e66;
+
+  --bg: #eaf1ff;
   --card: #ffffff;
-  --card-alt: #fafcfb;
-  --text: #13221f;
-  --text-2: #4a5a56;
-  --text-3: #33413e;
-  --icon-muted: #8a9b97;
+  --card-alt: #f5f8ff;
+  --text: #0e1a4a;
+  --text-2: #46548a;
+  --text-3: #2a376b;
+  --icon-muted: #7d8bbe;
 
-  --primary: #0f6b5c;
-  --primary-ink: #0b4a40;
-  --primary-soft: #e2efec;
-  --primary-solid: #0f6b5c;
+  --primary: #1745c8;
+  --primary-ink: #0b1e66;
+  --primary-soft: #dce8ff;
+  --primary-solid: #1745c8;
   --on-primary: #ffffff;
-  --disabled: #9fb3ae;
+  --disabled: #a9b6dc;
 
-  --warn: #9a3412;
-  --warn-ink: #7c2d12;
-  --warn-soft: #fff4eb;
-  --warn-line: #f6d2b4;
-  --amber: #b45309;
-  --danger-solid: #9a3412;
+  --warn: #b8401f;
+  --warn-ink: #7a2812;
+  --warn-soft: #ffede6;
+  --warn-line: #ffc4ae;
+  --amber: #9a5a06;
+  --danger-solid: #c2401e;
   --on-danger: #ffffff;
 
-  --line: #e3eae8;
-  --line-strong: #d3dddb;
-  --line-soft: #eef2f1;
-  --track: #e6ecea;
-  --chip: #eef2f1;
-  --dot: #c5d2cf;
-  --ring: #b7c6c2;
-  --dash: #9fb3ae;
+  --line: #dce4f7;
+  --line-strong: #c8d3ee;
+  --line-soft: #e8eefb;
+  --track: #dce5f8;
+  --chip: #e2eafb;
+  --dot: #b7c5ea;
+  --ring: #9fb0e0;
+  --dash: #9fb0e0;
 
-  --av0-bg: #e2efec; --av0-fg: #0b4a40;
-  --av1-bg: #fbe3d3; --av1-fg: #9a3412;
-  --av2-bg: #dce7f7; --av2-fg: #1d4e89;
-  --av3-bg: #ede3f6; --av3-fg: #5b2f8a;
-  --peach: #fdebd9;
+  /* Bebek portresi zeminleri (gözbebeği halkası) */
+  --av0-bg: #cfe3ff; --av1-bg: #ffe0d4; --av2-bg: #fff0c8; --av3-bg: #e3dcff;
+  --peach: #ffede6;
 
-  --shadow: rgba(15, 60, 52, 0.12);
-  --scrim: rgba(19, 34, 31, 0.55);
+  --shadow: rgba(11, 30, 102, 0.14);
+  --scrim: rgba(6, 14, 48, 0.6);
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --bg: #0d1614;
-  --card: #15211e;
-  --card-alt: #121c19;
-  --text: #e6eeec;
-  --text-2: #a4b6b1;
-  --text-3: #c5d3cf;
-  --icon-muted: #7f938e;
+  --bg: #0b1e66;
+  --card: #142c86;
+  --card-alt: #112677;
+  --text: #ffffff;
+  --text-2: #c4d6ff;
+  --text-3: #e3ecff;
+  --icon-muted: #8ea6e6;
 
-  --primary: #4cc2ab;
-  --primary-ink: #bdebe0;
-  --primary-soft: #173a33;
-  --primary-solid: #2f9a85;
-  --on-primary: #04201a;
-  --disabled: #34463f;
+  --primary: #8ec5ff;
+  --primary-ink: #dcebff;
+  --primary-soft: #1b3a9e;
+  --primary-solid: #ffffff;
+  --on-primary: #0b1e66;
+  --disabled: #34488f;
 
-  --warn: #ffb27a;
-  --warn-ink: #ffd3b0;
-  --warn-soft: #2c1c12;
-  --warn-line: #5a3720;
-  --amber: #f0a04b;
-  --danger-solid: #e8884a;
-  --on-danger: #1f0f05;
+  --warn: #ffa385;
+  --warn-ink: #ffd9cc;
+  --warn-soft: #2d2468;
+  --warn-line: #ff8e6e;
+  --amber: #f3c35a;
+  --danger-solid: #ff8e6e;
+  --on-danger: #0b1e66;
 
-  --line: #263632;
-  --line-strong: #35453f;
-  --line-soft: #1e2d29;
-  --track: #263530;
-  --chip: #1e2d29;
-  --dot: #3a4a45;
-  --ring: #4a5c56;
-  --dash: #4a5c56;
+  --line: #24409a;
+  --line-strong: #3352b0;
+  --line-soft: #1c3690;
+  --track: #22409e;
+  --chip: #1b3794;
+  --dot: #3d59b5;
+  --ring: #5470c4;
+  --dash: #5470c4;
 
-  --av0-bg: #1b3d36; --av0-fg: #bdebe0;
-  --av1-bg: #4a2a18; --av1-fg: #ffc9a3;
-  --av2-bg: #1d3556; --av2-fg: #b9d3f7;
-  --av3-bg: #3b2756; --av3-fg: #dcc7f3;
-  --peach: #3a2616;
+  --av0-bg: #8ec5ff; --av1-bg: #ffb9a3; --av2-bg: #f3d58a; --av3-bg: #c9bbff;
+  --peach: #3a2a6e;
 
-  --shadow: rgba(0, 0, 0, 0.45);
-  --scrim: rgba(0, 0, 0, 0.62);
+  --shadow: rgba(2, 8, 30, 0.5);
+  --scrim: rgba(2, 8, 30, 0.66);
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0d1614;
-    --card: #15211e;
-    --card-alt: #121c19;
-    --text: #e6eeec;
-    --text-2: #a4b6b1;
-    --text-3: #c5d3cf;
-    --icon-muted: #7f938e;
+    --bg: #0b1e66;
+    --card: #142c86;
+    --card-alt: #112677;
+    --text: #ffffff;
+    --text-2: #c4d6ff;
+    --text-3: #e3ecff;
+    --icon-muted: #8ea6e6;
 
-    --primary: #4cc2ab;
-    --primary-ink: #bdebe0;
-    --primary-soft: #173a33;
-    --primary-solid: #2f9a85;
-    --on-primary: #04201a;
-    --disabled: #34463f;
+    --primary: #8ec5ff;
+    --primary-ink: #dcebff;
+    --primary-soft: #1b3a9e;
+    --primary-solid: #ffffff;
+    --on-primary: #0b1e66;
+    --disabled: #34488f;
 
-    --warn: #ffb27a;
-    --warn-ink: #ffd3b0;
-    --warn-soft: #2c1c12;
-    --warn-line: #5a3720;
-    --amber: #f0a04b;
-    --danger-solid: #e8884a;
-    --on-danger: #1f0f05;
+    --warn: #ffa385;
+    --warn-ink: #ffd9cc;
+    --warn-soft: #2d2468;
+    --warn-line: #ff8e6e;
+    --amber: #f3c35a;
+    --danger-solid: #ff8e6e;
+    --on-danger: #0b1e66;
 
-    --line: #263632;
-    --line-strong: #35453f;
-    --line-soft: #1e2d29;
-    --track: #263530;
-    --chip: #1e2d29;
-    --dot: #3a4a45;
-    --ring: #4a5c56;
-    --dash: #4a5c56;
+    --line: #24409a;
+    --line-strong: #3352b0;
+    --line-soft: #1c3690;
+    --track: #22409e;
+    --chip: #1b3794;
+    --dot: #3d59b5;
+    --ring: #5470c4;
+    --dash: #5470c4;
 
-    --av0-bg: #1b3d36; --av0-fg: #bdebe0;
-    --av1-bg: #4a2a18; --av1-fg: #ffc9a3;
-    --av2-bg: #1d3556; --av2-fg: #b9d3f7;
-    --av3-bg: #3b2756; --av3-fg: #dcc7f3;
-    --peach: #3a2616;
+    --av0-bg: #8ec5ff; --av1-bg: #ffb9a3; --av2-bg: #f3d58a; --av3-bg: #c9bbff;
+    --peach: #3a2a6e;
 
-    --shadow: rgba(0, 0, 0, 0.45);
-    --scrim: rgba(0, 0, 0, 0.62);
+    --shadow: rgba(2, 8, 30, 0.5);
+    --scrim: rgba(2, 8, 30, 0.66);
     color-scheme: dark;
   }
 }
@@ -153,7 +159,7 @@ p { margin: 0; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 a { color: var(--primary); }
-:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
 input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offset: 1px; }
 
 .sr-only {
@@ -182,17 +188,20 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offs
 /* Düğmeler */
 .btn {
   display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
-  height: 56px; border-radius: 16px; border: 0; text-decoration: none;
-  font-family: var(--font-head); font-weight: 700; font-size: 17px;
+  height: 56px; border-radius: 999px; border: 0; text-decoration: none;
+  font-family: var(--font-head); font-weight: 800; font-size: 18px; letter-spacing: -0.2px;
   background: var(--primary-solid); color: var(--on-primary);
+  box-shadow: 0 10px 24px var(--shadow);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.btn:disabled { background: var(--disabled); cursor: not-allowed; opacity: 0.9; }
-.btn.danger { background: transparent; color: var(--warn); border: 1px solid var(--warn-line); font-family: var(--font-body); font-size: 15px; font-weight: 600; height: 52px; border-radius: 14px; }
-.btn.ghost { background: transparent; color: var(--text-2); font-family: var(--font-body); font-size: 15px; font-weight: 600; height: 48px; }
-.btn.outline { background: var(--card); color: var(--text); border: 1px solid var(--line-strong); font-family: var(--font-body); font-size: 15px; font-weight: 600; height: 52px; border-radius: 14px; }
-.btn.small { height: 46px; border-radius: 12px; font-family: var(--font-body); font-size: 15px; font-weight: 600; }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { background: var(--disabled); cursor: not-allowed; opacity: 0.9; box-shadow: none; }
+.btn.danger { background: transparent; color: var(--warn); border: 1px solid var(--warn-line); font-family: var(--font-body); font-size: 15px; font-weight: 600; height: 52px; border-radius: 999px; box-shadow: none; }
+.btn.ghost { background: transparent; color: var(--text-2); font-family: var(--font-body); font-size: 15px; font-weight: 600; height: 48px; box-shadow: none; }
+.btn.outline { background: var(--card); color: var(--text); border: 1px solid var(--line-strong); font-family: var(--font-body); font-size: 15px; font-weight: 600; height: 52px; border-radius: 999px; box-shadow: none; }
+.btn.small { height: 46px; border-radius: 999px; box-shadow: none; font-family: var(--font-body); font-size: 15px; font-weight: 600; }
 .iconbtn {
-  width: 44px; height: 44px; border-radius: 14px; border: 0; background: var(--card); color: var(--text);
+  width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--card); color: var(--text);
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; text-decoration: none; padding: 0;
 }
 .iconbtn.soft { background: var(--bg); }
@@ -222,8 +231,8 @@ legend { padding: 0; }
 .check { width: 22px; height: 22px; accent-color: var(--primary-solid); margin: 0; flex-shrink: 0; }
 
 /* Kartlar ve listeler */
-.card { background: var(--card); border-radius: 18px; }
-.eyebrow { font-size: 13px; font-weight: 600; color: var(--text-2); letter-spacing: 0.3px; }
+.card { background: var(--card); border-radius: 22px; }
+.subh { font-family: var(--font-head); font-size: 18px; font-weight: 700; letter-spacing: -0.2px; margin: 0; }
 .h1 { font-weight: 800; font-size: 28px; letter-spacing: -0.5px; }
 .h2 { font-weight: 700; font-size: 17px; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; text-decoration: none; color: var(--text); }
@@ -235,6 +244,19 @@ legend { padding: 0; }
 .dots { display: flex; justify-content: center; gap: 6px; margin-top: auto; }
 .dots span { width: 6px; height: 6px; border-radius: 3px; background: var(--dot); }
 .dots span.on { width: 22px; background: var(--primary-solid); }
+
+/* Nazar paneli: iki temada da kobalt cam; içindeki metin beyaz. */
+.glass {
+  background: radial-gradient(120% 90% at 30% 10%, var(--cob-hi) 0%, var(--cob) 45%, var(--deep) 100%);
+  color: #ffffff; border-radius: 28px;
+  --text-2: #c4d6ff;
+}
+
+/* Tarayıcının kendi yüzeyleri */
+::selection { background: var(--sky); color: var(--deep); }
+input, textarea { caret-color: var(--primary); }
+.scroll { scrollbar-width: thin; scrollbar-color: var(--ring) transparent; }
+.tnum { font-variant-numeric: tabular-nums; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
