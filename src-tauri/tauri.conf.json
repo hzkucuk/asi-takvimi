@@ -33,7 +33,7 @@
   },
   "bundle": {
     "android": {
-      "versionCode": 2001001
+      "versionCode": 2001002
     },
     "active": true,
     "targets": "all",
