@@ -2,6 +2,7 @@
 //! Ön yüzden yalnızca `dose_id` gelir; yerel köprüye (Android `ACTION_INSERT`, iOS EventKitUI) hazır
 //! etkinlik verilir ve kullanıcı takvim ekranında onaylar.
 
+use crate::i18n::{self, Lang};
 use crate::notify::fire_time;
 use crate::report::sanitize;
 use chrono::{DateTime, Local, NaiveDate};
@@ -10,9 +11,6 @@ use serde_json::{json, Value};
 /// Aynı gün başlığa/açıklamaya eklenecek en fazla doz.
 pub const MAX_DOSES: usize = 4;
 const TITLE_MAX: usize = 120;
-const HIDDEN_TITLE: &str = "Aşı randevusu";
-pub const DESCRIPTION: &str =
-    "Aşı Takvimi uygulamasından eklendi. Resmi kayıt için e-Nabız / aile hekimi.";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CalendarEvent {
@@ -24,14 +22,18 @@ pub struct CalendarEvent {
 }
 
 /// `labels`: "KKK 1. doz" biçiminde, ilk eleman istenen doz. En fazla `MAX_DOSES` kullanılır.
-pub fn build(child_name: &str, labels: &[String], date: NaiveDate, hide: bool, hour: u32, now: DateTime<Local>) -> CalendarEvent {
+pub fn build(child_name: &str, labels: &[String], date: NaiveDate, hide: bool, hour: u32, lang: Lang, now: DateTime<Local>) -> CalendarEvent {
     let labels: Vec<String> = labels.iter().take(MAX_DOSES).map(|l| sanitize(l, 60)).collect();
     let (title, description) = if hide {
-        (HIDDEN_TITLE.to_string(), DESCRIPTION.to_string())
+        (i18n::t(lang, "e.hidden", &[]), i18n::t(lang, "e.note", &[]))
     } else {
+        let joined = i18n::join(lang, &labels);
         (
-            sanitize(&format!("Aşı: {} — {}", sanitize(child_name, 60), labels.join(", ")), TITLE_MAX),
-            format!("Aşılar: {}\n\n{DESCRIPTION}", labels.join(", ")),
+            sanitize(
+                &i18n::t(lang, "e.title", &[("name", &i18n::iso(lang, &sanitize(child_name, 60))), ("labels", &joined)]),
+                TITLE_MAX,
+            ),
+            i18n::t(lang, "e.desc", &[("labels", &joined), ("note", &i18n::t(lang, "e.note", &[]))]),
         )
     };
     let alarm_at = fire_time(date, hour).filter(|t| *t > now).map(|t| t.timestamp());
@@ -67,7 +69,7 @@ mod tests {
 
     #[test]
     fn builds_title_and_description() {
-        let e = build("Ali", &["KKK 1. doz".into(), "Hepatit B 2. doz".into()], d(5), false, 10, now());
+        let e = build("Ali", &["KKK 1. doz".into(), "Hepatit B 2. doz".into()], d(5), false, 10, Lang::Tr, now());
         assert_eq!(e.title, "Aşı: Ali — KKK 1. doz, Hepatit B 2. doz");
         assert!(e.description.contains("Resmi kayıt için e-Nabız / aile hekimi."));
         assert!(e.alarm_at.is_some());
@@ -75,7 +77,7 @@ mod tests {
 
     #[test]
     fn hidden_has_no_names() {
-        let e = build("Ali", &["KKK 1. doz".into()], d(5), true, 10, now());
+        let e = build("Ali", &["KKK 1. doz".into()], d(5), true, 10, Lang::Tr, now());
         assert_eq!(e.title, "Aşı randevusu");
         assert!(!e.description.contains("Ali") && !e.description.contains("KKK"));
     }
@@ -83,15 +85,26 @@ mod tests {
     #[test]
     fn at_most_four_doses_and_no_past_alarm() {
         let labels: Vec<String> = (1..=6).map(|i| format!("A{i} 1. doz")).collect();
-        let e = build("Ali", &labels, d(1), false, 7, now());
+        let e = build("Ali", &labels, d(1), false, 7, Lang::Tr, now());
         assert!(e.title.contains("A4") && !e.title.contains("A5"));
         assert_eq!(e.alarm_at, None);
     }
 
     #[test]
     fn payload_all_day_bounds() {
-        let p = build("Ali", &["KKK 1. doz".into()], d(5), false, 10, now()).payload();
+        let p = build("Ali", &["KKK 1. doz".into()], d(5), false, 10, Lang::Tr, now()).payload();
         assert_eq!(p["date"], "2026-03-05");
         assert_eq!(p["endMs"].as_i64().unwrap() - p["beginMs"].as_i64().unwrap(), 86_400_000);
+    }
+
+    #[test]
+    fn event_in_english_and_arabic() {
+        let l = vec!["KKK dose 1".to_string()];
+        let en = build("Ali", &l, d(5), false, 10, Lang::En, now());
+        assert_eq!(en.title, "Vaccine: Ali — KKK dose 1");
+        assert!(en.description.starts_with("Vaccines: KKK dose 1\n\nAdded from the Aşı Takvimi app."));
+        assert_eq!(build("Ali", &l, d(5), true, 10, Lang::En, now()).title, "Vaccine appointment");
+        let ar = build("Ali", &l, d(5), false, 10, Lang::Ar, now());
+        assert!(ar.title.starts_with("اللقاح: \u{2068}Ali\u{2069}"), "{}", ar.title);
     }
 }

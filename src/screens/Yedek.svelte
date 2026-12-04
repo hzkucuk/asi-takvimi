@@ -1,12 +1,13 @@
 <script lang="ts">
-  import { api, errorMessage } from "../lib/api";
-  import { agoText } from "../lib/date";
+  import { api } from "../lib/api";
+  import { errorText, t, type MessageKey } from "../lib/i18n.svelte";
   import { app, loadSettings, refresh, refreshContacts } from "../lib/state.svelte";
   import { replace } from "../lib/router.svelte";
   import { BACKUP_WARN_DAYS, daysSinceBackup, storage } from "../lib/storage";
   import { showToast } from "../lib/toast.svelte";
   import BackButton from "../components/BackButton.svelte";
   import Icon from "../components/Icon.svelte";
+  import Hint from "../components/Hint.svelte";
   import Modal from "../components/Modal.svelte";
 
   const MIN = 8;
@@ -28,13 +29,18 @@
     if (pw.length >= 8) s++;
     if (pw.length >= 12) s++;
     if (/[0-9]/.test(pw) && /[^A-Za-z0-9]/.test(pw)) s++;
-    return [
-      { w: 10, warn: true, t: "Çok kısa" },
-      { w: 40, warn: true, t: "Zayıf" },
-      { w: 70, warn: false, t: "İyi" },
-      { w: 100, warn: false, t: "Güçlü" },
-    ][Math.min(s, 3)];
+    const levels: { w: number; warn: boolean; t: MessageKey }[] = [
+      { w: 10, warn: true, t: "backup.strength.0" },
+      { w: 40, warn: true, t: "backup.strength.1" },
+      { w: 70, warn: false, t: "backup.strength.2" },
+      { w: 100, warn: false, t: "backup.strength.3" },
+    ];
+    return levels[Math.min(s, 3)];
   });
+  /** "Son yedek ... alındı." cümlesi (tam cümle anahtarları: sözcük sırası dile göre değişir). */
+  function lastBackupText(days: number): string {
+    return days <= 0 ? t("backup.lastToday") : days === 1 ? t("backup.lastYesterday") : t("backup.lastAgo", { count: days });
+  }
   const tooShort = $derived(pw.length < MIN);
   const mismatch = $derived(pw2.length > 0 && pw !== pw2);
   const canSave = $derived(!tooShort && pw.length <= MAX && pw === pw2 && !busy);
@@ -50,10 +56,10 @@
         lastBackup = storage.lastBackup();
         pw = "";
         pw2 = "";
-        showToast("Şifreli yedek kaydedildi.");
+        showToast(t("backup.saved"));
       }
     } catch (e) {
-      error = errorMessage(e);
+      error = errorText(e);
     } finally {
       busy = false;
     }
@@ -73,8 +79,8 @@
 
   async function restore() {
     if (rbusy) return;
-    if (!rpw) return void (rerr = "Lütfen yedek parolasını girin.");
-    if (rpw.length > MAX) return void (rerr = "Parola çok uzun.");
+    if (!rpw) return void (rerr = t("backup.err.enterPassword"));
+    if (rpw.length > MAX) return void (rerr = t("backup.err.passwordLong"));
     rbusy = true;
     rerr = "";
     try {
@@ -85,10 +91,10 @@
       }
       closeRestore();
       await Promise.all([refresh(), loadSettings(), refreshContacts()]);
-      showToast(`${r.children} çocuk, ${r.doses} doz geri yüklendi.`);
+      showToast(t("backup.restored", { children: r.children, doses: r.doses }));
       replace("/bugun");
     } catch (e) {
-      rerr = errorMessage(e);
+      rerr = errorText(e);
     } finally {
       rbusy = false;
     }
@@ -99,71 +105,73 @@
   <div class="scroll body">
     <header>
       <BackButton fallback="/ayarlar" />
-      <h1>Yedekle ve geri yükle</h1>
+      <h1>{t("backup.title")}</h1>
     </header>
 
     {#if stale}
       <div class="warncard" role="status">
         <Icon name="clock" size={22} />
         <p>
-          {since === null ? "Henüz yedek alınmadı." : `Son yedek ${agoText(since).toLocaleLowerCase("tr-TR")} alındı.`}
-          Veriler yalnızca bu telefonda; telefon kaybolursa yedek olmadan geri gelmez.
+          {since === null ? t("backup.never") : lastBackupText(since)}
+          {t("backup.staleNote")}
         </p>
       </div>
     {:else}
-      <div class="banner" role="status"><Icon name="check" size={20} stroke={2.2} /><span>Son yedek {agoText(since ?? 0).toLocaleLowerCase("tr-TR")} alındı.</span></div>
+      <div class="banner" role="status"><Icon name="check" size={20} stroke={2.2} /><span>{lastBackupText(since ?? 0)}</span></div>
     {/if}
 
     <section class="card box">
-      <h2>Yedek oluştur</h2>
+      <h2>{t("backup.create")}</h2>
       <div class="field">
-        <label for="p1">Yedek parolası</label>
-        <input id="p1" class="input" type={show ? "text" : "password"} bind:value={pw} placeholder="En az 8 karakter" autocomplete="new-password" autocapitalize="off" spellcheck="false" maxlength={MAX} />
+        <label for="p1">{t("backup.password")}</label>
+        <input id="p1" class="input" dir="auto" type={show ? "text" : "password"} bind:value={pw} placeholder={t("backup.passwordPh")} autocomplete="new-password" autocapitalize="off" spellcheck="false" maxlength={MAX} />
       </div>
       <div class="field">
-        <label for="p2">Parolayı tekrar yazın</label>
-        <input id="p2" class="input" type={show ? "text" : "password"} bind:value={pw2} autocomplete="new-password" autocapitalize="off" spellcheck="false" maxlength={MAX} />
-        {#if mismatch}<span class="err" role="alert">Parolalar aynı değil.</span>{/if}
+        <label for="p2">{t("backup.passwordAgain")}</label>
+        <input id="p2" class="input" dir="auto" type={show ? "text" : "password"} bind:value={pw2} autocomplete="new-password" autocapitalize="off" spellcheck="false" maxlength={MAX} />
+        {#if mismatch}<span class="err" role="alert">{t("backup.mismatch")}</span>{/if}
       </div>
-      <label class="show"><input type="checkbox" class="check" bind:checked={show} /> Parolayı göster</label>
+      <label class="show"><input type="checkbox" class="check" bind:checked={show} /> {t("backup.show")}</label>
       <div class="meter">
         <div class="track"><div class="fill" class:warn={strength.warn} style:transform="scaleX({pw ? strength.w / 100 : 0})"></div></div>
-        <span class="hint" aria-live="polite">Parola gücü: {pw ? strength.t : "-"}</span>
+        <span class="hint" aria-live="polite">{t("backup.strengthLabel", { level: pw ? t(strength.t) : t("common.dash") })}</span>
       </div>
-      <p class="hint">Dosya bu parolayla şifrelenir. Parolayı unutursanız yedek açılamaz; bir yere not edin.</p>
+      <p class="hint">{t("backup.encryptNote")}</p>
       {#if error}<p class="err" role="alert">{error}</p>{/if}
-      <button type="button" class="btn small big" disabled={!canSave} onclick={backup}>Şifreli yedeği kaydet / paylaş</button>
+      <button type="button" class="btn small big" disabled={!canSave} onclick={backup}>{t("backup.save")}</button>
     </section>
 
     <section class="card box">
-      <h2>Yedekten geri yükle</h2>
-      <p class="hint">Yeni telefona geçtiyseniz ya da diğer ebeveynin kayıtlarını almak istiyorsanız .asitakvimi dosyasını seçin.</p>
-      <button type="button" class="btn outline" onclick={() => (step = "confirm")}>Dosya seç</button>
+      <h2>{t("backup.restore")}</h2>
+      <p class="hint">{t("backup.restoreText")}</p>
+      <button type="button" class="btn outline" onclick={() => (step = "confirm")}>{t("backup.pickFile")}</button>
     </section>
 
-    <p class="foot2">Telefonun otomatik bulut yedeği bu uygulama için kapalıdır. Yedek yalnızca sizin seçtiğiniz yere gider.</p>
+    <p class="foot2">{t("backup.cloudNote")}</p>
+
+    <Hint id="hint.backupReminder" />
   </div>
 </main>
 
-<Modal open={step !== "none"} title={step === "confirm" ? "Mevcut veriler silinsin mi?" : "Yedek parolası"} onclose={closeRestore}>
+<Modal open={step !== "none"} title={step === "confirm" ? t("backup.confirmTitle") : t("backup.passwordTitle")} onclose={closeRestore}>
   {#if step === "confirm"}
     <div class="warncard"><Icon name="warning" size={22} />
-      <p>Geri yüklerseniz bu telefondaki mevcut tüm veriler (çocuklar, aşı kayıtları, ayarlar) silinip yedektekilerle değiştirilecek. Bu işlem geri alınamaz.</p>
+      <p>{t("backup.confirmText")}</p>
     </div>
     <div class="mbtns">
-      <button type="button" class="btn outline" onclick={closeRestore}>Vazgeç</button>
-      <button type="button" class="btn danger solid" onclick={() => (step = "password")}>Devam et</button>
+      <button type="button" class="btn outline" onclick={closeRestore}>{t("common.cancel")}</button>
+      <button type="button" class="btn danger solid" onclick={() => (step = "password")}>{t("backup.continue")}</button>
     </div>
   {:else}
     <form onsubmit={(e) => { e.preventDefault(); void restore(); }}>
       <div class="field">
-        <label for="rp">Yedek dosyasının parolası</label>
-        <input id="rp" class="input" type="password" bind:value={rpw} autocomplete="current-password" autocapitalize="off" spellcheck="false" maxlength={MAX} />
+        <label for="rp">{t("backup.filePassword")}</label>
+        <input id="rp" class="input" dir="auto" type="password" bind:value={rpw} autocomplete="current-password" autocapitalize="off" spellcheck="false" maxlength={MAX} />
       </div>
       {#if rerr}<p class="err gap" role="alert">{rerr}</p>{/if}
       <div class="mbtns">
-        <button type="button" class="btn outline" onclick={closeRestore} disabled={rbusy}>Vazgeç</button>
-        <button type="submit" class="btn danger solid" disabled={rbusy}>Dosya seç ve geri yükle</button>
+        <button type="button" class="btn outline" onclick={closeRestore} disabled={rbusy}>{t("common.cancel")}</button>
+        <button type="submit" class="btn danger solid" disabled={rbusy}>{t("backup.restoreGo")}</button>
       </div>
     </form>
   {/if}
@@ -180,6 +188,7 @@
   .meter { display: flex; flex-direction: column; gap: 6px; }
   .track { height: 6px; border-radius: 3px; background: var(--track); overflow: hidden; }
   .fill { height: 6px; width: 100%; transform-origin: left center; background: var(--primary-solid); transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1); }
+  :global(:root[dir="rtl"]) .fill { transform-origin: right center; }
   .fill.warn { background: var(--amber); }
   .big { height: 54px; font-family: var(--font-head); font-size: 16px; font-weight: 700; border-radius: 999px; }
   .foot2 { margin-top: auto; font-size: 12px; line-height: 1.5; color: var(--text-2); text-align: center; }

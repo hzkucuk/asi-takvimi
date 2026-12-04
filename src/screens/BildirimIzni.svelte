@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { api, errorMessage } from "../lib/api";
+  import { api } from "../lib/api";
+  import { errorText, t } from "../lib/i18n.svelte";
+  import { doseLabel, periodLabel } from "../lib/catalog-i18n";
   import { app, childById, dosesOf, finishOnboarding, setting } from "../lib/state.svelte";
   import { dayOf, diffDays, monthTag, relativeDays } from "../lib/date";
   import { doseMeta, isPending, shortName } from "../lib/schedule";
@@ -18,12 +20,8 @@
   const days = $derived(parseInt(setting("reminder_days_before", "3"), 10) || 0);
   const hour = $derived(String(parseInt(setting("reminder_hour", "10"), 10) || 0).padStart(2, "0"));
   const repeat = $derived(parseInt(setting("overdue_repeat_days", "7"), 10) || 0);
-  const when = $derived(
-    days > 0
-      ? `Aşıdan ${days} gün önce ve aşı günü sabah ${hour}:00'da hatırlatırız.`
-      : `Aşı günü sabah ${hour}:00'da hatırlatırız.`,
-  );
-  const repeatText = $derived(repeat === 7 ? "haftada bir" : repeat > 0 ? `${repeat} günde bir` : "");
+  const when = $derived(days > 0 ? t("perm.whenBefore", { count: days, hour }) : t("perm.whenSame", { hour }));
+  const repeatText = $derived(repeat === 7 ? t("perm.repeatWeekly") : repeat > 0 ? t("perm.repeatDays", { count: repeat }) : "");
   let busy = $state(false);
 
   function done() {
@@ -40,7 +38,7 @@
       if (st === "granted") await api.rescheduleNotifications();
       // "unsupported" (masaüstü): sessizce geç.
     } catch (e) {
-      showToast(errorMessage(e), "error");
+      showToast(errorText(e), "error");
     } finally {
       busy = false;
       done();
@@ -52,39 +50,39 @@
   <div class="scroll pad24 body">
     <div class="banner">
       <Icon name="check" size={20} stroke={2.2} />
-      <span>{child?.name} için takvim hazır · {doses.length} doz</span>
+      <span>{t("perm.ready", { name: child?.name ?? "", count: doses.length })}</span>
     </div>
 
     {#if nextDose}
       <div class="next card">
-        <h2 class="subh">Sıradaki aşı</h2>
+        <h2 class="subh">{t("perm.next")}</h2>
         <div class="nrow">
           <div class="tile" aria-hidden="true">
             <b>{dayOf(nextDose.due_date)}</b>
             <span>{monthTag(nextDose.due_date)}</span>
           </div>
           <div class="ntext">
-            <b>{shortName(app.index, nextDose)} · {nextDose.dose_label}</b>
-            <span>{nextMeta ? `${nextMeta.yasMetin} · ` : ""}{relativeDays(diffDays(app.today, nextDose.due_date))}</span>
+            <b>{shortName(app.index, nextDose)} · {doseLabel(nextDose.dose_label)}</b>
+            <span>{nextMeta ? `${periodLabel(nextMeta.yasMetin)} · ` : ""}{relativeDays(diffDays(app.today, nextDose.due_date))}</span>
           </div>
         </div>
       </div>
     {/if}
 
     <div class="copy">
-      <h1>Zamanı gelince size haber verelim mi?</h1>
-      <p>{when} Saati ve günleri ayarlardan değiştirebilirsiniz.</p>
+      <h1>{t("perm.title")}</h1>
+      <p>{t("perm.copy", { when })}</p>
     </div>
 
     <ul>
-      {#if repeatText}<li>Gecikirse {repeatText} nazikçe hatırlatma</li>{/if}
-      <li>Aynı gün yapılacak aşılar tek bildirimde</li>
-      <li>İnternet gerekmez, telefonunuz hatırlatır</li>
+      {#if repeatText}<li>{repeatText}</li>{/if}
+      <li>{t("perm.together")}</li>
+      <li>{t("perm.offline")}</li>
     </ul>
 
     <div class="actions">
-      <button type="button" class="btn" disabled={busy} onclick={allow}>Evet, hatırlat</button>
-      <button type="button" class="btn ghost" disabled={busy} onclick={done}>Şimdilik değil</button>
+      <button type="button" class="btn" disabled={busy} onclick={allow}>{t("perm.yes")}</button>
+      <button type="button" class="btn ghost" disabled={busy} onclick={done}>{t("perm.later")}</button>
     </div>
   </div>
 </main>

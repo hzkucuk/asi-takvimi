@@ -1,6 +1,8 @@
 <script lang="ts">
+  import { family } from "../lib/family.svelte";
   import { untrack } from "svelte";
-  import { api, errorMessage, type ContactRole } from "../lib/api";
+  import { api, type ContactRole } from "../lib/api";
+  import { errorText, t, type MessageKey } from "../lib/i18n.svelte";
   import { app, contactById, refresh, refreshContacts } from "../lib/state.svelte";
   import { goBack, replace } from "../lib/router.svelte";
   import { showToast } from "../lib/toast.svelte";
@@ -14,10 +16,10 @@
   const editing = $derived(contactById(editId));
   const initial = untrack(() => editing);
 
-  const ROLES: { v: ContactRole; label: string }[] = [
-    { v: "aile_hekimi", label: "Aile hekimi" },
-    { v: "cocuk_doktoru", label: "Çocuk doktoru" },
-    { v: "diger", label: "Diğer" },
+  const ROLES: { v: ContactRole; label: MessageKey }[] = [
+    { v: "aile_hekimi", label: "role.aile_hekimi" },
+    { v: "cocuk_doktoru", label: "role.cocuk_doktoru" },
+    { v: "diger", label: "role.diger" },
   ];
 
   let name = $state(initial?.name ?? "");
@@ -34,11 +36,11 @@
 
   function validate(): string {
     const n = name.trim();
-    if (n.length < 1) return "Lütfen kişinin adını yazın.";
-    if (len(n) > 80) return "Ad en fazla 80 karakter olabilir.";
-    if (len(phone.trim()) > 30) return "Telefon numarası çok uzun.";
-    if (len(email.trim()) > 120) return "E-posta adresi çok uzun.";
-    if (len(note.trim()) > 200) return "Not en fazla 200 karakter olabilir.";
+    if (n.length < 1) return t("contactForm.err.name");
+    if (len(n) > 80) return t("contactForm.err.nameLong", { max: 80 });
+    if (len(phone.trim()) > 30) return t("contactForm.err.phone");
+    if (len(email.trim()) > 120) return t("contactForm.err.email");
+    if (len(note.trim()) > 200) return t("contactForm.err.note", { max: 200 });
     return "";
   }
 
@@ -56,10 +58,10 @@
       if (editing) await api.updateContact(editing.id, input);
       else await api.addContact(input);
       await refreshContacts();
-      showToast(editing ? "Değişiklikler kaydedildi." : "Kişi eklendi.");
+      showToast(editing ? t("contactForm.saved") : t("contactForm.added"));
       goBack("/ayarlar/doktorlar");
     } catch (e) {
-      error = errorMessage(e);
+      error = errorText(e);
     } finally {
       busy = false;
     }
@@ -72,11 +74,11 @@
       await api.deleteContact(editing.id);
       confirmDelete = false;
       await Promise.all([refreshContacts(), refresh()]); // çocukların doctor_id alanı da değişti
-      showToast("Kişi silindi.");
+      showToast(t("contactForm.deleted"));
       replace("/ayarlar/doktorlar");
     } catch (e) {
       confirmDelete = false;
-      error = errorMessage(e);
+      error = errorText(e);
     } finally {
       busy = false;
     }
@@ -87,60 +89,61 @@
   <form class="scroll pad24 body" onsubmit={submit} novalidate>
     <header>
       <BackButton fallback="/ayarlar/doktorlar" />
-      <h1>{editing ? "Kişiyi düzenle" : "Doktor ekle"}</h1>
+      <h1>{editing ? t("contactForm.editTitle") : t("contactForm.addTitle")}</h1>
     </header>
 
     <div class="field">
-      <label for="dk-ad">Adı</label>
-      <input id="dk-ad" class="input" type="text" bind:value={name} placeholder="Örn. Dr. Ayşe Yılmaz" maxlength="80" autocomplete="off" enterkeyhint="next" />
+      <label for="dk-ad">{t("contactForm.name")}</label>
+      <input id="dk-ad" class="input" type="text" bind:value={name} placeholder={t("contactForm.namePh")} maxlength="80" autocomplete="off" enterkeyhint="next" />
     </div>
 
     <fieldset>
-      <legend class="lbl">Görevi</legend>
-      <div class="seg roles" role="radiogroup" aria-label="Görevi">
+      <legend class="lbl">{t("contactForm.role")}</legend>
+      <div class="seg roles" role="radiogroup" aria-label={t("contactForm.role")}>
         {#each ROLES as r (r.v)}
-          <button type="button" role="radio" aria-checked={role === r.v} onclick={() => (role = r.v)}>{r.label}</button>
+          <button type="button" role="radio" aria-checked={role === r.v} onclick={() => (role = r.v)}>{t(r.label)}</button>
         {/each}
       </div>
     </fieldset>
 
     <div class="field">
-      <label for="dk-tel">Telefon <span class="opt">(isteğe bağlı)</span></label>
-      <input id="dk-tel" class="input" type="tel" inputmode="tel" autocomplete="tel" bind:value={phone} placeholder="0532 123 45 67" maxlength="30" enterkeyhint="next" />
-      <span class="hint">Arama ve WhatsApp için gerekir.</span>
+      <label for="dk-tel">{t("contactForm.phone")} <span class="opt">{t("common.optional")}</span></label>
+      <input id="dk-tel" class="input" type="tel" dir="auto" inputmode="tel" autocomplete="tel" bind:value={phone} placeholder="0532 123 45 67" maxlength="30" enterkeyhint="next" />
+      <span class="hint">{t("contactForm.phoneHint")}</span>
     </div>
 
     <div class="field">
-      <label for="dk-mail">E-posta <span class="opt">(isteğe bağlı)</span></label>
-      <input id="dk-mail" class="input" type="email" inputmode="email" autocomplete="email" bind:value={email} placeholder="ornek@eposta.com" maxlength="120" enterkeyhint="next" />
+      <label for="dk-mail">{t("contactForm.email")} <span class="opt">{t("common.optional")}</span></label>
+      <input id="dk-mail" class="input" type="email" dir="auto" inputmode="email" autocomplete="email" bind:value={email} placeholder={t("contactForm.emailPh")} maxlength="120" enterkeyhint="next" />
     </div>
 
     <div class="field">
-      <label for="dk-not">Not <span class="opt">(isteğe bağlı)</span></label>
-      <textarea id="dk-not" class="input" rows="3" bind:value={note} maxlength="200" placeholder="Örn. Pazartesi–Cuma 09:00–17:00"></textarea>
+      <label for="dk-not">{t("contactForm.note")} <span class="opt">{t("common.optional")}</span></label>
+      <textarea id="dk-not" class="input" rows="3" bind:value={note} maxlength="200" placeholder={t("contactForm.notePh")}></textarea>
       <span class="hint">{len(note)}/200</span>
     </div>
 
     {#if error}<p class="err" role="alert">{error}</p>{/if}
 
     <div class="actions">
-      <button type="submit" class="btn" disabled={busy}>Kaydet</button>
+      <button type="submit" class="btn" disabled={busy}>{t("common.save")}</button>
       {#if editing}
         <button type="button" class="btn danger" onclick={() => (confirmDelete = true)}>
-          <Icon name="trash" size={18} />Kişiyi sil
+          <Icon name="trash" size={18} />{t("contactForm.delete")}
         </button>
       {/if}
     </div>
   </form>
 </main>
 
-<Modal open={confirmDelete} title="Kişi silinsin mi?" onclose={() => (confirmDelete = false)}>
+<Modal open={confirmDelete} title={t("contactForm.deleteTitle")} onclose={() => (confirmDelete = false)}>
   <p class="mtext">
-    {editing?.name} silinecek. Bu kişiye bağlı çocuklardan doktor bilgisi kaldırılır{linked > 0 ? ` (${linked} çocuk)` : ""}.
+    {linked > 0 ? t("contactForm.deleteTextLinked", { name: editing?.name ?? "", count: linked }) : t("contactForm.deleteText", { name: editing?.name ?? "" })}
+    {#if family.status?.in_family} {t("family.deleteNote")}{/if}
   </p>
   <div class="mbtns">
-    <button type="button" class="btn outline" onclick={() => (confirmDelete = false)}>Vazgeç</button>
-    <button type="button" class="btn danger solid" disabled={busy} onclick={remove}>Sil</button>
+    <button type="button" class="btn outline" onclick={() => (confirmDelete = false)}>{t("common.cancel")}</button>
+    <button type="button" class="btn danger solid" disabled={busy} onclick={remove}>{t("common.delete")}</button>
   </div>
 </Modal>
 

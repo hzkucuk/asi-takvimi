@@ -1,13 +1,20 @@
 <script lang="ts">
   import { app } from "../lib/state.svelte";
-  import { trLower } from "../lib/date";
+  import { localizeVaccine, sourceSummary } from "../lib/catalog-i18n";
+  import { lowerLocale, t } from "../lib/i18n.svelte";
   import BottomNav from "../components/BottomNav.svelte";
 
   let q = $state("");
   const vaccines = $derived(app.catalog?.asilar ?? []);
-  const needle = $derived(trLower(q.trim()));
+  const needle = $derived(lowerLocale(q.trim()));
+  // Çeviri bindirilmiş metin gösterilir; arama hem çeviride hem Türkçe özgün adlarda (hekimin söylediği) eşleşir.
+  const shown = $derived(vaccines.map((v) => ({ v: localizeVaccine(v), orig: v })));
   const list = $derived(
-    needle ? vaccines.filter((v) => trLower(`${v.ad} ${v.kisa_ad} ${v.tam_ad} ${v.aciklama}`).includes(needle)) : vaccines,
+    needle
+      ? shown.filter(({ v, orig }) =>
+          lowerLocale(`${v.ad} ${v.kisa_ad} ${v.tam_ad} ${v.aciklama} ${orig.ad} ${orig.kisa_ad} ${orig.tam_ad}`).includes(needle),
+        )
+      : shown,
   );
   const ozelHref = $derived(
     app.children.length === 1 ? `#/cocuk/${app.children[0].id}/ozel` : app.children.length > 1 ? "#/ozel" : null,
@@ -16,46 +23,59 @@
 
 <main class="screen">
   <header>
-    <h1>Aşı rehberi</h1>
+    <h1>{t("guide.title")}</h1>
     <label class="search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-      <span class="sr-only">Aşı ara</span>
-      <input type="search" bind:value={q} placeholder="Aşı ya da hastalık ara" autocomplete="off" enterkeyhint="search" />
+      <span class="sr-only">{t("guide.searchLabel")}</span>
+      <input type="search" bind:value={q} placeholder={t("guide.searchPh")} autocomplete="off" enterkeyhint="search" />
     </label>
   </header>
 
   <div class="list">
-    <h2 class="subh" aria-live="polite">Ulusal takvim · {list.length} aşı</h2>
-    {#each list as v (v.kod)}
+    <h2 class="subh" aria-live="polite">{t("guide.heading", { count: list.length })}</h2>
+    {#each list as { v } (v.kod)}
       <a class="v" href="#/asi/{encodeURIComponent(v.kod)}">
         <span class="code">{v.kisa_ad}</span>
         <span class="vt">
           <b>{v.ad}</b>
           <span>{v.aciklama}</span>
         </span>
-        <span class="dz">{v.dozlar.length === 1 ? "1 doz" : `${v.dozlar.length} doz`}</span>
+        <span class="dz">{t("guide.doses", { count: v.dozlar.length })}</span>
       </a>
     {:else}
-      <p class="none">"{q.trim()}" için sonuç bulunamadı.</p>
+      <p class="none">{t("guide.noResult", { q: q.trim() })}</p>
     {/each}
 
     {#if !needle}
-      <h2 class="subh sec">Program dışı (özel) aşılar</h2>
+      <h2 class="subh sec">{t("guide.otherHeading")}</h2>
       {#if ozelHref}
         <a class="v col" href={ozelHref}>
-          <b>Rotavirüs, meningokok, grip, HPV</b>
-          <span>Ücretsiz programda değil. Doktorunuz önerirse çocuğunuzun takvimine ekleyebilirsiniz.</span>
+          <b>{t("guide.otherTitle")}</b>
+          <span>{t("guide.otherTextWithChild")}</span>
         </a>
       {:else}
         <div class="v col">
-          <b>Rotavirüs, meningokok, grip, HPV</b>
-          <span>Ücretsiz programda değil. Doktorunuz önerirse, çocuk ekledikten sonra takvime ekleyebilirsiniz.</span>
+          <b>{t("guide.otherTitle")}</b>
+          <span>{t("guide.otherTextNoChild")}</span>
         </div>
       {/if}
     {/if}
 
+    {#if !needle}
+      <!-- Gebelik bilgisi yalnızca Sağlık Bakanlığı Aşı Portalı "Erişkin Aşılama" sayfasından (doğrulandı, 2026-12-04):
+           https://asi.saglik.gov.tr/kimlere-asi-yapilir/eriskin-asilama.html
+           ("tüm gebelere grip aşısı uygulaması gereklidir", gebeliğin her döneminde, tek doz, her gebelikte tekrar;
+           tetanos Td/Tdab gebelere uygulanır). Zamanlama/şema yazılmadı; hekime bırakıldı. -->
+      <h2 class="subh sec">{t("guide.preg.title")}</h2>
+      <div class="v col preg">
+        <span>{t("guide.preg.text")}</span>
+        <span>{t("guide.preg.doctor")}</span>
+        <span class="psrc">{t("guide.preg.source")}</span>
+      </div>
+    {/if}
+
     {#if app.catalog}
-      <p class="src">Kaynak: {app.catalog.kaynak_ozet}. Bilgilendirme amaçlıdır.</p>
+      <p class="src">{t("guide.source", { source: sourceSummary(app.catalog) })}</p>
     {/if}
   </div>
   <BottomNav active="rehber" />
@@ -79,5 +99,7 @@
   .vt span { font-size: 13px; color: var(--text-2); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .dz { font-size: 12px; color: var(--text-2); white-space: nowrap; }
   .none { color: var(--text-2); font-size: 14px; padding: 12px 4px; }
+  .preg { gap: 8px; }
+  .psrc { font-size: 12px; overflow-wrap: anywhere; }
   .src { margin-top: 4px; font-size: 12px; line-height: 1.5; color: var(--text-2); }
 </style>

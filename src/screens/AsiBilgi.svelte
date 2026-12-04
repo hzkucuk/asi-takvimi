@@ -1,5 +1,7 @@
 <script lang="ts">
   import { app, dosesOf } from "../lib/state.svelte";
+  import { doseLabel, localizeVaccine, periodLabel, sourceSummary } from "../lib/catalog-i18n";
+  import { t } from "../lib/i18n.svelte";
   import { diffDays, formatDayMonth, relativeDays } from "../lib/date";
   import { isOverdue, isPending } from "../lib/schedule";
   import { intParam, router, withQuery } from "../lib/router.svelte";
@@ -9,7 +11,10 @@
   interface Props { kod: string }
   let { kod }: Props = $props();
 
-  const vaccine = $derived(app.index.vaccines.get(kod));
+  const vaccine = $derived.by(() => {
+    const v = app.index.vaccines.get(kod);
+    return v ? localizeVaccine(v) : undefined;
+  });
 
   // Seçili çocuk: ?cocuk=ID, yoksa tek çocuk ya da ilk çocuk.
   const fromQuery = intParam(router.route.query.get("cocuk") ?? undefined);
@@ -25,64 +30,67 @@
     <div><BackButton fallback="/rehber" /></div>
 
     {#if !vaccine}
-      <p class="none">Bu aşı rehberde bulunamadı.</p>
+      <p class="none">{t("vaccine.notFound")}</p>
     {:else}
       <div class="top">
         <h1>{vaccine.ad}</h1>
-        <span class="badge">Ulusal takvimde · ücretsiz</span>
+        <span class="badge">{t("vaccine.badge")}</span>
         <p class="full">{vaccine.tam_ad}</p>
         <p class="lead">{vaccine.aciklama}</p>
       </div>
 
       <section class="card doses">
         {#if app.children.length > 1}
-          <div class="kids" role="group" aria-label="Çocuk seçin">
+          <div class="kids" role="group" aria-label={t("vaccine.pickChild")}>
             {#each app.children as c (c.id)}
               <button type="button" class="chip" aria-pressed={c.id === childId} onclick={() => (picked = c.id)}>{c.name}</button>
             {/each}
           </div>
         {/if}
-        <h2>{child ? `${child.name} için dozlar` : "Takvimdeki dozlar"}</h2>
+        <h2>{child ? t("vaccine.dosesFor", { name: child.name }) : t("vaccine.dosesGeneric")}</h2>
         <div class="grid">
           {#if child}
             {#each doses as d (d.id)}
               {@const meta = app.index.doses.get(`${kod}|${d.dose_label}`)}
               <div class="dz" class:next={nextDose?.id === d.id}>
-                <span class="lbl" class:nx={nextDose?.id === d.id}>{d.dose_label}</span>
-                <b>{meta?.yasMetin ?? ""}</b>
+                <span class="lbl" class:nx={nextDose?.id === d.id}>{doseLabel(d.dose_label)}</span>
+                <b>{meta ? periodLabel(meta.yasMetin) : ""}</b>
                 <span class="dt">
-                  {#if d.status === "done"}Yapıldı{:else if d.status === "skipped"}Yapılmayacak
+                  {#if d.status === "done"}{t("tag.done")}{:else if d.status === "skipped"}{t("tag.skipped")}
                   {:else}{formatDayMonth(d.due_date)} · {relativeDays(diffDays(app.today, d.due_date))}{/if}
                 </span>
-                {#if isOverdue(d, app.today)}<span class="sr-only">gecikmiş</span>{/if}
+                {#if isOverdue(d, app.today)}<span class="sr-only">{t("vaccine.overdue")}</span>{/if}
+                {#if d.shifted && (d.status === "planned" || d.status === "postponed")}<span class="dt">{t("dose.shifted")}</span>{/if}
               </div>
             {:else}
-              <p class="hint">{child.name} için bu aşıya ait kayıt yok.</p>
+              <p class="hint">{t("vaccine.noRecord", { name: child.name })}</p>
             {/each}
           {:else}
             {#each vaccine.dozlar as d (d.etiket)}
               <div class="dz">
-                <span class="lbl">{d.etiket}</span>
-                <b>{d.yas_metin}</b>
+                <span class="lbl">{doseLabel(d.etiket)}</span>
+                <b>{periodLabel(d.yas_metin)}</b>
               </div>
             {/each}
           {/if}
         </div>
-        {#if !child}<p class="hint">Çocuk eklediğinizde bu dozların tarihleri burada görünür.</p>{/if}
+        {#if !child}<p class="hint">{t("vaccine.addChildHint")}</p>{/if}
       </section>
+
+      <p class="mini">{t("vaccine.minInterval")}</p>
 
       <section class="warn">
         <Icon name="warning" size={22} />
-        <p>Yüksek ateş, nefes darlığı ya da sizi endişelendiren her durumda hemen doktorunuza başvurun.</p>
+        <p>{t("vaccine.warn")}</p>
       </section>
 
-      <p class="src">Kaynak: {app.catalog?.kaynak_ozet}. Bu sayfa bilgilendirme amaçlıdır, tıbbi tavsiye yerine geçmez.</p>
+      <p class="src">{t("vaccine.source", { source: sourceSummary(app.catalog) })}</p>
     {/if}
   </div>
 
   {#if nextDose}
     <div class="foot">
-      <a class="btn cta" href={withQuery(router.route, { kaydet: nextDose.id })}>Sıradaki dozu kaydet · {nextDose.dose_label}</a>
+      <a class="btn cta" href={withQuery(router.route, { kaydet: nextDose.id })}>{t("vaccine.recordNext", { label: doseLabel(nextDose.dose_label) })}</a>
     </div>
   {/if}
 </main>
@@ -109,6 +117,7 @@
   .warn { display: flex; gap: 12px; background: var(--warn-soft); border: 1px solid var(--warn-line); border-radius: 16px; padding: 14px; color: var(--warn); }
   .warn p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--warn-ink); }
   .warn :global(svg) { flex-shrink: 0; }
+  .mini { font-size: 14px; line-height: 1.5; color: var(--text-2); }
   .src { font-size: 12px; line-height: 1.5; color: var(--text-2); }
   .none { color: var(--text-2); }
   .cta { height: 54px; font-size: 16px; }

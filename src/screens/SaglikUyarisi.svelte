@@ -2,26 +2,28 @@
   import BackButton from "../components/BackButton.svelte";
   import Icon from "../components/Icon.svelte";
   import { app } from "../lib/state.svelte";
+  import { sourceSummary } from "../lib/catalog-i18n";
+  import { t } from "../lib/i18n.svelte";
 </script>
 
 <main class="screen">
   <div class="scroll">
     <header>
       <BackButton fallback="/ayarlar" />
-      <h1>Sağlık uyarısı</h1>
+      <h1>{t("warning.title")}</h1>
     </header>
 
     <div class="warncard">
       <Icon name="warning" size={22} />
-      <p>Yüksek ateş, nefes darlığı ya da sizi endişelendiren her durumda hemen doktorunuza başvurun.</p>
+      <p>{t("warning.p1")}</p>
     </div>
 
     <section class="card">
-      <p>Aşı Takvimi bir hatırlatma aracıdır; tıbbi tavsiye vermez ve doktor muayenesinin yerini tutmaz.</p>
-      <p>Aşı zamanlaması çocuğunuzun sağlık durumuna göre değişebilir. Aşı tarihleri için aile hekiminize ya da aile sağlığı merkezinize danışın; resmi kayıtlar ve aşı kartı esastır.</p>
+      <p>{t("warning.p2")}</p>
+      <p>{t("warning.p3")}</p>
       {#if app.catalog}
-        <p class="src">Kaynak: {app.catalog.kaynak_ozet}</p>
-        <p class="src url">{app.catalog.kaynak_url}</p>
+        <p class="src">{t("warning.source", { source: sourceSummary(app.catalog) })}</p>
+        <p class="src url" dir="ltr">{app.catalog.kaynak_url}</p>
       {/if}
     </section>
   </div>

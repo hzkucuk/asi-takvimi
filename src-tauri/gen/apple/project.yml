@@ -63,6 +63,8 @@ targets:
         CFBundleVersion: "2.0.0"
     entitlements:
       path: asi-takvimi_iOS/asi-takvimi_iOS.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.zafersoftware.asitakvimi]
     scheme:
       environmentVariables:
         RUST_BACKTRACE: full
@@ -80,8 +82,14 @@ targets:
         OTHER_LDFLAGS: $(inherited) -weak_framework AlarmKit
       groups: [app]
     dependencies:
+      # Ana ekran / kilit ekranı widget'ı (WidgetKit uzantısı).
+      - target: AsiWidget
+        embed: true
       - framework: libapp.a
         embed: false
+      - sdk: VisionKit.framework
+      - sdk: PhotosUI.framework
+      - sdk: WidgetKit.framework
       - sdk: CoreGraphics.framework
       - sdk: Metal.framework
       - sdk: MetalKit.framework
@@ -97,3 +105,34 @@ targets:
         outputFiles:
           - $(SRCROOT)/Externals/x86_64/${CONFIGURATION}/libapp.a
           - $(SRCROOT)/Externals/arm64/${CONFIGURATION}/libapp.a
+  AsiWidget:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Widget
+        excludes: ["*.entitlements", "Info.plist"]
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Aşı Takvimi
+        CFBundleShortVersionString: 2.0.0
+        CFBundleVersion: "2.0.0"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Widget/AsiWidget.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.zafersoftware.asitakvimi]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zafersoftware.asitakvimi.widget
+        PRODUCT_NAME: AsiWidget
+        DEVELOPMENT_TEAM: MRFDL75UWH
+        SKIP_INSTALL: true
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        LD_RUNPATH_SEARCH_PATHS: $(inherited) @executable_path/Frameworks @executable_path/../../Frameworks
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework

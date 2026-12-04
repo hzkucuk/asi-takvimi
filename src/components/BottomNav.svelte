@@ -1,21 +1,22 @@
 <script lang="ts">
   import Icon, { type IconName } from "./Icon.svelte";
+  import { t, type MessageKey } from "../lib/i18n.svelte";
 
   interface Props { active: "bugun" | "cocuklar" | "rehber" | "ayarlar" }
   let { active }: Props = $props();
 
-  const items: { id: Props["active"]; label: string; href: string; icon: IconName }[] = [
-    { id: "bugun", label: "Bugün", href: "#/bugun", icon: "home" },
-    { id: "cocuklar", label: "Çocuklar", href: "#/cocuklar", icon: "users" },
-    { id: "rehber", label: "Rehber", href: "#/rehber", icon: "book" },
-    { id: "ayarlar", label: "Ayarlar", href: "#/ayarlar", icon: "settings" },
+  const items: { id: Props["active"]; label: MessageKey; href: string; icon: IconName }[] = [
+    { id: "bugun", label: "nav.today", href: "#/bugun", icon: "home" },
+    { id: "cocuklar", label: "nav.children", href: "#/cocuklar", icon: "users" },
+    { id: "rehber", label: "nav.guide", href: "#/rehber", icon: "book" },
+    { id: "ayarlar", label: "nav.settings", href: "#/ayarlar", icon: "settings" },
   ];
 </script>
 
-<nav aria-label="Ana menü">
+<nav aria-label={t("nav.main")}>
   {#each items as it (it.id)}
     <a href={it.href} class:on={active === it.id} aria-current={active === it.id ? "page" : undefined}>
-      <Icon name={it.icon} />{it.label}
+      <Icon name={it.icon} />{t(it.label)}
     </a>
   {/each}
 </nav>

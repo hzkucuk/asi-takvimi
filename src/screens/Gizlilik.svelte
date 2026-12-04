@@ -2,14 +2,16 @@
   import Icon, { type IconName } from "../components/Icon.svelte";
   import BackButton from "../components/BackButton.svelte";
   import { router, goBack } from "../lib/router.svelte";
+  import { t, type MessageKey } from "../lib/i18n.svelte";
 
   // Ayarlar'dan (?bilgi) açıldığında yalnızca bilgi sayfasıdır.
   const info = $derived(router.route.query.has("bilgi"));
 
-  const items: { icon: IconName; title: string; text: string }[] = [
-    { icon: "shield", title: "Hesap yok, bulut yok", text: "Çocuğunuzun sağlık bilgileri telefonunuzdan çıkmaz." },
-    { icon: "download", title: "Şifreli yedek sizde", text: "Telefon değiştirirken parolayla korunan yedek dosyasını taşırsınız." },
-    { icon: "info", title: "Hatırlatma amaçlıdır", text: "Tıbbi tavsiye değildir. Esas olan aile hekiminiz ve resmi kayıtlardır." },
+  const items: { icon: IconName; title: MessageKey; text: MessageKey }[] = [
+    { icon: "shield", title: "privacy.noAccount.title", text: "privacy.noAccount.text" },
+    { icon: "users", title: "privacy.family.title", text: "privacy.family.text" },
+    { icon: "download", title: "privacy.backup.title", text: "privacy.backup.text" },
+    { icon: "info", title: "privacy.reminder.title", text: "privacy.reminder.text" },
   ];
 </script>
 
@@ -17,14 +19,14 @@
   <div class="scroll pad24 body">
     <header>
       <BackButton fallback={info ? "/ayarlar" : "/karsilama"} />
-      {#if !info}<a class="linkbtn" href="#/cocuk-ekle">Atla</a>{/if}
+      {#if !info}<a class="linkbtn" href="#/cocuk-ekle">{t("common.skip")}</a>{/if}
     </header>
 
     <span class="badge"><Icon name="phone" size={36} stroke={1.8} /></span>
 
     <div class="copy">
-      <h1>Bilgileriniz yalnızca bu telefonda.</h1>
-      <p>Hesap açmanız gerekmiyor. Hiçbir veri sunucuya gönderilmiyor, reklam ya da analiz aracı yok.</p>
+      <h1>{t("privacy.title")}</h1>
+      <p>{t("privacy.text")}</p>
     </div>
 
     <ul>
@@ -32,20 +34,20 @@
         <li class="card">
           <span class="ic"><Icon name={it.icon} size={22} /></span>
           <div>
-            <b>{it.title}</b>
-            <span>{it.text}</span>
+            <b>{t(it.title)}</b>
+            <span>{t(it.text)}</span>
           </div>
         </li>
       {/each}
     </ul>
 
-    <p class="note">Sesli asistan (Siri, Google Asistan/Gemini) kullanırsanız söyledikleriniz Apple'a veya Google'a iletilir. Uygulama sesli asistana yalnızca çocuk adı ve sıradaki aşı bilgisini verir.</p>
+    <p class="note">{t("privacy.voiceNote")}</p>
 
     {#if info}
-      <button type="button" class="btn outline end" onclick={() => goBack("/ayarlar")}>Tamam</button>
+      <button type="button" class="btn outline end" onclick={() => goBack("/ayarlar")}>{t("common.ok")}</button>
     {:else}
       <div class="dots" aria-hidden="true"><span></span><span class="on"></span><span></span></div>
-      <a class="btn" href="#/cocuk-ekle">Anladım, devam</a>
+      <a class="btn" href="#/cocuk-ekle">{t("privacy.continue")}</a>
     {/if}
   </div>
 </main>

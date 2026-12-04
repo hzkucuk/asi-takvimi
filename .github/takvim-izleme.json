@@ -1,6 +1,6 @@
 {
   "aciklama": "Sağlık Bakanlığı aşı takvimi kaynaklarının son incelenen hali. Değişiklik açılan konu incelenip uygulamadaki takvim (src-tauri/data/) güncellendikten sonra bu dosya da güncellenir.",
-  "son_inceleme": "2026-12-03",
+  "son_inceleme": "2026-12-04",
   "uygulamadaki_takvim": "src-tauri/data/tr-takvim-2026-09.json",
   "sayfa": "https://asi.saglik.gov.tr/bagisiklama-programi-ve-asi-takvimi/asi-takvimi.html",
   "sayfadaki_pdfler": [
@@ -8,5 +8,25 @@
   ],
   "pdf_parmak_izleri": {
     "https://hsgm.saglik.gov.tr/depo/birimler/asi-ile-onlenebilir-hastaliklar-db/dokumanlar/asi_karti_2026.pdf": "b743182542c142c7b7683b5ba435b9f8a98d09273faeb45d5261339338e4460a"
+  },
+  "metin_izleri": {
+    "son-guncellemeler": {
+      "tur": "sayfa",
+      "url": "https://asi.saglik.gov.tr/bagisiklama-programi-ve-asi-takvimi/asi-takvimindeki-son-guencellemeler.html"
+    },
+    "takvim-sayfasi": {
+      "tur": "sayfa",
+      "url": "https://asi.saglik.gov.tr/bagisiklama-programi-ve-asi-takvimi/asi-takvimi.html"
+    },
+    "rss": {
+      "tur": "rss",
+      "url": "https://asi.saglik.gov.tr/bagisiklama-programi-ve-asi-takvimi.feed?type=rss"
+    }
+  },
+  "pdf_basliklari": {
+    "https://hsgm.saglik.gov.tr/depo/birimler/asi-ile-onlenebilir-hastaliklar-db/dokumanlar/asi_karti_2026.pdf": {
+      "last_modified": "Mon, 31 Aug 2026 08:38:54 GMT",
+      "boyut": "420772"
+    }
   }
 }

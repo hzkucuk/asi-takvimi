@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Yalnızca dışa verilen çıktılar paylaşılabilir: PDF'ler ve giden eşitleme dosyaları.
+     Önbelleğin geri kalanı (sync-in, fotoğraflar) ve veritabanı FileProvider ile ASLA açılmaz. -->
 <paths xmlns:android="http://schemas.android.com/apk/res/android">
-  <cache-path name="my_cache_images" path="." />
+  <cache-path name="pdf_out" path="asi-pdf/" />
+  <cache-path name="sync_out" path="sync-out/" />
 </paths>

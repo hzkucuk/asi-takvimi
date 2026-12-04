@@ -2,8 +2,8 @@
    Açık tema buz mavisi zemin, koyu tema kobalt cam. Nazar paneli (.glass) iki temada da kobalttır.
    Tema: <html data-theme="light|dark">; öznitelik yoksa sistem tercihi (prefers-color-scheme). */
 :root {
-  --font-body: "Onest", system-ui, sans-serif;
-  --font-head: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Onest", "Noto Sans Arabic", system-ui, sans-serif;
+  --font-head: "Bricolage Grotesque", "Noto Sans Arabic", system-ui, sans-serif;
 
   /* Sabit marka renkleri: temaya göre değişmez */
   --deep: #0b1e66;
@@ -179,6 +179,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offs
   padding: var(--top) calc(20px + env(safe-area-inset-right, 0px)) 20px calc(20px + env(safe-area-inset-left, 0px));
   display: flex; flex-direction: column; gap: 20px;
 }
+/* Taşan içerikte düğmeler/kartlar ezilmesin: kaydırma alanının doğrudan çocukları küçülmez. */
+.scroll > * { flex-shrink: 0; }
 .scroll.pad24 { padding-left: calc(24px + env(safe-area-inset-left, 0px)); padding-right: calc(24px + env(safe-area-inset-right, 0px)); }
 .foot {
   padding: 12px calc(20px + env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 20px) calc(20px + env(safe-area-inset-left, 0px));
@@ -256,8 +258,17 @@ legend { padding: 0; }
 ::selection { background: var(--sky); color: var(--deep); }
 input, textarea { caret-color: var(--primary); }
 .scroll { scrollbar-width: thin; scrollbar-color: var(--ring) transparent; }
+.shn { display: block; font-size: 12px; line-height: 1.4; color: var(--amber); font-weight: 500; margin-top: 2px; }
 .tnum { font-variant-numeric: tabular-nums; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Çok dilli / sağdan sola (RTL).
+   Fiziksel yönler yalnızca env(safe-area-inset-*) ile birlikte kalır: çentik/kenar payı cihazın sol-sağıdır,
+   metin yönüne göre değişmez. Diğer her yerde mantıksal özellikler (inline-start/end) kullanılır. */
+:root[dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+/* Arapça bitişik yazılır: negatif harf aralığı harfleri koparır; sıkı satır yüksekliği işaretleri keser. */
+:root[lang="ar"] *, :root[lang="ar"] *::before, :root[lang="ar"] *::after { letter-spacing: normal !important; }
+:root[lang="ar"] :is(h1, h2, h3, .cap b) { line-height: 1.4 !important; }

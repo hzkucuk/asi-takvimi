@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- INTERNET yalnızca debug yapıda (Vite dev sunucusu) gerekir; bkz. src/debug/AndroidManifest.xml.
          Release yapıda uygulama hiçbir ağ iznine sahip değildir. -->
+
+    <!-- ML Kit belge tarayıcı kitaplığı manifestine INTERNET ekler; uygulamada ağ izni olmayacak: birleşimden çıkarılır.
+         (Debug yapı kendi INTERNET iznini src/debug/AndroidManifest.xml'de bildirir.) -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
 
     <!-- Android 11+ paket görünürlüğü: yalnızca paylaşma/arama/e-posta/SMS/WhatsApp bağlantıları için gereken intent'ler. -->
     <queries>
@@ -50,7 +55,48 @@
                 
             </intent-filter>
             <!-- DEEP LINK PLUGIN. AUTO-GENERATED. DO NOT REMOVE. -->
+            <!-- .asitakvimi eşitleme dosyası. Ödünleşim: ACTION_SEND'de yol deseni yoktur; bu yüzden SEND yalnızca
+                 kendi MIME'ımıza ve application/octet-stream'e bağlanır ("*/*" bilerek YOK: uygulama her paylaşımda
+                 listelenirdi). Gelen dosyanın adı .asitakvimi ile bitmiyorsa ve MIME bizimki değilse kod yok sayar. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" android:mimeType="application/vnd.zafersoftware.asitakvimi" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <!-- WhatsApp vb. dosyayı uzantısız content:// adresiyle ve application/octet-stream olarak açar;
+                     yol deseni bu yüzden eşleşmez. Filtre MIME ile açıktır; dosyanın bizim olup olmadığını
+                     SyncFiles.kt içerikteki "ASISYNC1" imzasıyla denetler, değilse yok sayar. -->
+                <data android:scheme="content" android:mimeType="application/octet-stream" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/vnd.zafersoftware.asitakvimi" />
+                <data android:mimeType="application/octet-stream" />
+            </intent-filter>
         </activity>
+
+        <!-- Ana ekran widget'ları (küçük 2x2, orta 4x2). Veri JS'ten widgetUpdate ile SharedPreferences'a yazılır. -->
+        <receiver android:name=".media.AsiWidgetSmall" android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="com.zafersoftware.asitakvimi.WIDGET_MIDNIGHT" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_small_info" />
+        </receiver>
+        <receiver android:name=".media.AsiWidgetMedium" android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_medium_info" />
+        </receiver>
 
         <provider
           android:name="androidx.core.content.FileProvider"

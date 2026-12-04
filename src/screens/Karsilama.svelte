@@ -1,25 +1,26 @@
 <script lang="ts">
   import Nazar from "../components/Nazar.svelte";
+  import { t } from "../lib/i18n.svelte";
 </script>
 
 <main class="screen glass drench">
   <div class="scroll pad24 body">
     <header>
-      <span class="name">Aşı Takvimi</span>
-      <a class="linkbtn skip" href="#/cocuk-ekle">Atla</a>
+      <span class="name">{t("app.name")}</span>
+      <a class="linkbtn skip" href="#/cocuk-ekle">{t("common.skip")}</a>
     </header>
 
     <div class="hero">
-      <Nazar size={300} pin label="Nazar boncuğu; gözbebeğinde bir bebek yüzü" />
+      <Nazar size={300} pin label={t("welcome.nazarLabel")} />
     </div>
 
     <div class="copy">
-      <h1>Hiçbir aşıyı kaçırmayın.</h1>
-      <p>Sağlık Bakanlığı'nın güncel takvimi, doğum tarihini girdiğiniz anda hazır. Zamanı gelince size hatırlatırız.</p>
+      <h1>{t("welcome.title")}</h1>
+      <p>{t("welcome.text")}</p>
     </div>
 
     <div class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
-    <a class="btn" href="#/gizlilik">Başlayalım</a>
+    <a class="btn" href="#/gizlilik">{t("welcome.start")}</a>
   </div>
 </main>
 

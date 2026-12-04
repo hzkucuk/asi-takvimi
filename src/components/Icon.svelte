@@ -44,6 +44,8 @@
     user: [c(12, 8, 4), p("M4 21c.8-4 4-6 8-6s7.2 2 8 6")],
   } satisfies Record<string, Shape[]>;
 
+  /** Yöne bağlı simgeler: sağdan sola dilde yatay aynalanır (.rtl-flip, app.css). */
+  const DIRECTIONAL = new Set<string>(["back", "chevron"]);
   export type IconName = keyof typeof ICONS;
   export { ICONS };
 </script>
@@ -55,6 +57,7 @@
 </script>
 
 <svg
+  class:rtl-flip={DIRECTIONAL.has(name)}
   width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
   stroke-width={stroke} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"
 >

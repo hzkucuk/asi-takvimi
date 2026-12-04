@@ -1,21 +1,25 @@
 <script lang="ts">
   import { onMount, untrack } from "svelte";
-  import { api, errorMessage, type Dose, type DoseStatus } from "../lib/api";
+  import { api, type Dose, type DoseStatus } from "../lib/api";
+  import { doseLabel, doseVaccineName, ineligibleText, periodLabel } from "../lib/catalog-i18n";
+  import { errorText, t, type MessageKey } from "../lib/i18n.svelte";
   import { addDays, formatLong, isValidISO } from "../lib/date";
   import { app, childById, dosesOf, findDose, refresh } from "../lib/state.svelte";
   import { doseMeta, isPending, sameVisit } from "../lib/schedule";
   import { closeSheet, router } from "../lib/router.svelte";
   import { showToast } from "../lib/toast.svelte";
+  import DoseExtras from "../components/DoseExtras.svelte";
   import Icon from "../components/Icon.svelte";
+  import Hint from "../components/Hint.svelte";
 
   interface Props { doseId: number }
   let { doseId }: Props = $props();
 
   type Choice = "a" | "b" | "other";
-  const STATUSES: { id: Exclude<DoseStatus, "planned">; label: string }[] = [
-    { id: "done", label: "Yapıldı" },
-    { id: "postponed", label: "Ertelendi" },
-    { id: "skipped", label: "Yapılmayacak" },
+  const STATUSES: { id: Exclude<DoseStatus, "planned">; label: MessageKey }[] = [
+    { id: "done", label: "record.status.done" },
+    { id: "postponed", label: "record.status.postponed" },
+    { id: "skipped", label: "record.status.skipped" },
   ];
 
   // Başlangıç değerleri açıldığı andaki doza göre bir kez alınır (alt sayfa {#key} ile yeniden kurulur).
@@ -43,6 +47,8 @@
   let error = $state("");
   // Erteleme kaydedildikten sonra "Takvime ekle" önerisi için doz kimliği.
   let offer = $state<number | null>(null);
+  // "Yapıldı" kaydından sonra isteğe bağlı ekler (aşı sonrası takip, etiket fotoğrafı) için ilk dozun kimliği.
+  let afterDone = $state<number | null>(null);
   const canCalendar = $derived(!!dose && isPending(dose) && dose.due_date >= app.today);
 
   function initialChoice(): Choice {
@@ -68,16 +74,16 @@
 
   const dateOptions = $derived(
     status === "done"
-      ? ["Bugün", "Dün", "Başka tarih…"]
+      ? [t("record.dateOpt.today"), t("record.dateOpt.yesterday"), t("record.dateOpt.other")]
       : status === "postponed"
-        ? ["1 hafta sonra", "2 hafta sonra", "Tarih seç…"]
+        ? [t("record.dateOpt.week1"), t("record.dateOpt.week2"), t("record.dateOpt.pick")]
         : [],
   );
   const dateLabel = $derived(
-    status === "postponed" ? "Yeni randevu tarihi" : status === "skipped" ? "Doktorunuzun kararıysa not düşebilirsiniz" : "Ne zaman yapıldı?",
+    status === "postponed" ? t("record.label.postponed") : status === "skipped" ? t("record.label.skipped") : t("record.label.done"),
   );
   const cta = $derived(
-    status === "done" ? `${targets.length} aşıyı yapıldı olarak kaydet` : status === "postponed" ? "Yeni tarihi kaydet" : "Kaydet",
+    status === "done" ? t("record.cta.done", { count: targets.length }) : status === "postponed" ? t("record.cta.postponed") : t("record.cta.skipped"),
   );
 
   function chosenDate(): string {
@@ -94,14 +100,14 @@
   }
 
   function validate(date: string): string {
-    if (targets.length === 0) return "En az bir aşı seçin.";
+    if (targets.length === 0) return t("record.err.none");
     if (status === "done") {
-      if (!isValidISO(date)) return "Lütfen yapıldığı tarihi seçin.";
-      if (date > app.today) return "Yapılma tarihi gelecekte olamaz.";
-      if (child && date < child.birth_date) return "Yapılma tarihi doğum tarihinden önce olamaz.";
+      if (!isValidISO(date)) return t("record.err.doneDate");
+      if (date > app.today) return t("record.err.doneFuture");
+      if (child && date < child.birth_date) return t("record.err.doneBirth");
     } else if (status === "postponed") {
-      if (!isValidISO(date)) return "Lütfen yeni randevu tarihini seçin.";
-      if (date < app.today) return "Yeni tarih bugünden önce olamaz.";
+      if (!isValidISO(date)) return t("record.err.newDate");
+      if (date < app.today) return t("record.err.newPast");
     }
     return "";
   }
@@ -125,14 +131,18 @@
       }
       await refresh();
       if (status === "postponed") {
-        showToast("Yeni tarih kaydedildi.");
+        showToast(t("record.saved.newDate"));
         offer = ids[0];
         return;
       }
-      showToast(ids.length > 1 ? `${ids.length} aşı kaydedildi.` : "Kaydedildi.");
+      showToast(ids.length > 1 ? t("record.saved.many", { count: ids.length }) : t("record.saved.one"));
+      if (status === "done") {
+        afterDone = ids[0];
+        return;
+      }
       closeSheet(router.route);
     } catch (e) {
-      error = errorMessage(e);
+      error = errorText(e);
       await refresh().catch(() => {});
     } finally {
       busy = false;
@@ -156,7 +166,7 @@
     try {
       await api.addDoseToCalendar(id);
     } catch (e) {
-      showToast(errorMessage(e), "error");
+      showToast(errorText(e), "error");
     } finally {
       busy = false;
     }
@@ -169,10 +179,10 @@
     try {
       await api.updateDose(dose.id, { status: "planned", done_date: null, place: null, lot_no: null, note: null });
       await refresh();
-      showToast("Kayıt geri alındı.");
+      showToast(t("record.undone"));
       closeSheet(router.route);
     } catch (e) {
-      error = errorMessage(e);
+      error = errorText(e);
     } finally {
       busy = false;
     }
@@ -217,38 +227,40 @@
 
 {#if dose}
   <div class="overlay" role="presentation" onkeydown={onKey}>
-    <button type="button" class="scrim" tabindex="-1" aria-label="Kapat" onclick={() => closeSheet(router.route)}></button>
+    <button type="button" class="scrim" tabindex="-1" aria-label={t("common.close")} onclick={() => closeSheet(router.route)}></button>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ak-t" tabindex="-1" bind:this={sheet}>
       <div class="grab" aria-hidden="true"></div>
       <div class="head">
         <div class="ht">
-          <span class="sub">{child?.name} · {meta?.yasMetin ?? dose.vaccine_name} · planlanan {formatLong(dose.due_date)}</span>
-          <h1 id="ak-t">Aşı kaydı</h1>
+          <span class="sub">{t("record.sub", { child: child?.name ?? "", what: meta ? periodLabel(meta.yasMetin) : doseVaccineName(dose), date: formatLong(dose.due_date) })}</span>
+          <h1 id="ak-t">{t("record.title")}</h1>
         </div>
-        <button type="button" class="x" aria-label="Kapat" onclick={() => closeSheet(router.route)}><Icon name="close" size={18} stroke={2.2} /></button>
+        <button type="button" class="x" aria-label={t("common.close")} onclick={() => closeSheet(router.route)}><Icon name="close" size={18} stroke={2.2} /></button>
       </div>
 
-      <div class="seg stat" role="radiogroup" aria-label="Durum">
+      <div class="seg stat" role="radiogroup" aria-label={t("record.status")}>
         {#each STATUSES as s (s.id)}
-          <button type="button" role="radio" aria-checked={status === s.id} onclick={() => pickStatus(s.id)}>{s.label}</button>
+          <button type="button" role="radio" aria-checked={status === s.id} onclick={() => pickStatus(s.id)}>{t(s.label)}</button>
         {/each}
       </div>
 
-      {#if offer === null}
+      {#if offer === null && afterDone === null}
       {#if list.length > 1}
         <fieldset class="visit">
-          <legend>Aynı ziyarette yapılanlar</legend>
+          <legend>{t("record.sameVisit")}</legend>
           {#each list as d (d.id)}
             <label class="vrow">
               <input type="checkbox" class="check" checked={selected[d.id] !== false} onchange={() => (selected[d.id] = selected[d.id] === false)} />
-              <b>{d.vaccine_name}</b>
-              <span>{d.dose_label}</span>
+              <b>{doseVaccineName(d)}</b>
+              <span>{doseLabel(d.dose_label)}</span>
             </label>
           {/each}
         </fieldset>
       {:else}
-        <p class="one"><b>{dose.vaccine_name}</b> · {dose.dose_label}</p>
+        <p class="one"><b>{doseVaccineName(dose)}</b> · {doseLabel(dose.dose_label)}</p>
       {/if}
+      {#if list.some((d) => d.shifted && isPending(d))}<p class="shn">{t("dose.shifted")}</p>{/if}
+      {#each list.filter((d) => ineligibleText(d)) as d (d.id)}<p class="shn">{ineligibleText(d)}</p>{/each}
 
       {#if dateOptions.length > 0}
         <fieldset class="dates">
@@ -261,7 +273,7 @@
           </div>
           {#if choice === "other"}
             <input
-              class="input small" type="date" aria-label={status === "done" ? "Yapıldığı tarih" : "Yeni randevu tarihi"}
+              class="input small" type="date" aria-label={status === "done" ? t("record.aria.doneDate") : t("record.aria.newDate")}
               bind:value={custom} max={status === "done" ? app.today : undefined}
               min={status === "done" ? child?.birth_date : app.today}
             />
@@ -272,47 +284,57 @@
       {/if}
 
       <button type="button" class="more" aria-expanded={showMore} aria-controls="ak-more" disabled={status === "skipped"} onclick={() => (more = !more)}>
-        <span>Detay ekle (isteğe bağlı)</span>
-        <small>yer, seri no, not</small>
+        <span>{t("record.more")}</span>
+        <small>{t("record.moreSmall")}</small>
       </button>
       {#if showMore}
         <div class="details" id="ak-more">
           {#if status !== "skipped"}
-            <label>Nerede yapıldı
-              <input class="input small" type="text" bind:value={place} maxlength="100" placeholder="Örn. 3 No'lu Aile Sağlığı Merkezi" />
+            <label>{t("record.place")}
+              <input class="input small" type="text" bind:value={place} maxlength="100" placeholder={t("record.placePh")} />
             </label>
-            <label>Seri / lot no
-              <input class="input small" type="text" bind:value={lot} maxlength="50" disabled={!single} placeholder="Aşı kartındaki etiketten" />
-              {#if !single}<span class="hint">Birden fazla aşı seçiliyken seri no girilmez.</span>{/if}
+            <label>{t("record.lot")}
+              <input class="input small" type="text" dir="auto" bind:value={lot} maxlength="50" disabled={!single} placeholder={t("record.lotPh")} />
+              {#if !single}<span class="hint">{t("record.lotMulti")}</span>{/if}
             </label>
           {/if}
-          <label>{status === "skipped" ? "Neden yapılmayacak?" : "Not ya da gözlenen yan etki"}
-            <textarea class="input small" rows="2" bind:value={note} maxlength="500" placeholder={status === "skipped" ? "Örn. doktor ertelemeyi önerdi" : "Örn. akşam hafif ateş oldu"}></textarea>
+          <label>{status === "skipped" ? t("record.note.skipped") : t("record.note.other")}
+            <textarea class="input small" rows="2" bind:value={note} maxlength="500" placeholder={status === "skipped" ? t("record.notePh.skipped") : t("record.notePh.other")}></textarea>
           </label>
         </div>
       {/if}
 
       {#if error}<p class="err" role="alert">{error}</p>{/if}
 
+      {#if dose.status === "done" && status === "done"}<DoseExtras childId={dose.child_id} doseId={dose.id} />{/if}
+
       <button type="button" class="btn" disabled={busy || targets.length === 0} onclick={save}>{cta}</button>
       {#if canCalendar}
-        <button type="button" class="btn outline" disabled={busy} onclick={() => addToCalendar(doseId)}>Takvime ekle</button>
+        <button type="button" class="btn outline" disabled={busy} onclick={() => addToCalendar(doseId)}>{t("common.addToCalendar")}</button>
       {/if}
 
+      {#if list.some((d) => d.shifted && isPending(d))}<Hint id="hint.catchUp" />{:else}<Hint id="hint.recordDose" />{/if}
+
+      {:else if afterDone !== null}
+        <div class="offer">
+          <p>{t("record.after.title")}</p>
+          <DoseExtras childId={dose.child_id} doseId={afterDone} />
+          <button type="button" class="btn" onclick={() => closeSheet(router.route)}>{t("common.ok")}</button>
+        </div>
       {:else}
         <div class="offer">
-          <p>Yeni randevu tarihini telefonunuzun takvimine de ekleyebilirsiniz.</p>
-          <button type="button" class="btn outline" disabled={busy} onclick={() => addToCalendar(offer!)}>Takvime ekle</button>
-          <button type="button" class="btn" onclick={() => closeSheet(router.route)}>Tamam</button>
+          <p>{t("record.offer")}</p>
+          <button type="button" class="btn outline" disabled={busy} onclick={() => addToCalendar(offer!)}>{t("common.addToCalendar")}</button>
+          <button type="button" class="btn" onclick={() => closeSheet(router.route)}>{t("common.ok")}</button>
         </div>
       {/if}
 
       <div class="links">
         {#if !dose.is_custom}
-          <a href="#/asi/{encodeURIComponent(dose.vaccine_code)}?cocuk={dose.child_id}">Aşı hakkında bilgi</a>
+          <a href="#/asi/{encodeURIComponent(dose.vaccine_code)}?cocuk={dose.child_id}">{t("record.info")}</a>
         {/if}
         {#if dose.status !== "planned"}
-          <button type="button" disabled={busy} onclick={undo}>Kaydı geri al</button>
+          <button type="button" disabled={busy} onclick={undo}>{t("record.undo")}</button>
         {/if}
       </div>
     </div>
@@ -334,13 +356,13 @@
   .ht { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .sub { font-size: 13px; color: var(--text-2); overflow-wrap: anywhere; }
   h1 { font-weight: 800; font-size: 22px; letter-spacing: -0.3px; }
-  .x { width: 44px; height: 44px; margin: -2px -4px 0 0; border: 0; background: transparent; color: var(--text); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .x { width: 44px; height: 44px; margin: -2px 0 0; margin-inline-end: -4px; border: 0; background: transparent; color: var(--text); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .stat { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .visit { display: flex; flex-direction: column; gap: 4px; }
   .visit legend, .dates legend { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
   .vrow { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 12px; background: var(--bg); cursor: pointer; }
   .vrow b { font-size: 15px; font-weight: 600; }
-  .vrow span { font-size: 13px; color: var(--text-2); margin-left: auto; white-space: nowrap; }
+  .vrow span { font-size: 13px; color: var(--text-2); margin-inline-start: auto; white-space: nowrap; }
   .one { font-size: 15px; }
   .one b { font-weight: 600; }
   .chips { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -348,7 +370,7 @@
   .chip[aria-pressed="true"] { background: var(--primary-soft); color: var(--primary-ink); border: 1.5px solid var(--primary); }
   .input.small { height: 46px; border-radius: 12px; font-size: 15px; padding: 0 14px; margin-top: 10px; }
   textarea.input.small { height: auto; padding: 12px 14px; }
-  .more { display: flex; align-items: center; justify-content: space-between; min-height: 46px; border: 0; border-top: 1px solid var(--line-soft); background: transparent; padding: 0; font-size: 15px; font-weight: 600; color: var(--primary); text-align: left; gap: 8px; }
+  .more { display: flex; align-items: center; justify-content: space-between; min-height: 46px; border: 0; border-top: 1px solid var(--line-soft); background: transparent; padding: 0; font-size: 15px; font-weight: 600; color: var(--primary); text-align: start; gap: 8px; }
   .more small { font-size: 13px; color: var(--text-2); font-weight: 500; }
   .more:disabled { cursor: default; }
   .details { display: flex; flex-direction: column; gap: 10px; }
@@ -359,5 +381,5 @@
   .offer p { font-size: 15px; line-height: 1.5; }
   .links { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   .links a, .links button { min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; background: none; border: 0; padding: 0 4px; color: var(--primary); text-decoration: none; }
-  .links button { color: var(--warn); margin-left: auto; }
+  .links button { color: var(--warn); margin-inline-start: auto; }
 </style>

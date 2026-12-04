@@ -4,12 +4,17 @@ mod calendar;
 mod commands;
 mod db;
 mod error;
+mod growth;
+mod i18n;
 #[cfg_attr(not(mobile), allow(dead_code))]
 mod event;
 mod notify;
+mod reconcile;
+mod photos;
 mod report;
 mod share;
 mod store;
+mod sync;
 mod validate;
 mod voice;
 
@@ -37,6 +42,18 @@ pub fn run() {
             std::fs::create_dir_all(&dir)?;
             let conn = db::open(&dir.join("asi_takvimi.db"))
                 .map_err(|e| Box::<dyn std::error::Error>::from(e.to_string()))?;
+            // Takvim sürümü yükseltmesi: yeni katalogdaki değişiklikleri mevcut çocuklara uygula.
+            let mut conn = conn;
+            if let Err(e) = reconcile::reconcile_schedule(&mut conn, store::today(), calendar::catalog(), calendar::SCHEDULE_VERSION) {
+                eprintln!("[asi-takvimi] takvim güncellemesi uygulanamadı: {e}");
+            }
+            // Eşitlemede reddedilen/bekleyen satırları (yeni katalog, geç gelen ebeveyn) yeniden dene.
+            if sync::in_family(&conn) {
+                if let Err(e) = sync::apply::retry_pending(&mut conn, &dir.join(photos::PHOTO_DIR), store::today()) {
+                    eprintln!("[asi-takvimi] bekleyen eşitleme satırları işlenemedi: {e}");
+                }
+            }
+            i18n::set_current(i18n::from_db(&conn));
             app.manage(db::Db(Mutex::new(conn)));
             voice::install(app.handle());
             // Her açılışta bildirimleri yeniden kur.
@@ -71,6 +88,35 @@ pub fn run() {
             commands::update_contact,
             commands::delete_contact,
             commands::set_child_doctor,
+            commands::list_growth,
+            commands::add_growth,
+            commands::update_growth,
+            commands::delete_growth,
+            commands::growth_percentiles,
+            commands::growth_curves,
+            commands::list_reactions,
+            commands::add_reaction,
+            commands::update_reaction,
+            commands::delete_reaction,
+            commands::photo_import,
+            commands::photo_list,
+            commands::photo_update,
+            commands::photo_delete,
+            commands::photo_data,
+            commands::family_create,
+            commands::family_invite,
+            commands::family_join_preview,
+            commands::family_join,
+            commands::family_status,
+            commands::family_leave,
+            commands::family_remove_peer,
+            commands::sync_export,
+            commands::sync_preview,
+            commands::sync_apply,
+            commands::sync_discard,
+            commands::sync_confirm_match,
+            commands::schedule_update_summary,
+            commands::schedule_update_dismiss,
             commands::build_report,
             commands::share_report,
             commands::contact_action,

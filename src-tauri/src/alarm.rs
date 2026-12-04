@@ -5,7 +5,8 @@
 //! (çocuk + gün) üzerinden deterministik UUID'dir. Android ve masaüstünde işlem yoktur ("unsupported").
 
 use crate::error::{AppError, AppResult};
-use crate::notify::{dose_label, fire_time};
+use crate::i18n::{self, Lang};
+use crate::notify::{dose_label_l, fire_time};
 use crate::report::sanitize;
 use crate::store::{self, NotifDose};
 use chrono::{DateTime, Duration, Local, NaiveDate};
@@ -17,7 +18,6 @@ use tauri::{AppHandle, Manager, Runtime};
 pub const MAX_ALARMS: usize = 10;
 /// Bugünden itibaren bakılan gün sayısı.
 pub const HORIZON_DAYS: i64 = 60;
-const HIDDEN_TITLE: &str = "Aşı randevusu";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PlannedAlarm {
@@ -51,7 +51,12 @@ pub fn alarm_uuid(child_id: i64, date: NaiveDate) -> String {
 
 /// Saf planlama. Yalnızca bugün ve sonraki `HORIZON_DAYS` gün içindeki dozlar; geçmiş (saati geçmiş dahil)
 /// elenir; (çocuk, gün) gruplanır; en erken `MAX_ALARMS` alarm.
+#[cfg(test)]
 pub fn plan(doses: &[NotifDose], hour: u32, hide_content: bool, now: DateTime<Local>) -> Vec<PlannedAlarm> {
+    plan_l(doses, hour, hide_content, Lang::Tr, now)
+}
+
+pub fn plan_l(doses: &[NotifDose], hour: u32, hide_content: bool, lang: Lang, now: DateTime<Local>) -> Vec<PlannedAlarm> {
     let today = now.date_naive();
     let last = today + Duration::days(HORIZON_DAYS);
     let soon = now + Duration::minutes(1);
@@ -61,7 +66,7 @@ pub fn plan(doses: &[NotifDose], hour: u32, hide_content: bool, now: DateTime<Lo
             .entry((d.due_date, d.child_id))
             .or_insert_with(|| (d.child_name.clone(), vec![]))
             .1
-            .push(dose_label(d));
+            .push(dose_label_l(lang, d));
     }
     let mut out = vec![];
     for ((date, child_id), (name, labels)) in groups {
@@ -70,9 +75,12 @@ pub fn plan(doses: &[NotifDose], hour: u32, hide_content: bool, now: DateTime<Lo
             continue;
         }
         let (title, body) = if hide_content {
-            (HIDDEN_TITLE.to_string(), None)
+            (i18n::t(lang, "e.hidden", &[]), None)
         } else {
-            (format!("Aşı günü: {}", sanitize(&name, 60)), Some(sanitize(&labels.join(", "), 200)))
+            (
+                format!("{}: {}", i18n::t(lang, "n.day", &[]), i18n::iso(lang, &sanitize(&name, 60))),
+                Some(sanitize(&i18n::join(lang, &labels), 200)),
+            )
         };
         out.push(PlannedAlarm { id: alarm_uuid(child_id, date), at, title, body });
     }
@@ -126,7 +134,7 @@ pub fn sync<R: Runtime>(app: &AppHandle<R>) {
             let hour = settings["reminder_hour"].parse().unwrap_or(10);
             let hide = settings["notify_hide_content"] == "1";
             match store::pending_for_notifications(&conn) {
-                Ok(doses) => plan(&doses, hour, hide, Local::now()),
+                Ok(doses) => plan_l(&doses, hour, hide, Lang::from_code(&settings["dil"]), Local::now()),
                 Err(_) => return,
             }
         }

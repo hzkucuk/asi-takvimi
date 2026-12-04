@@ -1,5 +1,8 @@
 <script lang="ts">
-  import { api, errorMessage, type DoseView } from "../lib/api";
+  import { api, type DoseView } from "../lib/api";
+  import { doseLabel, ineligibleText, periodLabel } from "../lib/catalog-i18n";
+  import { dismissScheduleUpdate, family } from "../lib/family.svelte";
+  import { errorText, t } from "../lib/i18n.svelte";
   import { app, dosesOf } from "../lib/state.svelte";
   import { dayOf, diffDays, formatLong, formatToday, monthTag, relativeDays } from "../lib/date";
   import { doseListText, doseMeta, groupDoses, isPending, ringSegs, shortName, visitGroups } from "../lib/schedule";
@@ -7,6 +10,8 @@
   import { showToast } from "../lib/toast.svelte";
   import Avatar from "../components/Avatar.svelte";
   import BottomNav from "../components/BottomNav.svelte";
+  import Hint from "../components/Hint.svelte";
+  import FamilyBanner from "../components/FamilyBanner.svelte";
   import Icon from "../components/Icon.svelte";
   import Nazar from "../components/Nazar.svelte";
 
@@ -27,11 +32,7 @@
 
   function groupTitle(g: DoseView[]): string {
     const m = g.map((d) => doseMeta(app.index, d)).find((x) => x !== null);
-    return m ? m.yasMetin : "Özel aşı";
-  }
-
-  function tileLabel(n: number): string {
-    return n === 1 ? "1 aşı" : `${n} aşı`;
+    return m ? periodLabel(m.yasMetin) : t("group.customOne");
   }
 
   function upcomingHref(g: DoseView[]): string {
@@ -44,7 +45,7 @@
       app.permission = await api.notificationPermission(true);
       if (app.permission === "granted") await api.rescheduleNotifications();
     } catch (e) {
-      showToast(errorMessage(e), "error");
+      showToast(errorText(e), "error");
     }
   }
 </script>
@@ -54,27 +55,40 @@
     <header>
       <div class="ht">
         <span class="date">{formatToday(app.today)}</span>
-        <h1>Bugün</h1>
+        <h1>{t("today.title")}</h1>
       </div>
-      <a class="iconbtn" href="#/cocuk-ekle" aria-label="Çocuk ekle"><Icon name="plus" size={22} /></a>
+      <a class="iconbtn" href="#/cocuk-ekle" aria-label={t("common.addChild")}><Icon name="plus" size={22} /></a>
     </header>
+
+    {#if family.update}
+      <section class="upd" aria-labelledby="upd-t">
+        <a class="ubody" href="#/takvim-guncellemesi">
+          <Icon name="calendarCheck" size={22} />
+          <span class="ut"><b id="upd-t">{t("upd.title")}</b><span>{t("upd.cardText")}</span></span>
+          <Icon name="chevron" size={20} />
+        </a>
+        <button type="button" class="ux" aria-label={t("upd.dismiss")} onclick={dismissScheduleUpdate}><Icon name="close" size={18} /></button>
+      </section>
+    {/if}
+
+    <FamilyBanner />
 
     {#if app.permission === "denied"}
       <section class="warncard" aria-labelledby="izin-b">
         <Icon name="bell" size={22} />
         <div class="wtxt">
-          <b id="izin-b">Bildirimler kapalı</b>
-          <p>Aşı hatırlatmalarını alamazsınız. Telefonun ayarlarından Aşı Takvimi için bildirim iznini açın.</p>
-          <a class="btn small outline" href="#/ayarlar/bildirim">Bildirim ayarları</a>
+          <b id="izin-b">{t("today.denied.title")}</b>
+          <p>{t("today.denied.text")}</p>
+          <a class="btn small outline" href="#/ayarlar/bildirim">{t("today.denied.button")}</a>
         </div>
       </section>
     {:else if app.permission === "prompt"}
       <section class="warncard" aria-labelledby="izin-b">
         <Icon name="bell" size={22} />
         <div class="wtxt">
-          <b id="izin-b">Hatırlatmalar kapalı</b>
-          <p>Aşı zamanı gelince haber verebilmemiz için bildirim izni gerekiyor.</p>
-          <button type="button" class="btn small outline" onclick={askPermission}>Hatırlatmaları aç</button>
+          <b id="izin-b">{t("today.prompt.title")}</b>
+          <p>{t("today.prompt.text")}</p>
+          <button type="button" class="btn small outline" onclick={askPermission}>{t("today.prompt.button")}</button>
         </div>
       </section>
     {/if}
@@ -82,37 +96,38 @@
     {#if noChildren}
       <section class="empty">
         <Nazar size={150} eyes="closed" />
-        <h2>Henüz çocuk eklenmedi</h2>
-        <p>Doğum tarihini girin; Bakanlık takvimindeki tüm aşılar otomatik hesaplanır.</p>
-        <a class="btn" href="#/cocuk-ekle">Çocuk ekle</a>
+        <h2>{t("today.empty.title")}</h2>
+        <p>{t("today.empty.text")}</p>
+        <a class="btn" href="#/cocuk-ekle">{t("common.addChild")}</a>
+        <a class="how" href="#/yardim">{t("today.howTo")}</a>
       </section>
     {:else}
       {#if focus}
         <section class="glass hero" aria-labelledby="sira">
           {#if app.children.length > 1}
-            <div class="chips" role="group" aria-label="Çocuk seç">
+            <div class="chips" role="group" aria-label={t("today.pickChild")}>
               {#each app.children as c (c.id)}
                 <button type="button" class="chip" class:on={c.id === focus.id} aria-pressed={c.id === focus.id} onclick={() => (picked = c.id)}>
-                  <Avatar name={c.name} color={c.color} size={32} />
+                  <Avatar name={c.name} color={c.color} size={32} childId={c.id} />
                   <span>{c.name}</span>
-                  {#if lateKids.has(c.id)}<span class="ldot" aria-label="gecikmiş aşı var"></span>{/if}
+                  {#if lateKids.has(c.id)}<span class="ldot" aria-label={t("today.lateDot")}></span>{/if}
                 </button>
               {/each}
             </div>
           {/if}
-          <a class="eye" href="#/cocuk/{focus.id}" aria-label="{focus.name}: aşı çizelgesini aç">
-            <Nazar size={260} tone={focus.color} {segs} />
+          <a class="eye" href="#/cocuk/{focus.id}" aria-label={t("today.openChart", { name: focus.name })}>
+            <Nazar size={260} tone={focus.color} {segs} childId={focus.id} />
           </a>
           <div class="cap">
             {#if nextDose}
-              <span>{focus.name} · sıradaki</span>
-              <b id="sira">{shortName(app.index, nextDose)} · {nextDose.dose_label}</b>
+              <span>{t("today.next", { name: focus.name })}</span>
+              <b id="sira">{shortName(app.index, nextDose)} · {doseLabel(nextDose.dose_label)}</b>
               <span class="tnum">{formatLong(nextDose.due_date)} · {relativeDays(diffDays(app.today, nextDose.due_date))}</span>
             {:else}
               <span>{focus.name}</span>
-              <b id="sira">Bütün aşılar tamam</b>
+              <b id="sira">{t("today.allDone")}</b>
             {/if}
-            {#if segs.length}<small class="tnum">Halkada tamamlanan dönem: {segDone} / {segs.length}</small>{/if}
+            {#if segs.length}<small class="tnum">{t("today.ringDone", { done: segDone, total: segs.length })}</small>{/if}
           </div>
         </section>
       {/if}
@@ -123,21 +138,22 @@
             <h2 id="gec-{i}">{relativeDays(g[0].days_left)}</h2>
           </div>
           <div class="lwho">
-            <Avatar name={g[0].child_name} color={g[0].child_color} size={44} />
+            <Avatar name={g[0].child_name} color={g[0].child_color} size={44} childId={g[0].child_id} />
             <div class="ltxt">
-              <b>{g[0].child_name} · {groupTitle(g)} aşıları</b>
+              <b>{t("today.lateTitle", { name: g[0].child_name, title: groupTitle(g) })}</b>
               <span>{doseListText(app.index, g)}</span>
+              {#if g.some((d) => d.shifted)}<span class="shn">{t("dose.shifted")}</span>{/if}
             </div>
           </div>
           <div class="lbtns">
-            <a class="b1" href={withQuery(router.route, { kaydet: g[0].id })}>Yapıldı</a>
-            <a class="b2" href={withQuery(router.route, { kaydet: g[0].id, durum: "ertelendi" })}>Randevu tarihi gir</a>
+            <a class="b1" href={withQuery(router.route, { kaydet: g[0].id })}>{t("today.done")}</a>
+            <a class="b2" href={withQuery(router.route, { kaydet: g[0].id, durum: "ertelendi" })}>{t("today.enterDate")}</a>
           </div>
         </section>
       {/each}
 
       <section class="upc" aria-labelledby="yak">
-        <h2 id="yak">Yaklaşan</h2>
+        <h2 id="yak">{t("today.upcoming")}</h2>
         {#each upcoming as g, i (g[0].child_id + "|" + g[0].due_date)}
           <a class="urow" href={upcomingHref(g)}>
             <span class="tile" class:first={i === 0} aria-hidden="true">
@@ -146,24 +162,27 @@
             </span>
             <span class="utxt">
               {#if g.length === 1}
-                <b>{shortName(app.index, g[0])} · {g[0].dose_label}</b>
+                <b>{shortName(app.index, g[0])} · {doseLabel(g[0].dose_label)}</b>
                 <span>{g[0].child_name} · {groupTitle(g)} · {relativeDays(g[0].days_left)}</span>
               {:else}
-                <b>{tileLabel(g.length)} · {groupTitle(g)}</b>
+                <b>{t("today.vaccines", { count: g.length })} · {groupTitle(g)}</b>
                 <span>{g[0].child_name} · {doseListText(app.index, g)}</span>
               {/if}
+              {#if g.some((d) => d.shifted)}<span class="shn">{t("dose.shifted")}</span>{/if}
+              {#each g.filter((d) => ineligibleText(d)) as d (d.id)}<span class="shn">{ineligibleText(d)}</span>{/each}
             </span>
             <Icon name="chevron" size={20} />
           </a>
         {:else}
           {#if overdue.length === 0}
-            <p class="none">Önümüzdeki aylarda planlı aşı yok. Her şey yolunda görünüyor.</p>
+            <p class="none">{t("today.noneAll")}</p>
           {:else}
-            <p class="none">Yaklaşan başka aşı yok.</p>
+            <p class="none">{t("today.noneMore")}</p>
           {/if}
         {/each}
       </section>
 
+      <Hint id="hint.ring" />
     {/if}
   </div>
   <BottomNav active="bugun" />
@@ -175,6 +194,13 @@
   .date { font-size: 15px; color: var(--text-2); }
   h1 { font-weight: 800; font-size: 40px; letter-spacing: -1px; line-height: 1; }
   h2 { font-weight: 700; font-size: 18px; }
+  .upd { display: flex; align-items: stretch; background: var(--primary-soft); color: var(--primary-ink); border-radius: 18px; }
+  .ubody { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px; padding-inline-end: 4px; color: inherit; text-decoration: none; min-height: 56px; }
+  .ubody > :global(svg) { flex-shrink: 0; }
+  .ut { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .ut b { font-family: var(--font-head); font-weight: 700; font-size: 16px; }
+  .ut span { font-size: 13px; line-height: 1.4; color: var(--text-2); }
+  .ux { width: 44px; min-height: 44px; border: 0; background: transparent; color: var(--primary-ink); display: flex; align-items: center; justify-content: center; flex-shrink: 0; align-self: flex-start; margin: 4px; border-radius: 50%; }
   .warncard { align-items: flex-start; }
   .wtxt { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
   .wtxt p { font-size: 14px; line-height: 1.45; }
@@ -183,16 +209,17 @@
   .empty h2 { font-size: 22px; }
   .empty p { font-size: 15px; line-height: 1.5; color: var(--text-2); }
   .empty .btn { margin-top: 6px; }
+  .how { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding-inline: 12px; font-size: 14px; font-weight: 600; color: var(--primary-ink); text-underline-offset: 3px; }
 
   /* Nazar paneli */
   .hero { padding: 16px 16px 22px; display: flex; flex-direction: column; align-items: center; gap: 6px; flex-shrink: 0; box-shadow: 0 18px 36px var(--shadow); }
   .chips { display: flex; gap: 8px; align-self: stretch; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
   .chip {
-    position: relative; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 4px 14px 4px 4px; flex-shrink: 0;
+    position: relative; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 4px; padding-inline-end: 14px; flex-shrink: 0;
     border-radius: 999px; border: 0; background: rgba(255, 255, 255, 0.14); color: #ffffff; font-weight: 600; font-size: 15px;
   }
   .chip.on { background: #ffffff; color: var(--deep); }
-  .ldot { position: absolute; top: 2px; left: 28px; width: 12px; height: 12px; border-radius: 50%; background: var(--coral); border: 2px solid var(--deep); }
+  .ldot { position: absolute; top: 2px; inset-inline-start: 28px; width: 12px; height: 12px; border-radius: 50%; background: var(--coral); border: 2px solid var(--deep); }
   .eye { display: block; border-radius: 50%; margin-top: 4px; }
   .eye :global(svg) { width: min(66vw, 260px); height: auto; }
   .cap { display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; }
@@ -215,12 +242,13 @@
 
   /* Yaklaşan */
   .upc { display: flex; flex-direction: column; gap: 10px; }
-  .urow { display: flex; align-items: center; gap: 14px; background: var(--card); border-radius: 22px; padding: 12px 14px 12px 12px; text-decoration: none; color: var(--text); }
+  .urow { display: flex; align-items: center; gap: 14px; background: var(--card); border-radius: 22px; padding: 12px; padding-inline-end: 14px; text-decoration: none; color: var(--text); }
   .urow > :global(svg) { color: var(--icon-muted); flex-shrink: 0; }
   .tile { width: 52px; height: 52px; border-radius: 50%; background: var(--chip); color: var(--text-2); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
   .tile.first { background: var(--cob); color: #ffffff; }
   .tile b { font-family: var(--font-head); font-weight: 800; font-size: 19px; line-height: 1; font-variant-numeric: tabular-nums; }
   .tile span { font-size: 11px; font-weight: 700; }
+  .ltxt .shn, .utxt .shn { font-size: 12px; color: var(--amber); }
   .utxt { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
   .utxt b { font-weight: 600; font-size: 15px; }
   .utxt span { font-size: 13px; color: var(--text-2); }

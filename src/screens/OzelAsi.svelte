@@ -1,8 +1,11 @@
 <script lang="ts">
   import { untrack } from "svelte";
-  import { api, errorMessage } from "../lib/api";
+  import Hint from "../components/Hint.svelte";
+  import { api } from "../lib/api";
+  import { doseLabel, localizeSuggestion, storedDoseLabel } from "../lib/catalog-i18n";
+  import { errorText, t } from "../lib/i18n.svelte";
   import { addDays, addMonths, formatShort, isValidISO } from "../lib/date";
-  import { INTERVALS } from "../lib/schedule";
+  import { INTERVALS, intervalLabel } from "../lib/schedule";
   import { app, refresh } from "../lib/state.svelte";
   import { goBack } from "../lib/router.svelte";
   import { showToast } from "../lib/toast.svelte";
@@ -12,7 +15,7 @@
   let { childId }: Props = $props();
 
   const NAME_MAX = 60;
-  const suggestions = $derived(app.catalog?.ozel_oneriler ?? []);
+  const suggestions = $derived((app.catalog?.ozel_oneriler ?? []).map(localizeSuggestion));
 
   let picked = $state<number | null>(untrack(() => childId) ?? app.children[0]?.id ?? null);
   const child = $derived(app.children.find((c) => c.id === picked));
@@ -39,17 +42,18 @@
     name = i >= 0 ? suggestions[i].ad.slice(0, NAME_MAX) : "";
   }
 
+  /** Kaydedilen etiket her zaman Türkçe biçimdedir (rapor ve katalogla tutarlı); ekranda doseLabel ile çevrilir. */
   function label(i: number): string {
-    return count === 1 ? "Tek doz" : `${i + 1}. doz`;
+    return storedDoseLabel(i, count);
   }
 
   async function submit(ev: SubmitEvent) {
     ev.preventDefault();
     if (busy || picked === null) return;
     const n = name.trim();
-    if (!n) return void (error = "Lütfen aşının adını yazın.");
-    if (Array.from(n).length > NAME_MAX) return void (error = `Ad en fazla ${NAME_MAX} karakter olabilir.`);
-    if (!isValidISO(first)) return void (error = "Lütfen ilk doz tarihini seçin.");
+    if (!n) return void (error = t("custom.err.name"));
+    if (Array.from(n).length > NAME_MAX) return void (error = t("custom.err.nameLong", { max: NAME_MAX }));
+    if (!isValidISO(first)) return void (error = t("custom.err.first"));
     error = "";
     busy = true;
     let added = 0;
@@ -59,10 +63,10 @@
         added++;
       }
       await refresh();
-      showToast("Takvime eklendi.");
+      showToast(t("custom.added"));
       goBack(`/cocuk/${picked}`);
     } catch (e) {
-      error = added > 0 ? `${added} doz eklendi, kalanı eklenemedi: ${errorMessage(e)}` : errorMessage(e);
+      error = added > 0 ? t("custom.err.partial", { count: added, error: errorText(e) }) : errorText(e);
       if (added > 0) await refresh().catch(() => {});
     } finally {
       busy = false;
@@ -75,18 +79,18 @@
     <header>
       <BackButton fallback={picked !== null ? `/cocuk/${picked}` : "/rehber"} />
       <div class="ht">
-        <h1>Özel aşı ekle</h1>
+        <h1>{t("custom.title")}</h1>
         {#if child}<span>{child.name}</span>{/if}
       </div>
     </header>
 
     {#if app.children.length === 0}
-      <p class="hint">Özel aşı eklemek için önce bir çocuk ekleyin.</p>
-      <a class="btn" href="#/cocuk-ekle">Çocuk ekle</a>
+      <p class="hint">{t("custom.needChild")}</p>
+      <a class="btn" href="#/cocuk-ekle">{t("common.addChild")}</a>
     {:else}
       {#if app.children.length > 1}
         <div class="field">
-          <label for="oc">Çocuk</label>
+          <label for="oc">{t("custom.child")}</label>
           <select id="oc" class="input" bind:value={picked}>
             {#each app.children as c (c.id)}<option value={c.id}>{c.name}</option>{/each}
           </select>
@@ -94,54 +98,55 @@
       {/if}
 
       <fieldset>
-        <legend class="lbl">Hangi aşı?</legend>
+        <legend class="lbl">{t("custom.which")}</legend>
         <div class="chips">
           {#each suggestions as s, i (s.ad)}
             <button type="button" class="chip" aria-pressed={chip === i} onclick={() => pick(i)}>{s.ad.split(" (")[0]}</button>
           {/each}
-          <button type="button" class="chip" aria-pressed={chip === -1} onclick={() => pick(-1)}>Diğer</button>
+          <button type="button" class="chip" aria-pressed={chip === -1} onclick={() => pick(-1)}>{t("common.other")}</button>
         </div>
         {#if note}<p class="hint note">{note}</p>{/if}
       </fieldset>
 
       <div class="field">
-        <label for="on">Aşının adı</label>
-        <input id="on" class="input" type="text" bind:value={name} maxlength={NAME_MAX} placeholder="Örn. Rotavirüs aşısı" autocomplete="off" />
+        <label for="on">{t("custom.name")}</label>
+        <input id="on" class="input" type="text" bind:value={name} maxlength={NAME_MAX} placeholder={t("custom.namePh")} autocomplete="off" />
       </div>
 
       <div class="two">
         <div class="field">
-          <span class="lbl" id="dz">Doz sayısı</span>
+          <span class="lbl" id="dz">{t("custom.count")}</span>
           <div class="step" role="group" aria-labelledby="dz">
-            <button type="button" aria-label="Azalt" disabled={count <= 1} onclick={() => (count = Math.max(1, count - 1))}>−</button>
+            <button type="button" aria-label={t("custom.decrease")} disabled={count <= 1} onclick={() => (count = Math.max(1, count - 1))}>−</button>
             <b aria-live="polite">{count}</b>
-            <button type="button" aria-label="Artır" disabled={count >= 10} onclick={() => (count = Math.min(10, count + 1))}>+</button>
+            <button type="button" aria-label={t("custom.increase")} disabled={count >= 10} onclick={() => (count = Math.min(10, count + 1))}>+</button>
           </div>
         </div>
         <div class="field">
-          <label for="ar">Dozlar arası</label>
+          <label for="ar">{t("custom.interval")}</label>
           <select id="ar" class="input" bind:value={intervalId} disabled={count === 1}>
-            {#each INTERVALS as i (i.id)}<option value={i.id}>{i.label}</option>{/each}
+            {#each INTERVALS as i (i.id)}<option value={i.id}>{intervalLabel(i)}</option>{/each}
           </select>
         </div>
       </div>
 
       <div class="field">
-        <label for="ft">İlk doz tarihi</label>
+        <label for="ft">{t("custom.first")}</label>
         <input id="ft" class="input" type="date" bind:value={first} min="1900-01-01" max="2200-12-31" />
       </div>
 
       <div class="prev card">
-        <h2 class="subh">Oluşacak tarihler</h2>
+        <h2 class="subh">{t("custom.dates")}</h2>
         <ul>
-          {#each dates as d, i (i)}<li>{label(i)} · {formatShort(d)}</li>{/each}
+          {#each dates as d, i (i)}<li>{doseLabel(label(i))} · {formatShort(d)}</li>{/each}
         </ul>
       </div>
 
-      <p class="hint">Doktorunuzun önerdiği takvimi girin. Bu aşılar için uygulama kendi takvim önermez.</p>
+      <p class="hint">{t("custom.hint")}</p>
 
       {#if error}<p class="err" role="alert">{error}</p>{/if}
-      <button type="submit" class="btn end" disabled={busy}>Takvime ekle</button>
+      <button type="submit" class="btn end" disabled={busy}>{t("custom.submit")}</button>
+      <Hint id="hint.customVaccine" />
     {/if}
   </form>
 </main>

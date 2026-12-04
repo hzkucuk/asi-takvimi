@@ -23,6 +23,49 @@
 	<string>Aşı günü sabahı, telefon sessizdeyken de duyulan bir alarm kurmak için.</string>
 	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
 	<string>Aşı gününü takviminize yalnızca siz onayladığınızda eklemek için. Uygulama takviminizi okumaz.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Aşı kartını taramak için kamera kullanılır. Fotoğraflar yalnız telefonunuzda saklanır.</string>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<false/>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>com.zafersoftware.asitakvimi.sync</string>
+			<key>UTTypeDescription</key>
+			<string>Aşı Takvimi eşitleme dosyası</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>asitakvimi</string>
+				</array>
+				<key>public.mime-type</key>
+				<array>
+					<string>application/vnd.zafersoftware.asitakvimi</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Aşı Takvimi eşitleme dosyası</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.zafersoftware.asitakvimi.sync</string>
+			</array>
+		</dict>
+	</array>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>

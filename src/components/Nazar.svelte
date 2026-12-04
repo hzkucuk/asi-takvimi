@@ -4,11 +4,14 @@
 
 <script lang="ts">
   import BabyFace, { HAIRS } from "./BabyFace.svelte";
+  import { profileSrc } from "../lib/photos.svelte";
 
   // Nazar boncuğu; gözbebeğinde bebek. `segs` verilirse çevresinde aşı dönemi halkası çizilir:
   // her dönem bir dilim (yapıldı: beyaz yay, sıradaki: pirinç boncuk dizisi, geciken: mercan, plan: ince yarı saydam).
-  interface Props { size?: number; tone?: number; segs?: Seg[]; pin?: boolean; eyes?: "open" | "closed"; label?: string }
-  let { size = 300, tone = 0, segs = [], pin = false, eyes = "open", label }: Props = $props();
+  interface Props { size?: number; tone?: number; segs?: Seg[]; pin?: boolean; eyes?: "open" | "closed"; label?: string; photo?: string; childId?: number }
+  let { size = 300, tone = 0, segs = [], pin = false, eyes = "open", label, photo: photoProp, childId }: Props = $props();
+  // Profil fotoğrafı (data URL) varsa gözbebeğinde bebek çizimi yerine kırpılmış fotoğraf; yoksa çizim.
+  const photo = $derived(photoProp ?? (childId !== undefined ? profileSrc(childId) : undefined));
 
   const uid = $props.id();
   const ring = $derived(segs.length > 0);
@@ -55,6 +58,7 @@
     <radialGradient id="g{uid}" cx="0.35" cy="0.3" r="0.8">
       <stop offset="0" class="s0" /><stop offset="0.6" class="s1" /><stop offset="1" class="s2" />
     </radialGradient>
+    <clipPath id="c{uid}"><circle cx={cx} cy={cy} r={R * 0.6} /></clipPath>
   </defs>
   {#each arcs as a, i (i)}
     {#if a.s === "next"}
@@ -67,7 +71,11 @@
   <circle class="gl" cx={cx - R * 0.28} cy={cy - R * 0.34} r={R * 0.5} />
   <circle class="wh" cx={cx} cy={cy} r={R * 0.74} />
   <circle class="sk" cx={cx} cy={cy} r={R * 0.6} />
-  <g transform="translate({cx - 100 * k} {cy + R * 0.03 - 108 * k}) scale({k})"><BabyFace {hair} {eyes} /></g>
+  {#if photo}
+    <image href={photo} x={cx - R * 0.6} y={cy - R * 0.6} width={R * 1.2} height={R * 1.2} preserveAspectRatio="xMidYMid slice" clip-path="url(#c{uid})" />
+  {:else}
+    <g transform="translate({cx - 100 * k} {cy + R * 0.03 - 108 * k}) scale({k})"><BabyFace {hair} {eyes} /></g>
+  {/if}
   <path class="shine" stroke-width={R * 0.07} d="M{cx - R * 0.55} {cy - R * 0.62}q{R * 0.2} {-R * 0.18} {R * 0.42} {-R * 0.2}" />
   {#if pin}
     <!-- Askı: boncuğun deliğinden geçen pirinç halka (kapak yok; süs topu çağrışımı olmasın). -->

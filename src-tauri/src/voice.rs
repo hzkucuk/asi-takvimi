@@ -34,6 +34,12 @@ pub enum VoiceRequest {
     Kaydet { child: Option<String>, vaccine: Option<String> },
     /// `asitakvimi://siradaki`
     Siradaki,
+    /// `asitakvimi://aile#<kod>`: aileye katılma ÖNİZLEMESİ (asla otomatik katılmaz).
+    Aile { code: String },
+    /// `asitakvimi://bugun`: Bugün ekranını aç (widget).
+    Bugun,
+    /// `asitakvimi://takvim-guncellemesi`: takvim güncelleme özeti (bildirim).
+    TakvimGuncellemesi,
 }
 
 fn bad_link() -> AppError {
@@ -48,12 +54,23 @@ pub fn parse_url(url: &Url) -> AppResult<VoiceRequest> {
         || !url.username().is_empty()
         || url.password().is_some()
         || url.port().is_some()
-        || url.fragment().is_some()
         || !matches!(url.path(), "" | "/")
     {
         return Err(bad_link());
     }
     let host = url.host_str().ok_or_else(bad_link)?;
+    // Parça (#) yalnızca aile bağlantısında ve yalnızca orada izinlidir.
+    if (url.fragment().is_some()) != (host == "aile") {
+        return Err(bad_link());
+    }
+    if host == "aile" {
+        let frag = url.fragment().unwrap_or_default();
+        let clean = frag.len() <= 64 && frag.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-');
+        if url.query().is_some() || !clean || crate::sync::parse_code(frag).is_err() {
+            return Err(bad_link());
+        }
+        return Ok(VoiceRequest::Aile { code: frag.to_string() });
+    }
     let (mut child, mut vaccine): (Option<String>, Option<String>) = (None, None);
     let mut seen = 0u8;
     for (k, val) in url.query_pairs() {
@@ -79,6 +96,8 @@ pub fn parse_url(url: &Url) -> AppResult<VoiceRequest> {
     match host {
         "kaydet" => Ok(VoiceRequest::Kaydet { child, vaccine }),
         "siradaki" => Ok(VoiceRequest::Siradaki),
+        "bugun" => Ok(VoiceRequest::Bugun),
+        "takvim-guncellemesi" => Ok(VoiceRequest::TakvimGuncellemesi),
         _ => Err(bad_link()),
     }
 }
@@ -110,16 +129,18 @@ pub fn tr_fold(s: &str) -> String {
 /// (URL'den gelen metin içermez).
 #[derive(Debug, Clone, Serialize, PartialEq, Eq)]
 pub struct VoiceTarget {
-    /// "kaydet" | "siradaki"
+    /// "kaydet" | "siradaki" | "aile" | "bugun" | "takvim-guncellemesi"
     pub kind: &'static str,
+    /// Yalnızca "aile": katılma önizlemesine (`family_join_preview`) verilecek kod; kullanıcı onaylamadan katılınmaz.
+    pub family_code: Option<String>,
     pub child_id: Option<i64>,
     pub dose_id: Option<i64>,
-    pub notice: Option<&'static str>,
+    pub notice: Option<String>,
 }
 
 impl VoiceTarget {
     fn new(kind: &'static str) -> Self {
-        Self { kind, child_id: None, dose_id: None, notice: None }
+        Self { kind, family_code: None, child_id: None, dose_id: None, notice: None }
     }
 }
 
@@ -171,23 +192,24 @@ fn first_pending(conn: &Connection, child_id: i64, code: Option<&str>) -> AppRes
 /// Çocuk adı/kimliği ve aşı kodunu çözer. Yalnızca OKUR.
 pub fn resolve_voice_target(conn: &Connection, child: Option<&str>, vaccine: Option<&str>) -> AppResult<VoiceTarget> {
     let mut t = VoiceTarget::new("kaydet");
+    let lang = crate::i18n::from_db(conn);
     let children = store::list_children(conn)?;
     if children.is_empty() {
-        t.notice = Some("Önce bir çocuk ekleyin.");
+        t.notice = Some(crate::i18n::t(lang, "v.no_child", &[]));
         return Ok(t);
     }
     let Some(q) = child else {
-        t.notice = Some("Kaydetmek istediğiniz aşıya dokunun.");
+        t.notice = Some(crate::i18n::t(lang, "v.tap_dose", &[]));
         return Ok(t);
     };
     let c = match find_child(&children, q) {
         ChildMatch::One(c) => c,
         ChildMatch::None => {
-            t.notice = Some("Çocuk bulunamadı. Bugün ekranından aşıyı seçebilirsiniz.");
+            t.notice = Some(crate::i18n::t(lang, "v.child_not_found", &[]));
             return Ok(t);
         }
         ChildMatch::Ambiguous => {
-            t.notice = Some("Aynı adda birden fazla çocuk var. Bugün ekranından seçin.");
+            t.notice = Some(crate::i18n::t(lang, "v.child_ambiguous", &[]));
             return Ok(t);
         }
     };
@@ -197,14 +219,14 @@ pub fn resolve_voice_target(conn: &Connection, child: Option<&str>, vaccine: Opt
         Some(code) => match calendar::catalog().asilar.iter().find(|a| a.kod.eq_ignore_ascii_case(code)) {
             Some(a) => Some(a.kod.as_str()),
             None => {
-                t.notice = Some("Aşı bulunamadı. Çocuğun çizelgesinden seçebilirsiniz.");
+                t.notice = Some(crate::i18n::t(lang, "v.vaccine_not_found", &[]));
                 return Ok(t);
             }
         },
     };
     t.dose_id = first_pending(conn, c.id, code)?;
     if t.dose_id.is_none() {
-        t.notice = Some("Bekleyen doz yok. Çocuğun çizelgesi açıldı.");
+        t.notice = Some(crate::i18n::t(lang, "v.no_pending", &[]));
     }
     Ok(t)
 }
@@ -246,6 +268,9 @@ pub async fn take_voice_link(db: State<'_, Db>, inbox: State<'_, Inbox>) -> Resu
     let Some(req) = req else { return Ok(None) };
     Ok(Some(match req {
         VoiceRequest::Siradaki => VoiceTarget::new("siradaki"),
+        VoiceRequest::Bugun => VoiceTarget::new("bugun"),
+        VoiceRequest::TakvimGuncellemesi => VoiceTarget::new("takvim-guncellemesi"),
+        VoiceRequest::Aile { code } => VoiceTarget { family_code: Some(code), ..VoiceTarget::new("aile") },
         VoiceRequest::Kaydet { child, vaccine } => {
             resolve_voice_target(&*db.conn()?, child.as_deref(), vaccine.as_deref())?
         }
@@ -344,6 +369,15 @@ mod tests {
     }
 
     #[test]
+    fn parses_new_links() {
+        assert_eq!(parse_url(&u("asitakvimi://bugun")).unwrap(), VoiceRequest::Bugun);
+        assert_eq!(parse_url(&u("asitakvimi://takvim-guncellemesi")).unwrap(), VoiceRequest::TakvimGuncellemesi);
+        let code = crate::sync::encode_code(&[7u8; 15]);
+        let link = format!("asitakvimi://aile#{code}");
+        assert_eq!(parse_url(&u(&link)).unwrap(), VoiceRequest::Aile { code });
+    }
+
+    #[test]
     fn rejects_hostile_links() {
         let long = format!("asitakvimi://kaydet?cocuk={}", "a".repeat(61));
         let long_url = format!("asitakvimi://kaydet?cocuk=a&x={}", "a".repeat(600));
@@ -355,6 +389,12 @@ mod tests {
             "asitakvimi://user@kaydet",
             "asitakvimi://kaydet:80",
             "asitakvimi://kaydet#x",
+            "asitakvimi://aile",
+            "asitakvimi://aile#kisa",
+            "asitakvimi://aile?x=1#ABCDEFGHJKMNPQRSTVWXYZ01",
+            "asitakvimi://bugun#x",
+            "asitakvimi://bugun?x=1",
+            "asitakvimi://takvim-guncellemesi/x",
             "asitakvimi://kaydet?cocuk=a&cocuk=b",
             "asitakvimi://kaydet?x=1",
             "asitakvimi://kaydet?cocuk=",
@@ -479,5 +519,15 @@ mod tests {
         assert_eq!(t.child_id, None);
         let n: i64 = c.query_row("SELECT count(*) FROM doses", [], |r| r.get(0)).unwrap();
         assert!(n > 0);
+    }
+
+    #[test]
+    fn notices_follow_the_language_setting() {
+        let c = crate::db::open_memory();
+        assert_eq!(resolve_voice_target(&c, None, None).unwrap().notice.as_deref(), Some("Önce bir çocuk ekleyin."));
+        store::set_setting(&c, "dil", "en").unwrap();
+        assert_eq!(resolve_voice_target(&c, None, None).unwrap().notice.as_deref(), Some("Add a child first."));
+        store::set_setting(&c, "dil", "ar").unwrap();
+        assert_eq!(resolve_voice_target(&c, None, None).unwrap().notice.as_deref(), Some("أضيفوا طفلًا أولًا."));
     }
 }

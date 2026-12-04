@@ -1,5 +1,7 @@
 // Doz gruplama ve katalog eşleme yardımcıları (saf fonksiyonlar).
 import type { Catalog, CatalogVaccine, Dose } from "./api";
+import { doseLabel, periodLabel, vaccineShortName } from "./catalog-i18n";
+import { lowerLocale, t } from "./i18n.svelte";
 
 export interface DoseMeta { yasAy: number; yasMetin: string }
 export interface CatalogIndex {
@@ -26,10 +28,11 @@ export function doseMeta(idx: CatalogIndex, d: DoseLike): DoseMeta | null {
   return idx.doses.get(`${d.vaccine_code}|${d.dose_label}`) ?? null;
 }
 
-/** Listelerde kullanılan kısa aşı adı ("KKK", "Altılı karma"); katalogda yoksa kayıtlı ad. */
+/** Listelerde kullanılan kısa aşı adı ("KKK", "Altılı karma"); katalogda yoksa kayıtlı ad. Dil Türkçe değilse çeviri bindirilir. */
 export function shortName(idx: CatalogIndex, d: DoseLike): string {
   if (d.is_custom) return d.vaccine_name;
-  return idx.vaccines.get(d.vaccine_code)?.kisa_ad ?? d.vaccine_name;
+  const base = idx.vaccines.get(d.vaccine_code)?.kisa_ad ?? d.vaccine_name;
+  return vaccineShortName(d.vaccine_code, base);
 }
 
 export function isPending(d: Pick<Dose, "status">): boolean {
@@ -59,16 +62,16 @@ export function groupDoses(doses: Dose[], idx: CatalogIndex): DoseGroup[] {
     let key: string, title: string, order: number;
     if (meta) {
       key = `m${meta.yasAy}`;
-      title = meta.yasMetin;
+      title = periodLabel(meta.yasMetin);
       order = meta.yasAy;
     } else if (d.is_custom || d.vaccine_code === CUSTOM_CODE) {
       key = "ozel";
-      title = "Özel aşılar";
+      title = t("group.custom");
       order = CUSTOM_ORDER;
     } else {
       // Katalogda eşleşmeyen (eski takvim sürümü) resmi doz: vade tarihine göre.
       key = `t${d.due_date}`;
-      title = "Diğer";
+      title = t("group.other");
       order = CUSTOM_ORDER - 1;
     }
     let g = map.get(key);
@@ -112,17 +115,23 @@ export function sameVisit(all: Dose[], primary: Dose): Dose[] {
 
 /** "KKK 2. doz, Su çiçeği 2. doz" */
 export function doseListText(idx: CatalogIndex, doses: Dose[]): string {
-  return doses.map((d) => `${shortName(idx, d)} ${d.dose_label.toLocaleLowerCase("tr-TR")}`).join(", ");
+  return doses.map((d) => `${shortName(idx, d)} ${lowerLocale(doseLabel(d.dose_label))}`).join(t("common.sep"));
 }
 
 export type IntervalKind = "weeks" | "months";
-export interface Interval { id: string; label: string; kind: IntervalKind; n: number }
+export interface Interval { id: string; kind: IntervalKind; n: number }
 export const INTERVALS: Interval[] = [
-  { id: "4w", label: "4 hafta", kind: "weeks", n: 4 },
-  { id: "8w", label: "8 hafta", kind: "weeks", n: 8 },
-  { id: "6m", label: "6 ay", kind: "months", n: 6 },
-  { id: "1y", label: "1 yıl", kind: "months", n: 12 },
+  { id: "4w", kind: "weeks", n: 4 },
+  { id: "8w", kind: "weeks", n: 8 },
+  { id: "6m", kind: "months", n: 6 },
+  { id: "1y", kind: "months", n: 12 },
 ];
+
+/** Aralık seçeneğinin görünen adı ("4 hafta", "6 ay", "1 yıl"). */
+export function intervalLabel(i: Interval): string {
+  if (i.id === "1y") return t("interval.year");
+  return t(i.kind === "weeks" ? "interval.weeks" : "interval.months", { count: i.n });
+}
 
 export type RingSeg = "done" | "next" | "late" | "plan";
 

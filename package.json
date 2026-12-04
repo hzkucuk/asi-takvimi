@@ -23,6 +23,7 @@
   },
   "dependencies": {
     "@fontsource/bricolage-grotesque": "^5.3.0",
+    "@fontsource/noto-sans-arabic": "^5.3.0",
     "@fontsource/onest": "^5.3.1",
     "@tauri-apps/api": "^2.13.0"
   }

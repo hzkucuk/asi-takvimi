@@ -2,6 +2,7 @@
  "surum": "2026-09",
  "kaynak_ozet": "Ulusal Çocukluk Dönemi Aşılama Takvimi, 1 Eylül 2026 itibarıyla güncellenmiş sürüm (HSGM aşı kartı 2026)",
  "kaynak_url": "https://hsgm.saglik.gov.tr/depo/birimler/asi-ile-onlenebilir-hastaliklar-db/dokumanlar/asi_karti_2026.pdf",
+ "min_ara_kaynak": "Minimum dozlar arasi sureler (gun): CDC 'Catch-up immunization schedule for children and adolescents' (https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-catch-up.html, 2 Temmuz 2025 tarihli surum). 1 hafta=7 gun, 6 ay=180 gun (takvimde 6 ay 181-184 gundur; 180 secildi ki zamaninda yapilan dozlar yanlislikla 'kaymis' sayilmasin; CDC de 4 gun tolerans taniyor), 3 ay=92 gun. Belirsiz yerlerde uzun olan secildi (KPA rapel: 8 hafta).",
  "asilar": [
   {
    "kod": "HEPB",
@@ -14,7 +15,8 @@
      "doz": 1,
      "etiket": "1. doz",
      "yas_ay": 0,
-     "yas_metin": "Doğumda"
+     "yas_metin": "Doğumda",
+     "min_ara_gun": null
     }
    ]
   },
@@ -29,7 +31,8 @@
      "doz": 1,
      "etiket": "1. doz",
      "yas_ay": 2,
-     "yas_metin": "2. ay sonu"
+     "yas_metin": "2. ay sonu",
+     "min_ara_gun": null
     }
    ]
   },
@@ -44,19 +47,24 @@
      "doz": 1,
      "etiket": "1. doz",
      "yas_ay": 2,
-     "yas_metin": "2. ay sonu"
+     "yas_metin": "2. ay sonu",
+     "min_ara_gun": null
     },
     {
      "doz": 2,
      "etiket": "2. doz",
      "yas_ay": 4,
-     "yas_metin": "4. ay sonu"
+     "yas_metin": "4. ay sonu",
+     "min_ara_gun": 28,
+     "min_ara_not": "PCV 1->2: 4 hafta (1. doz 1 yasindan once)"
     },
     {
      "doz": 3,
      "etiket": "Rapel",
      "yas_ay": 12,
-     "yas_metin": "12. ay sonu"
+     "yas_metin": "12. ay sonu",
+     "min_ara_gun": 56,
+     "min_ara_not": "PCV 2->3: kosula bagli 4 ya da 8 hafta; temkinli olarak 8 hafta"
     }
    ]
   },
@@ -71,25 +79,32 @@
      "doz": 1,
      "etiket": "1. doz",
      "yas_ay": 2,
-     "yas_metin": "2. ay sonu"
+     "yas_metin": "2. ay sonu",
+     "min_ara_gun": null
     },
     {
      "doz": 2,
      "etiket": "2. doz",
      "yas_ay": 4,
-     "yas_metin": "4. ay sonu"
+     "yas_metin": "4. ay sonu",
+     "min_ara_gun": 28,
+     "min_ara_not": "DTaP 1->2: 4 hafta"
     },
     {
      "doz": 3,
      "etiket": "3. doz",
      "yas_ay": 6,
-     "yas_metin": "6. ay sonu"
+     "yas_metin": "6. ay sonu",
+     "min_ara_gun": 28,
+     "min_ara_not": "DTaP 2->3: 4 hafta"
     },
     {
      "doz": 4,
      "etiket": "Rapel",
      "yas_ay": 18,
-     "yas_metin": "18. ay sonu"
+     "yas_metin": "18. ay sonu",
+     "min_ara_gun": 180,
+     "min_ara_not": "DTaP 3->4: 6 ay (180 gün)"
     }
    ]
   },
@@ -104,13 +119,16 @@
      "doz": 1,
      "etiket": "1. doz",
      "yas_ay": 6,
-     "yas_metin": "6. ay sonu"
+     "yas_metin": "6. ay sonu",
+     "min_ara_gun": null
     },
     {
      "doz": 2,
      "etiket": "2. doz",
      "yas_ay": 18,
-     "yas_metin": "18. ay sonu"
+     "yas_metin": "18. ay sonu",
+     "min_ara_gun": 28,
+     "min_ara_not": "IPV/OPV 1->2: 4 hafta"
     }
    ]
   },
@@ -125,19 +143,28 @@
      "doz": 0,
      "etiket": "Ek doz",
      "yas_ay": 9,
-     "yas_metin": "9. ay sonu"
+     "yas_metin": "9. ay sonu",
+     "min_ara_gun": null,
+     "baslangic": "2023-06-19",
+     "dogum_en_erken": "2022-06-20",
+     "yas_ust_ay": 12,
+     "kaynak_not": "Ek doz 19 Haziran 2023 tarihli HSGM yazısıyla 9-11 aylık çocuklara başlatıldı; o tarihte 12 ayını doldurmuş çocuğa uygulanmaz."
     },
     {
      "doz": 1,
      "etiket": "1. doz",
      "yas_ay": 12,
-     "yas_metin": "12. ay sonu"
+     "yas_metin": "12. ay sonu",
+     "min_ara_gun": 28,
+     "min_ara_not": "MMR: en az 4 hafta (Ek doz 12. aydan once yapilir)"
     },
     {
      "doz": 2,
      "etiket": "2. doz",
      "yas_ay": 48,
-     "yas_metin": "48. ay (4 yaş)"
+     "yas_metin": "48. ay (4 yaş)",
+     "min_ara_gun": 28,
+     "min_ara_not": "MMR 1->2: 4 hafta"
     }
    ]
   },
@@ -152,13 +179,19 @@
      "doz": 1,
      "etiket": "1. doz",
      "yas_ay": 12,
-     "yas_metin": "12. ay sonu"
+     "yas_metin": "12. ay sonu",
+     "min_ara_gun": null
     },
     {
      "doz": 2,
      "etiket": "2. doz",
      "yas_ay": 48,
-     "yas_metin": "48. ay (4 yaş)"
+     "yas_metin": "48. ay (4 yaş)",
+     "min_ara_gun": 92,
+     "min_ara_not": "Varicella 1->2: 3 ay (13 yas alti)",
+     "baslangic": "2026-09-01",
+     "dogum_en_erken": "2020-09-02",
+     "kaynak_not": "2. doz 1 Eylül 2026'dan itibaren 48. ayda yapılır; 72 ayını doldurmamış ve 2. dozu olmamış çocuklara telafi olarak uygulanır (Sağlık Bakanlığı, Aşı Takvimindeki Son Güncellemeler)."
     }
    ]
   },
@@ -173,13 +206,16 @@
      "doz": 1,
      "etiket": "1. doz",
      "yas_ay": 18,
-     "yas_metin": "18. ay sonu"
+     "yas_metin": "18. ay sonu",
+     "min_ara_gun": null
     },
     {
      "doz": 2,
      "etiket": "2. doz",
      "yas_ay": 24,
-     "yas_metin": "24. ay sonu"
+     "yas_metin": "24. ay sonu",
+     "min_ara_gun": 180,
+     "min_ara_not": "HepA 1->2: 6 ay (180 gün)"
     }
    ]
   },
@@ -194,7 +230,13 @@
      "doz": 1,
      "etiket": "Rapel",
      "yas_ay": 48,
-     "yas_metin": "48. ay (4 yaş)"
+     "yas_metin": "48. ay (4 yaş)",
+     "min_ara_gun": 180,
+     "min_ara_not": "DTaP 4->5: 6 ay (180 gün); önceki doz ALTILI Rapel (CDC: 5. doz, 4. dozdan en az 6 ay sonra)",
+     "onceki": {
+      "kod": "ALTILI",
+      "etiket": "Rapel"
+     }
     }
    ]
   },
@@ -209,7 +251,8 @@
      "doz": 1,
      "etiket": "Rapel",
      "yas_ay": 156,
-     "yas_metin": "13 yaş"
+     "yas_metin": "13 yaş",
+     "min_ara_gun": null
     }
    ]
   }
@@ -217,23 +260,23 @@
  "ozel_oneriler": [
   {
    "ad": "HPV (Human Papilloma Virüsü)",
-   "not": "GBP'de YOK (2026 kartında yok). Haziran 2025'te Bakan 13 yaş için ücretsiz olacağını açıklamıştı; 2026 başında Bakanlık henüz kapsamda olmadığını bildirmiş (haber kaynaklı, resmi sayfadan doğrulanmadı). Özel olarak yapılıyor; 9-14 yaşta 2 doz, 15+ yaşta 3 doz (genel öneri, doktora danışılmalı)."
+   "not": "Ulusal aşı takviminde (2026) yok; özel olarak uygulanabilir. Uygun yaşı ve doz sayısını aile hekiminiz ya da çocuk doktorunuz belirler."
   },
   {
    "ad": "Rotavirüs",
-   "not": "GBP'de YOK (kartta yok). Özel olarak ücretli; bebeklik döneminde ağır ishale karşı. Başlangıç yaşı/dozu markaya göre değişir, hekime danışılmalı."
+   "not": "Ulusal aşı takviminde yok; özel olarak uygulanabilir. Bebeklikte ağır ishale yol açan rotavirüse karşıdır. Zamanını ve dozunu doktorunuz belirler."
   },
   {
    "ad": "Meningokok (ACWY ve B)",
-   "not": "GBP'de YOK. Özel/ücretli; risk gruplarında ve umre/hac gibi seyahatlerde ACWY zorunlu/önerilir."
+   "not": "Ulusal aşı takviminde yok; özel olarak uygulanabilir. Bazı risk durumlarında ve hac, umre gibi seyahatlerde gerekebilir. Doktorunuza danışın."
   },
   {
    "ad": "Grip (influenza)",
-   "not": "Çocuklar için rutin takvimde yok; risk grubu çocuklara ve 6 ay üstü isteyenlere önerilir (genel bilgi, resmi kaynaktan ayrıca doğrulanmadı)."
+   "not": "Çocuklar için ulusal takvimde yok. Çocuğunuz için uygun olup olmadığını aile hekiminize danışın."
   },
   {
    "ad": "Herpes zoster, RSV vb.",
-   "not": "Çocukluk takviminde yok; kapsam dışı."
+   "not": "Çocukluk dönemi ulusal takviminde yok. Doktorunuza danışın."
   }
  ]
 }

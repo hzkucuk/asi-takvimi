@@ -9,7 +9,12 @@ use crate::error::{AppError, AppResult};
 use crate::notify::{self, RescheduleReport};
 use crate::report::{self, ReportOptions};
 use crate::share::{self, ContactAction, ShareChannel};
-use crate::store::{self, Child, ChildInput, Contact, ContactInput, CustomDoseInput, Dose, DoseUpdate, Summary};
+use crate::growth::{self, GrowthCurves, GrowthPercentiles};
+use crate::photos;
+use crate::store::{
+    self, Child, ChildInput, Contact, ContactInput, CustomDoseInput, Dose, DoseUpdate, Growth, GrowthInput, Photo,
+    PhotoFiles, PhotoUpdate, Reaction, ReactionInput, Summary,
+};
 use base64::{engine::general_purpose::STANDARD, Engine};
 use zeroize::Zeroizing;
 use std::collections::BTreeMap;
@@ -23,6 +28,24 @@ pub fn resync<R: Runtime>(app: &AppHandle<R>) {
     }
     crate::voice::sync_shortcuts(app);
     crate::alarm::sync(app);
+}
+
+/// Fotoğraf dosyalarının dizini: uygulama veri dizini/photos (paket dizininde değil).
+fn photo_dir<R: Runtime>(app: &AppHandle<R>) -> AppResult<std::path::PathBuf> {
+    Ok(app.path().app_data_dir().map_err(AppError::internal)?.join(photos::PHOTO_DIR))
+}
+
+/// Veritabanında kaydı kalmayan fotoğraf dosyalarını temizler (yedek içe aktarma sonrası).
+fn sweep_photos<R: Runtime>(app: &AppHandle<R>) {
+    let Ok(dir) = photo_dir(app) else { return };
+    let keep = {
+        let db = app.state::<Db>();
+        match db.conn().and_then(|c| store::all_photo_files(&c)) {
+            Ok(k) => k,
+            Err(_) => return, // emin değilsek hiçbir şey silme
+        }
+    };
+    photos::sweep_orphans(&dir, &keep);
 }
 
 fn reschedule<R: Runtime>(app: &AppHandle<R>) -> AppResult<RescheduleReport> {
@@ -70,7 +93,14 @@ pub async fn update_child<R: Runtime>(
 
 #[tauri::command]
 pub async fn delete_child<R: Runtime>(app: AppHandle<R>, db: State<'_, Db>, id: i64) -> Result<(), AppError> {
-    store::delete_child(&*db.conn()?, id)?;
+    // Fotoğraf kayıtları ON DELETE CASCADE ile silinir; dosyalar da silinmeli.
+    let files = {
+        let conn = db.conn()?;
+        let f = store::photo_files_of_child(&conn, id)?;
+        store::delete_child(&conn, id)?;
+        f
+    };
+    photos::remove_files(&photo_dir(&app)?, &files);
     resync(&app);
     Ok(())
 }
@@ -142,7 +172,11 @@ pub async fn set_setting<R: Runtime>(
         ));
     }
     store::set_setting(&*db.conn()?, &key, &value)?;
-    if key.starts_with("reminder_")
+    if key == "dil" {
+        crate::i18n::set_current(crate::i18n::Lang::from_code(&value));
+    }
+    if key.starts_with("reminder_") || key == "dil"
+        || key.starts_with("grip_")
         || key.starts_with("overdue_")
         || key.starts_with("notify_")
         || key.starts_with("alarm_")
@@ -179,6 +213,325 @@ pub async fn set_child_doctor(db: State<'_, Db>, child_id: i64, contact_id: Opti
     store::set_child_doctor(&*db.conn()?, child_id, contact_id)
 }
 
+// ---------- Aile eşitlemesi ----------
+
+#[derive(serde::Serialize)]
+pub struct InviteOut {
+    pub code: String,
+    pub deep_link_url: String,
+    /// QR kodu: `size` modül sayısı, `path` SVG yol verisi (`<path d=…>`; çevresine 4 modül sessiz bölge ekleyin).
+    pub qr: Option<crate::sync::qr::QrCode>,
+}
+
+fn cache_dir<R: Runtime>(app: &AppHandle<R>) -> AppResult<std::path::PathBuf> {
+    let d = app.path().app_cache_dir().map_err(AppError::internal)?;
+    std::fs::create_dir_all(&d)?;
+    Ok(d)
+}
+
+fn invite_out<R: Runtime>(_app: &AppHandle<R>, inv: crate::sync::FamilyInvite) -> AppResult<InviteOut> {
+    Ok(InviteOut { code: inv.code, deep_link_url: inv.deep_link_url, qr: inv.qr })
+}
+
+#[tauri::command]
+pub async fn family_create<R: Runtime>(app: AppHandle<R>, db: State<'_, Db>, device_name: String) -> Result<InviteOut, AppError> {
+    let inv = crate::sync::family_create(&mut *db.conn()?, &device_name)?;
+    invite_out(&app, inv)
+}
+
+#[tauri::command]
+pub async fn family_invite<R: Runtime>(app: AppHandle<R>, db: State<'_, Db>) -> Result<InviteOut, AppError> {
+    let inv = crate::sync::family_invite(&*db.conn()?)?;
+    invite_out(&app, inv)
+}
+
+/// Katılmadan önce: kodun/bağlantının parmak izini döner. Kullanıcıya "Bu aileye katılmak istiyor
+/// musunuz?" onayı gösterilmeden `family_join` çağrılmamalıdır.
+#[tauri::command]
+pub async fn family_join_preview(db: State<'_, Db>, code_or_url: String) -> Result<crate::sync::JoinPreview, AppError> {
+    crate::sync::family_join_preview(&*db.conn()?, &code_or_url)
+}
+
+#[tauri::command]
+pub async fn family_join(db: State<'_, Db>, code_or_url: String, device_name: String) -> Result<(), AppError> {
+    crate::sync::family_join(&mut *db.conn()?, &code_or_url, &device_name)
+}
+
+#[tauri::command]
+pub async fn family_status(db: State<'_, Db>) -> Result<crate::sync::FamilyStatus, AppError> {
+    crate::sync::family_status(&*db.conn()?)
+}
+
+#[tauri::command]
+pub async fn family_leave(db: State<'_, Db>) -> Result<(), AppError> {
+    crate::sync::family_leave(&mut *db.conn()?)
+}
+
+#[tauri::command]
+pub async fn family_remove_peer(db: State<'_, Db>, device_id: String) -> Result<(), AppError> {
+    crate::sync::remove_peer(&*db.conn()?, &device_id)
+}
+
+#[derive(serde::Serialize)]
+pub struct ExportResult {
+    /// Gönderilecek dosya(lar); fotoğraflar 30 MB'ı aşarsa birden çok.
+    pub paths: Vec<String>,
+    pub op_count: usize,
+    pub photo_count: usize,
+}
+
+/// Eşe gönderilecek şifreli `.asitakvimi` dosyasını uygulama önbelleğine yazar.
+#[tauri::command]
+pub async fn sync_export<R: Runtime>(app: AppHandle<R>, db: State<'_, Db>, peer: Option<String>) -> Result<ExportResult, AppError> {
+    let out = crate::sync::build_files(&*db.conn()?, &photo_dir(&app)?, peer.as_deref())?;
+    // Giden dosyalar yalnızca `sync-out/` altına yazılır: Android FileProvider yalnızca bu klasörü
+    // (ve PDF klasörünü) paylaşıma açar; önbelleğin geri kalanı paylaşılamaz.
+    let root = cache_dir(&app)?;
+    let dir = root.join("sync-out");
+    std::fs::create_dir_all(&dir)?;
+    for d in [&root, &dir] {
+        if let Ok(rd) = std::fs::read_dir(d) {
+            for e in rd.flatten() {
+                if e.file_name().to_string_lossy().starts_with("asi-esitleme-") {
+                    let _ = std::fs::remove_file(e.path());
+                }
+            }
+        }
+    }
+    let stamp = chrono::Local::now().format("%Y%m%d-%H%M");
+    let mut paths = vec![];
+    for (i, bytes) in out.files.iter().enumerate() {
+        let name = if out.files.len() == 1 { format!("asi-esitleme-{stamp}.asitakvimi") } else { format!("asi-esitleme-{stamp}-{}.asitakvimi", i + 1) };
+        let p = dir.join(name);
+        std::fs::write(&p, bytes)?;
+        paths.push(p.to_string_lossy().to_string());
+    }
+    Ok(ExportResult { paths, op_count: out.ops, photo_count: out.photos })
+}
+
+/// Gelen dosyanın yolunu doğrular: yalnızca uygulama önbelleği içinde, sembolik bağ olmayan düz dosya
+/// (`file://` öneki kabul edilir). Kanonik yol döner.
+fn sync_path<R: Runtime>(app: &AppHandle<R>, path: &str) -> AppResult<std::path::PathBuf> {
+    let bad = || AppError::validation("Eşitleme dosyası okunamadı.");
+    let p = std::path::Path::new(path.strip_prefix("file://").unwrap_or(path));
+    let meta = std::fs::symlink_metadata(p).map_err(|_| bad())?;
+    if meta.file_type().is_symlink() || !meta.is_file() || meta.len() as usize > crate::sync::MAX_FILE_BYTES {
+        return Err(AppError::validation("Eşitleme dosyası okunamadı ya da çok büyük."));
+    }
+    let real = std::fs::canonicalize(p).map_err(|_| bad())?;
+    let root = std::fs::canonicalize(cache_dir(app)?).map_err(|_| bad())?;
+    if !real.starts_with(&root) {
+        return Err(AppError::validation("Eşitleme dosyası uygulamanın önbelleğinde değil."));
+    }
+    Ok(real)
+}
+
+/// Dosyayı AÇAR ama uygulamaz: kim gönderdi, hangi değişiklikler var (Türkçe satırlar).
+#[tauri::command]
+pub async fn sync_preview<R: Runtime>(app: AppHandle<R>, db: State<'_, Db>, path: String) -> Result<crate::sync::apply::SyncPreview, AppError> {
+    let bytes = std::fs::read(sync_path(&app, &path)?)?;
+    let conn = db.conn()?;
+    let file = crate::sync::open_file(&conn, &bytes)?;
+    crate::sync::apply::preview(&conn, &file, store::today())
+}
+
+#[tauri::command]
+pub async fn sync_apply<R: Runtime>(app: AppHandle<R>, db: State<'_, Db>, path: String) -> Result<crate::sync::apply::ApplyResult, AppError> {
+    let real = sync_path(&app, &path)?;
+    let bytes = std::fs::read(&real)?;
+    let res = {
+        let mut conn = db.conn()?;
+        let r = crate::sync::open_file(&conn, &bytes)
+            .and_then(|file| crate::sync::apply::apply(&mut conn, &file, &photo_dir(&app)?, store::today()));
+        // başarıyla uygulanan ya da geçersiz/reddedilen dosya silinir (bir daha işlenmez)
+        if r.is_ok() || matches!(r, Err(AppError::Validation(_))) {
+            let _ = std::fs::remove_file(&real);
+        }
+        r?
+    };
+    resync(&app);
+    Ok(res)
+}
+
+/// Kullanıcı gelen eşitleme dosyasını uygulamadan reddetti: dosya silinir.
+#[tauri::command]
+pub async fn sync_discard<R: Runtime>(app: AppHandle<R>, path: String) -> Result<(), AppError> {
+    let real = sync_path(&app, &path)?;
+    std::fs::remove_file(real)?;
+    Ok(())
+}
+
+/// İlk eşitlemede önerilen çocuk eşleştirmesini onaylar (`merge=true`) ya da ayrı tutar.
+#[tauri::command]
+pub async fn sync_confirm_match<R: Runtime>(
+    app: AppHandle<R>,
+    db: State<'_, Db>,
+    incoming_uid: String,
+    merge: bool,
+) -> Result<crate::sync::apply::ApplyResult, AppError> {
+    let res = crate::sync::apply::confirm_match(&mut *db.conn()?, &incoming_uid, merge, &photo_dir(&app)?, store::today())?;
+    resync(&app);
+    Ok(res)
+}
+
+// ---------- Takvim sürümü güncellemesi ----------
+
+/// Son takvim güncellemesinin özeti ("Aşı takvimi güncellendi"); yoksa/kapatıldıysa `None`.
+#[tauri::command]
+pub async fn schedule_update_summary(db: State<'_, Db>) -> Result<Option<crate::reconcile::ScheduleUpdate>, AppError> {
+    let conn = db.conn()?;
+    let lang = crate::i18n::from_db(&conn);
+    Ok(crate::reconcile::load_summary(&conn)?.map(|mut u| {
+        // sabit uyarı ve kaynak satırı seçili dilde (saklanan JSON'daki Türkçe metin yerine)
+        u.disclaimer = crate::i18n::t(lang, "u.disclaimer", &[]);
+        if let Some(src) = crate::i18n::raw(lang, &format!("src.{}", crate::calendar::catalog().surum)) {
+            u.kaynak = src.to_string();
+        }
+        u
+    }))
+}
+
+#[tauri::command]
+pub async fn schedule_update_dismiss(db: State<'_, Db>) -> Result<(), AppError> {
+    crate::reconcile::dismiss_summary(&*db.conn()?)
+}
+
+// ---------- Büyüme ----------
+
+#[tauri::command]
+pub async fn list_growth(db: State<'_, Db>, child_id: i64) -> Result<Vec<Growth>, AppError> {
+    store::list_growth(&*db.conn()?, child_id)
+}
+
+#[tauri::command]
+pub async fn add_growth(db: State<'_, Db>, child_id: i64, input: GrowthInput) -> Result<Growth, AppError> {
+    store::add_growth(&mut *db.conn()?, child_id, &input, store::today())
+}
+
+#[tauri::command]
+pub async fn update_growth(db: State<'_, Db>, id: i64, input: GrowthInput) -> Result<Growth, AppError> {
+    store::update_growth(&mut *db.conn()?, id, &input, store::today())
+}
+
+#[tauri::command]
+pub async fn delete_growth(db: State<'_, Db>, id: i64) -> Result<(), AppError> {
+    store::delete_growth(&*db.conn()?, id)
+}
+
+/// WHO persentilleri; cinsiyet yoksa `available=false` ve `reason` dolu döner.
+#[tauri::command]
+pub async fn growth_percentiles(db: State<'_, Db>, child_id: i64) -> Result<GrowthPercentiles, AppError> {
+    growth::child_percentiles(&*db.conn()?, child_id)
+}
+
+/// P3/P15/P50/P85/P97 eğrileri (0-60 ay, aylık) grafik için.
+#[tauri::command]
+pub async fn growth_curves(db: State<'_, Db>, child_id: i64) -> Result<GrowthCurves, AppError> {
+    growth::child_curves(&*db.conn()?, child_id)
+}
+
+// ---------- Aşı sonrası tepki günlüğü ----------
+
+#[tauri::command]
+pub async fn list_reactions(db: State<'_, Db>, child_id: i64) -> Result<Vec<Reaction>, AppError> {
+    store::list_reactions(&*db.conn()?, child_id)
+}
+
+#[tauri::command]
+pub async fn add_reaction(db: State<'_, Db>, child_id: i64, input: ReactionInput) -> Result<Reaction, AppError> {
+    store::add_reaction(&mut *db.conn()?, child_id, &input, store::today())
+}
+
+#[tauri::command]
+pub async fn update_reaction(db: State<'_, Db>, id: i64, input: ReactionInput) -> Result<Reaction, AppError> {
+    store::update_reaction(&mut *db.conn()?, id, &input, store::today())
+}
+
+#[tauri::command]
+pub async fn delete_reaction(db: State<'_, Db>, id: i64) -> Result<(), AppError> {
+    store::delete_reaction(&*db.conn()?, id)
+}
+
+// ---------- Fotoğraflar ----------
+
+/// Yerel katmanın hazırladığı iki JPEG'i (ana <= 3 MB, eşitleme <= 600 KB) uygulama veri dizinine
+/// rastgele adlarla kopyalar, SHA-256 hesaplar ve kaydı ekler. `profil` ise eski profil fotoğrafı
+/// (kayıt + dosyalar) değiştirilir. Kaynak yollar yalnızca düz dosya ve JPEG olabilir.
+#[allow(clippy::too_many_arguments)]
+#[tauri::command]
+pub async fn photo_import<R: Runtime>(
+    app: AppHandle<R>,
+    db: State<'_, Db>,
+    child_id: i64,
+    kind: String,
+    dose_id: Option<i64>,
+    main_path: String,
+    sync_path: String,
+    taken_on: Option<String>,
+) -> Result<Photo, AppError> {
+    crate::validate::photo_kind(&kind)?;
+    let main = photos::read_source(&main_path, crate::validate::PHOTO_MAIN_MAX, "Fotoğraf")?;
+    let sync = photos::read_source(&sync_path, crate::validate::PHOTO_SYNC_MAX, "Küçültülmüş fotoğraf")?;
+    let dir = photo_dir(&app)?;
+    let sha256 = photos::sha256_hex(&main);
+    let file_name = photos::write_new(&dir, &main)?;
+    let sync_file_name = match photos::write_new(&dir, &sync) {
+        Ok(n) => n,
+        Err(e) => {
+            photos::remove_files(&dir, &[file_name]);
+            return Err(e);
+        }
+    };
+    let files = PhotoFiles { sha256, file_name: file_name.clone(), sync_file_name: sync_file_name.clone() };
+    let res = store::add_photo(&mut *db.conn()?, child_id, &kind, dose_id, taken_on.as_deref(), &files, store::today());
+    match res {
+        Ok((photo, replaced)) => {
+            photos::remove_files(&dir, &replaced);
+            Ok(photo)
+        }
+        Err(e) => {
+            photos::remove_files(&dir, &[file_name, sync_file_name]);
+            Err(e)
+        }
+    }
+}
+
+#[tauri::command]
+pub async fn photo_list(db: State<'_, Db>, child_id: i64) -> Result<Vec<Photo>, AppError> {
+    store::list_photos(&*db.conn()?, child_id)
+}
+
+#[tauri::command]
+pub async fn photo_update(db: State<'_, Db>, id: i64, update: PhotoUpdate) -> Result<Photo, AppError> {
+    store::update_photo(&mut *db.conn()?, id, &update, store::today())
+}
+
+/// Kaydı ve iki dosyayı (ana + eşitleme) siler.
+#[tauri::command]
+pub async fn photo_delete<R: Runtime>(app: AppHandle<R>, db: State<'_, Db>, id: i64) -> Result<(), AppError> {
+    let files = store::delete_photo(&mut *db.conn()?, id)?;
+    photos::remove_files(&photo_dir(&app)?, &files);
+    Ok(())
+}
+
+/// JPEG'i base64 (düz, `data:` öneki YOK) döndürür. `variant`: "main" | "sync".
+/// Ön yüz `data:image/jpeg;base64,` + sonuç ile gösterir (CSP `img-src` zaten `data:` izinli).
+#[tauri::command]
+pub async fn photo_data<R: Runtime>(
+    app: AppHandle<R>,
+    db: State<'_, Db>,
+    id: i64,
+    variant: String,
+) -> Result<String, AppError> {
+    let p = store::get_photo(&*db.conn()?, id)?;
+    let name = match variant.as_str() {
+        "main" => p.file_name,
+        "sync" => p.sync_file_name,
+        _ => return Err(AppError::validation("Geçersiz fotoğraf türü (main ya da sync).")),
+    };
+    Ok(STANDARD.encode(photos::read_file(&photo_dir(&app)?, &name)?))
+}
+
 // ---------- Rapor ve paylaşma ----------
 
 /// Çocuğun raporunu veritabanından üretir (bugünün tarihi sunucuda alınır).
@@ -190,7 +543,7 @@ fn make_report(db: &Db, child_id: i64, options: ReportOptions) -> AppResult<(Str
         Some(id) => Some(store::get_contact(&conn, id)?),
         None => None,
     };
-    let text = report::build_report(&child, doctor.as_ref(), &doses, options, store::today());
+    let text = report::build_report_l(crate::i18n::from_db(&conn), &child, doctor.as_ref(), &doses, options, store::today());
     Ok((text, child))
 }
 
@@ -352,13 +705,14 @@ pub async fn add_dose_to_calendar<R: Runtime>(
             }
             let child = store::get_child(&conn, dose.child_id)?;
             let settings = store::get_settings(&conn)?;
+            let lang = crate::i18n::Lang::from_code(&settings["dil"]);
             let label = |d: &store::Dose| {
                 let name = if d.is_custom {
                     d.vaccine_name.clone()
                 } else {
                     calendar::short_name(&d.vaccine_code).unwrap_or(&d.vaccine_name).to_string()
                 };
-                format!("{name} {}", d.dose_label)
+                format!("{} {}", crate::i18n::iso(lang, &name), crate::i18n::dose_label(lang, &d.dose_label))
             };
             // İstenen doz önce; aynı gün aynı çocuğun bekleyen diğer dozları (toplam en çok 4).
             let mut labels = vec![label(&dose)];
@@ -373,6 +727,7 @@ pub async fn add_dose_to_calendar<R: Runtime>(
                 date,
                 settings["notify_hide_content"] == "1",
                 settings["reminder_hour"].parse().unwrap_or(10),
+                lang,
                 now,
             )
         };
@@ -390,16 +745,16 @@ pub async fn add_dose_to_calendar<R: Runtime>(
 
 fn check_b64_len(s: &str) -> AppResult<()> {
     if s.len() > MAX_BACKUP_BYTES / 3 * 4 + 8 {
-        return Err(AppError::backup("Yedek dosyası çok büyük (en fazla 10 MB)."));
+        return Err(AppError::backup("Yedek dosyası çok büyük (en fazla 64 MB)."));
     }
     Ok(())
 }
 
 /// Parola ile şifrelenmiş yedeği base64 metin olarak döndürür.
 #[tauri::command]
-pub async fn export_backup(db: State<'_, Db>, password: String) -> Result<String, AppError> {
+pub async fn export_backup<R: Runtime>(app: AppHandle<R>, db: State<'_, Db>, password: String) -> Result<String, AppError> {
     let password = Zeroizing::new(password);
-    let bytes = backup::export(&*db.conn()?, &password, DEFAULT_KDF)?;
+    let bytes = backup::export(&*db.conn()?, &password, DEFAULT_KDF, &photo_dir(&app)?)?;
     Ok(STANDARD.encode(bytes))
 }
 
@@ -415,7 +770,8 @@ pub async fn import_backup<R: Runtime>(
     let bytes = STANDARD
         .decode(data_base64.trim())
         .map_err(|_| AppError::backup("Yedek dosyası geçersiz."))?;
-    let s = backup::import(&mut *db.conn()?, &bytes, &password, store::today())?;
+    let s = backup::import(&mut *db.conn()?, &bytes, &password, store::today(), &photo_dir(&app)?)?;
+    sweep_photos(&app);
     resync(&app);
     Ok(s)
 }
@@ -435,7 +791,7 @@ pub async fn save_backup_file<R: Runtime>(
         let bytes = {
             let db = app.state::<Db>();
             let conn = db.conn()?;
-            backup::export(&conn, &password, DEFAULT_KDF)?
+            backup::export(&conn, &password, DEFAULT_KDF, &photo_dir(&app)?)?
         };
         let name = format!("asi-takvimi-yedek-{}.asitakvimi", chrono::Local::now().format("%Y-%m-%d"));
         let Some(path) = app
@@ -460,7 +816,7 @@ pub async fn save_backup_file<R: Runtime>(
 }
 
 /// Sistem "aç" penceresiyle yedek seçtirir ve içe aktarır. İptalde `None`.
-/// Dosya boyutu 10 MB + 1 bayta kadar okunur; fazlası reddedilir.
+/// Dosya boyutu 64 MB + 1 bayta kadar okunur; fazlası reddedilir.
 #[tauri::command]
 pub async fn load_backup_file<R: Runtime>(
     app: AppHandle<R>,
@@ -481,7 +837,8 @@ pub async fn load_backup_file<R: Runtime>(
             .read_to_end(&mut buf)
             .map_err(AppError::internal)?;
         let db = app.state::<Db>();
-        let s = backup::import(&mut *db.conn()?, &buf, &password, store::today())?;
+        let s = backup::import(&mut *db.conn()?, &buf, &password, store::today(), &photo_dir(&app)?)?;
+        sweep_photos(&app);
         resync(&app);
         Ok(Some(s))
     })

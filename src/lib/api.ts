@@ -15,6 +15,8 @@ export interface Child {
   photo_path: string | null;
   doctor_id: number | null;
   created_at: string;
+  uid: string; // kararlı global kimlik
+  updated_at: string;
 }
 export interface ChildInput {
   name: string;
@@ -37,6 +39,12 @@ export interface Dose {
   note: string | null;
   is_custom: boolean;
   schedule_version: string;
+  uid: string;
+  updated_at: string;
+  /** Önceki doz geç yapıldığı için vade, doğum + takvim yaşından daha geç (hesaplanır). */
+  shifted: boolean;
+  /** Doz çocuğun doğum kohortuna uygun değilse Türkçe neden (normalde bu dozlar üretilmez). */
+  uygun_degil?: string | null;
 }
 export interface DoseUpdate {
   status: DoseStatus;
@@ -63,7 +71,20 @@ export interface Summary {
   overdue: DoseView[];
   upcoming: DoseView[];
 }
-export interface CatalogDose { doz: number; etiket: string; yas_ay: number; yas_metin: string }
+export interface CatalogDose {
+  doz: number; etiket: string; yas_ay: number; yas_metin: string;
+  /** Önceki dozdan en az kaç gün sonra (CDC telafi tablosu); ilk dozlarda null. */
+  min_ara_gun: number | null; min_ara_not: string | null;
+  /** Aralığın ölçüleceği önceki doz (başka aşıdan olabilir); yoksa aynı aşının bir önceki dozu. */
+  onceki?: { kod: string; etiket: string } | null;
+  /** Doğum kohortu kuralları: bu tarihten (YYYY-AA-GG) önce doğanlara doz üretilmez. */
+  dogum_en_erken?: string | null;
+  /** Programın başlangıcı; vade = max(doğum + yas_ay, baslangic). */
+  baslangic?: string | null;
+  /** baslangic tarihinde bu aydan büyük/eşit çocuğa üretilmez. */
+  yas_ust_ay?: number | null;
+  kaynak_not?: string | null;
+}
 export interface CatalogVaccine {
   kod: string; ad: string; kisa_ad: string; tam_ad: string; aciklama: string; dozlar: CatalogDose[];
 }
@@ -74,7 +95,9 @@ export interface Catalog {
 }
 export type SettingKey =
   | "reminder_days_before" | "reminder_hour" | "overdue_repeat_days" | "theme" | "lock_enabled"
-  | "notify_hide_content" | "alarm_enabled";
+  | "notify_hide_content" | "alarm_enabled" | "grip_hatirlatma" | "takvim_guncelleme_ozeti" | "takvim_bildirim_surum"
+  /** Rust metinlerinin dili (bildirim, rapor, takvim olayı, hata iletileri); dil değişince ve açılışta yazın. */
+  | "dil";
 export type Settings = Record<SettingKey, string>;
 export interface RescheduleReport { supported: boolean; permission_granted: boolean; scheduled: number }
 export type NotificationPermission = "granted" | "denied" | "prompt" | "unsupported";
@@ -83,11 +106,65 @@ export type AlarmStatus = "unsupported" | "not_determined" | "authorized" | "den
 export interface ImportSummary { children: number; doses: number }
 
 export type ContactRole = "aile_hekimi" | "cocuk_doktoru" | "diger";
-export interface Contact { id: number; name: string; role: ContactRole; phone: string | null; email: string | null; note: string | null; created_at: string }
+export interface Contact { uid: string; updated_at: string; id: number; name: string; role: ContactRole; phone: string | null; email: string | null; note: string | null; created_at: string }
 export interface ContactInput { name: string; role: ContactRole; phone: string | null; email: string | null; note: string | null }
 export interface ReportOptions { include_planned: boolean; include_details: boolean }
 export type ShareChannel = "system" | "whatsapp" | "email" | "sms";
 export type ContactAction = "call" | "whatsapp" | "email";
+
+// ---------- Büyüme (WHO persentil), tepki günlüğü, fotoğraflar ----------
+
+export interface Growth {
+  id: number; uid: string; child_id: number;
+  measured_on: string; // YYYY-AA-GG
+  weight_g: number | null; length_mm: number | null; head_mm: number | null;
+  note: string | null; created_at: string; updated_at: string;
+}
+/** En az bir ölçüm zorunlu. Kilo 300-40000 g, boy 300-1300 mm, baş 200-600 mm. */
+export interface GrowthInput {
+  measured_on: string;
+  weight_g?: number | null; length_mm?: number | null; head_mm?: number | null;
+  note?: string | null;
+}
+export interface MeasureResult { value: number; z: number; percentile: number } // value: kg ya da cm
+export interface GrowthPercentile {
+  growth_id: number; measured_on: string; age_months: number;
+  weight: MeasureResult | null; length: MeasureResult | null; head: MeasureResult | null; // 0-60 ay dışında null
+}
+/** `available=false` ise (cinsiyet girilmemiş) `items` boştur ve `reason` kullanıcıya gösterilebilir. */
+export interface GrowthPercentiles { available: boolean; reason: string | null; items: GrowthPercentile[] }
+export interface CurvePoint { month: number; p3: number; p15: number; p50: number; p85: number; p97: number }
+/** Kilo kg, boy ve baş çevresi cm; 0-60 ay, aylık (61 nokta). */
+export interface GrowthCurves {
+  available: boolean; reason: string | null;
+  weight: CurvePoint[]; length: CurvePoint[]; head: CurvePoint[];
+}
+
+export type Symptom =
+  | "ates" | "kizariklik" | "sislik" | "huzursuzluk" | "uyku" | "istahsizlik" | "kusma" | "dokuntu" | "diger";
+export interface Reaction {
+  id: number; uid: string; child_id: number; dose_id: number | null;
+  observed_on: string;
+  fever_c10: number | null; // derece x 10 (36,8 = 368); 340-430
+  symptoms: Symptom[]; note: string | null; created_at: string; updated_at: string;
+}
+/** Ateş, belirti ya da nottan en az biri zorunlu. */
+export interface ReactionInput {
+  dose_id?: number | null; observed_on: string;
+  fever_c10?: number | null; symptoms?: Symptom[]; note?: string | null;
+}
+
+export type PhotoKind = "kart" | "etiket" | "profil";
+export interface Photo {
+  id: number; uid: string; child_id: number;
+  dose_id: number | null; // kind=etiket için zorunlu
+  kind: PhotoKind; taken_on: string; sort_order: number; note: string | null;
+  sha256: string; file_name: string; sync_file_name: string;
+  created_at: string; updated_at: string;
+}
+/** Alanlar verilmezse değişmez; `note: ""` notu siler. */
+export interface PhotoUpdate { note?: string | null; taken_on?: string | null; sort_order?: number | null }
+export type PhotoVariant = "main" | "sync";
 
 /** Rust'tan gelen hata: `message` kullanıcıya gösterilebilir Türkçe metindir. */
 export interface AppError { code: "validation" | "not_found" | "backup" | "internal"; message: string }
@@ -141,6 +218,105 @@ export const api = {
     invoke<void>("share_report", { childId, options, channel, contactId }),
   contactAction: (contactId: number, action: ContactAction) =>
     invoke<void>("contact_action", { contactId, action }),
+  listGrowth: (childId: number) => invoke<Growth[]>("list_growth", { childId }),
+  addGrowth: (childId: number, input: GrowthInput) => invoke<Growth>("add_growth", { childId, input }),
+  updateGrowth: (id: number, input: GrowthInput) => invoke<Growth>("update_growth", { id, input }),
+  deleteGrowth: (id: number) => invoke<void>("delete_growth", { id }),
+  /** WHO persentilleri; cinsiyet yoksa available=false. */
+  growthPercentiles: (childId: number) => invoke<GrowthPercentiles>("growth_percentiles", { childId }),
+  /** P3/P15/P50/P85/P97 eğrileri (grafik için). */
+  growthCurves: (childId: number) => invoke<GrowthCurves>("growth_curves", { childId }),
+  listReactions: (childId: number) => invoke<Reaction[]>("list_reactions", { childId }),
+  addReaction: (childId: number, input: ReactionInput) => invoke<Reaction>("add_reaction", { childId, input }),
+  updateReaction: (id: number, input: ReactionInput) => invoke<Reaction>("update_reaction", { id, input }),
+  deleteReaction: (id: number) => invoke<void>("delete_reaction", { id }),
+  /** Yerel katmanın ürettiği iki JPEG'i (ana <= 3 MB, eşitleme <= 600 KB) içe alır; profil ise eskisini değiştirir. */
+  photoImport: (
+    childId: number, kind: PhotoKind, doseId: number | null,
+    mainPath: string, syncPath: string, takenOn?: string | null,
+  ) => invoke<Photo>("photo_import", { childId, kind, doseId, mainPath, syncPath, takenOn: takenOn ?? null }),
+  photoList: (childId: number) => invoke<Photo[]>("photo_list", { childId }),
+  photoUpdate: (id: number, update: PhotoUpdate) => invoke<Photo>("photo_update", { id, update }),
+  /** Kaydı ve iki dosyayı siler. */
+  photoDelete: (id: number) => invoke<void>("photo_delete", { id }),
+  /** Düz base64 JPEG; `data:image/jpeg;base64,` önekiyle gösterin (CSP img-src data: izinli). */
+  photoData: (id: number, variant: PhotoVariant) => invoke<string>("photo_data", { id, variant }),
   /** Sesli asistan/kısayol bağlantısından bekleyen hedef (varsa); okunca boşalır. Veri YAZMAZ. */
   takeVoiceLink: () => invoke<VoiceTarget | null>("take_voice_link"),
+
+  // ---- Takvim güncelleme özeti ----
+  /** Açılışta yeni katalog sürümü doz ekledi/taşıdıysa özet; kapatılana kadar döner. */
+  scheduleUpdateSummary: () => invoke<ScheduleUpdate | null>("schedule_update_summary"),
+  scheduleUpdateDismiss: () => invoke<void>("schedule_update_dismiss"),
+
+  // ---- Aile eşitlemesi ----
+  familyCreate: (deviceName: string) => invoke<InviteOut>("family_create", { deviceName }),
+  familyInvite: () => invoke<InviteOut>("family_invite"),
+  /** Kod ya da asitakvimi://aile#KOD bağlantısı; kaydetmez, yalnızca doğrular. Katılmadan önce kullanıcıya onaylatın. */
+  familyJoinPreview: (codeOrUrl: string) => invoke<JoinPreview>("family_join_preview", { codeOrUrl }),
+  familyJoin: (codeOrUrl: string, deviceName: string) => invoke<void>("family_join", { codeOrUrl, deviceName }),
+  familyStatus: () => invoke<FamilyStatus>("family_status"),
+  /** Anahtar silinir, veri kalır. */
+  familyLeave: () => invoke<void>("family_leave"),
+  familyRemovePeer: (deviceId: string) => invoke<void>("family_remove_peer", { deviceId }),
+  /** Şifreli .asitakvimi dosya(lar)ını uygulama önbelleğine yazar; yolu native shareSyncFile'a verin. */
+  syncExport: (peer?: string | null) => invoke<ExportResult>("sync_export", { peer: peer ?? null }),
+  /** Dosyayı açar ama uygulamaz (yalnızca uygulama önbelleğindeki dosyalar kabul edilir). */
+  syncPreview: (path: string) => invoke<SyncPreview>("sync_preview", { path }),
+  /** Uygular; başarıdan ya da geçersiz dosya hatasından sonra dosya silinir. */
+  syncApply: (path: string) => invoke<ApplyResult>("sync_apply", { path }),
+  /** Kullanıcı dosyayı uygulamadan reddetti: dosyayı siler. */
+  syncDiscard: (path: string) => invoke<void>("sync_discard", { path }),
+  syncConfirmMatch: (incomingUid: string, merge: boolean) =>
+    invoke<ApplyResult>("sync_confirm_match", { incomingUid, merge }),
 };
+
+export interface DoseRefInfo { vaccine_code: string; vaccine_name: string; dose_label: string }
+export interface ChildChanges {
+  child_id: number; child_name: string;
+  added: { dose: DoseRefInfo; due_date: string }[];
+  moved: { dose: DoseRefInfo; old_due: string; new_due: string }[];
+  /** Güncel takvimde olmayan, silinmeyip notla işaretlenen planlı dozlar. */
+  orphaned: DoseRefInfo[];
+  /** Doğum kohortuna uygun olmadığı için kaldırılan boş planlı dozlar. */
+  removed: DoseRefInfo[];
+}
+export interface ScheduleUpdate {
+  to_version: string; date: string; changes: ChildChanges[];
+  /** Ayrıntıların altında olduğu gibi gösterilecek sabit uyarı. */
+  disclaimer: string;
+  kaynak: string; kaynak_url: string; surum_tarihi: string;
+}
+
+export interface InviteOut {
+  /** 24 karakter, 6x4 gruplu. Ekran görüntüsüne karşı uyarın. */
+  code: string;
+  /** asitakvimi://aile#KOD */
+  deep_link_url: string;
+  /** QR: `<path d={qr.path}>`; viewBox = `-4 -4 ${qr.size + 8} ${qr.size + 8}` (4 modül sessiz bölge). */
+  qr: { size: number; path: string } | null;
+}
+export interface JoinPreview { fingerprint: string; already_in_family: boolean; same_family: boolean }
+export interface PeerInfo { device_id: string; name: string; last_sync: string | null; pending_ops: number }
+export interface ChildProposal {
+  incoming_uid: string; incoming_name: string; birth_date: string; local_child_id: number; local_name: string;
+}
+export interface FamilyStatus {
+  in_family: boolean; device_name: string | null; device_id: string | null; fingerprint: string | null;
+  peers: PeerInfo[]; pending_ops: number;
+  /** "Eşinizin görmediği N değişiklik" */
+  pending_changes: number;
+  pending_matches: ChildProposal[];
+}
+export interface ExportResult { paths: string[]; op_count: number; photo_count: number }
+export interface SyncPreview {
+  from_name: string; created: string; op_count: number; new_op_count: number; already_applied: boolean;
+  lines: string[]; new_photos: number; invalid_ops: number; delete_wins: number; pending_rows: number; proposals: ChildProposal[];
+}
+export interface ApplyResult {
+  from_name: string; applied_ops: number; duplicate_ops: number; rejected_ops: number; rejected_rows: number;
+  pending_rows: number; delete_wins: number; new_photos: number; device_rotated: boolean;
+  /** "Geri gönder": gönderenin görmediği yerel değişiklik sayısı. */
+  send_back_count: number;
+  proposals: ChildProposal[];
+}

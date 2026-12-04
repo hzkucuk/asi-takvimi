@@ -1,4 +1,5 @@
-//! Uygulama hata türü. Kullanıcıya yalnızca Türkçe, güvenli mesaj gösterilir;
+//! Uygulama hata türü. Kullanıcıya yalnızca güvenli mesaj gösterilir (Türkçe metin, serileştirirken
+//! `i18n::error_message` ile seçili dile çevrilir; `code` alanı dilden bağımsızdır);
 //! iç hata ayrıntıları (SQL, dosya yolu vb.) sadece günlüğe yazılır.
 
 use serde::ser::SerializeStruct;
@@ -46,7 +47,7 @@ impl Serialize for AppError {
     fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
         let mut st = s.serialize_struct("AppError", 2)?;
         st.serialize_field("code", self.code())?;
-        st.serialize_field("message", &self.to_string())?;
+        st.serialize_field("message", &crate::i18n::error_message(crate::i18n::current(), &self.to_string()))?;
         st.end()
     }
 }

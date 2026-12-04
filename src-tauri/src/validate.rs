@@ -17,6 +17,15 @@ pub const CONTACT_NOTE_MAX: usize = 200;
 pub const EMAIL_MAX: usize = 254;
 pub const ROLES: [&str; 3] = ["aile_hekimi", "cocuk_doktoru", "diger"];
 
+pub const WEIGHT_G: (i64, i64) = (300, 40_000);
+pub const LENGTH_MM: (i64, i64) = (300, 1_300);
+pub const HEAD_MM: (i64, i64) = (200, 600);
+/// Ateş, 10 ile çarpılmış (36,8 °C = 368).
+pub const FEVER_C10: (i64, i64) = (340, 430);
+pub const SYMPTOMS: [&str; 9] = [
+    "ates", "kizariklik", "sislik", "huzursuzluk", "uyku", "istahsizlik", "kusma", "dokuntu", "diger",
+];
+
 /// Sıkı "YYYY-AA-GG" ayrıştırma; yıl 1900..=2200.
 pub fn parse_date(s: &str, field: &str) -> AppResult<NaiveDate> {
     let d = NaiveDate::parse_from_str(s, "%Y-%m-%d")
@@ -219,6 +228,94 @@ pub fn optional_email(e: &Option<String>) -> AppResult<Option<String>> {
     }
 }
 
+pub const PHOTO_KINDS: [&str; 3] = ["kart", "etiket", "profil"];
+pub const PHOTO_MAIN_MAX: usize = 3 * 1024 * 1024;
+pub const PHOTO_SYNC_MAX: usize = 600 * 1024;
+
+pub fn photo_kind(s: &str) -> AppResult<&'static str> {
+    PHOTO_KINDS
+        .iter()
+        .copied()
+        .find(|k| *k == s)
+        .ok_or_else(|| AppError::validation("Geçersiz fotoğraf türü."))
+}
+
+/// Uygulamanın ürettiği fotoğraf dosya adı: tam 32 küçük onaltılık karakter + ".jpg". Ayraç/`..` yok.
+pub fn photo_file_name(s: &str) -> AppResult<&str> {
+    let ok = s.strip_suffix(".jpg").is_some_and(|stem| {
+        stem.len() == 32 && stem.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
+    });
+    if ok { Ok(s) } else { Err(AppError::validation("Geçersiz fotoğraf dosya adı.")) }
+}
+
+/// JPEG sihirli baytları (FF D8 FF) ve boyut sınırı.
+pub fn jpeg_bytes(b: &[u8], max: usize, what: &str) -> AppResult<()> {
+    if b.len() < 4 || b[..3] != [0xFF, 0xD8, 0xFF] {
+        return Err(AppError::validation(format!("{what} geçerli bir JPEG dosyası değil.")));
+    }
+    if b.len() > max {
+        return Err(AppError::validation(format!("{what} çok büyük (en fazla {} KB).", max / 1024)));
+    }
+    Ok(())
+}
+
+fn in_range(v: Option<i64>, (lo, hi): (i64, i64), msg: &str) -> AppResult<Option<i64>> {
+    match v {
+        Some(n) if !(lo..=hi).contains(&n) => Err(AppError::validation(msg.to_string())),
+        other => Ok(other),
+    }
+}
+
+/// Büyüme ölçümü: en az biri dolu, her biri makul aralıkta.
+pub fn growth_values(
+    weight_g: Option<i64>,
+    length_mm: Option<i64>,
+    head_mm: Option<i64>,
+) -> AppResult<(Option<i64>, Option<i64>, Option<i64>)> {
+    if weight_g.is_none() && length_mm.is_none() && head_mm.is_none() {
+        return Err(AppError::validation("En az bir ölçüm (kilo, boy ya da baş çevresi) girin."));
+    }
+    Ok((
+        in_range(weight_g, WEIGHT_G, "Kilo 0,3-40 kg arasında olmalı.")?,
+        in_range(length_mm, LENGTH_MM, "Boy 30-130 cm arasında olmalı.")?,
+        in_range(head_mm, HEAD_MM, "Baş çevresi 20-60 cm arasında olmalı.")?,
+    ))
+}
+
+pub fn fever_c10(f: Option<i64>) -> AppResult<Option<i64>> {
+    in_range(f, FEVER_C10, "Ateş 34,0-43,0 °C arasında olmalı.")
+}
+
+/// Ölçüm/gözlem tarihi: doğumdan önce ve gelecekte olamaz.
+pub fn date_in_life(s: &str, field: &str, birth: NaiveDate, today: NaiveDate) -> AppResult<NaiveDate> {
+    let d = parse_date(s, field)?;
+    if d > today {
+        return Err(AppError::validation(format!("{field} gelecekte olamaz.")));
+    }
+    if d < birth {
+        return Err(AppError::validation(format!("{field} doğum tarihinden önce olamaz.")));
+    }
+    Ok(d)
+}
+
+/// Belirti listesi: yalnızca beyaz listedekiler, tekrarsız, beyaz liste sırasıyla; virgülle birleşik döner.
+pub fn symptoms(list: &[String]) -> AppResult<String> {
+    let mut keep = [false; SYMPTOMS.len()];
+    for s in list {
+        let i = SYMPTOMS
+            .iter()
+            .position(|k| *k == s.trim())
+            .ok_or_else(|| AppError::validation("Geçersiz belirti değeri."))?;
+        keep[i] = true;
+    }
+    Ok(SYMPTOMS.iter().zip(keep).filter(|(_, k)| *k).map(|(s, _)| *s).collect::<Vec<_>>().join(","))
+}
+
+/// Veritabanındaki virgüllü metni listeye çevirir (bozuk girdileri yok sayar).
+pub fn split_symptoms(s: &str) -> Vec<String> {
+    s.split(',').filter(|x| SYMPTOMS.contains(x)).map(String::from).collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -305,5 +402,46 @@ mod tests {
     fn roles() {
         assert!(role("aile_hekimi").is_ok());
         assert!(role("admin").is_err());
+    }
+
+    #[test]
+    fn growth_and_reaction_values() {
+        assert!(growth_values(None, None, None).is_err());
+        assert!(growth_values(Some(299), None, None).is_err());
+        assert!(growth_values(Some(40_001), None, None).is_err());
+        assert!(growth_values(None, Some(299), None).is_err());
+        assert!(growth_values(None, None, Some(601)).is_err());
+        assert_eq!(growth_values(Some(3500), Some(500), Some(350)).unwrap(), (Some(3500), Some(500), Some(350)));
+        assert_eq!(fever_c10(Some(340)).unwrap(), Some(340));
+        assert!(fever_c10(Some(339)).is_err());
+        assert!(fever_c10(Some(431)).is_err());
+        assert_eq!(fever_c10(None).unwrap(), None);
+        let l = |a: &[&str]| a.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+        assert_eq!(symptoms(&l(&["kusma", "ates", "ates"])).unwrap(), "ates,kusma");
+        assert!(symptoms(&l(&["ates", "x,y"])).is_err());
+        assert_eq!(symptoms(&[]).unwrap(), "");
+        assert_eq!(split_symptoms("ates,zzz,kusma"), vec!["ates", "kusma"]);
+        assert!(split_symptoms("").is_empty());
+        let b = NaiveDate::from_ymd_opt(2025, 1, 1).unwrap();
+        let t = NaiveDate::from_ymd_opt(2026, 1, 1).unwrap();
+        assert!(date_in_life("2024-12-31", "Tarih", b, t).is_err());
+        assert!(date_in_life("2026-01-02", "Tarih", b, t).is_err());
+        assert!(date_in_life("2025-01-01", "Tarih", b, t).is_ok());
+        assert!(date_in_life("2026-01-01", "Tarih", b, t).is_ok());
+    }
+
+    #[test]
+    fn photo_validation() {
+        assert_eq!(photo_kind("kart").unwrap(), "kart");
+        assert!(photo_kind("diger").is_err());
+        let good = format!("{}.jpg", "ab01".repeat(8));
+        assert!(photo_file_name(&good).is_ok());
+        for bad in ["../a.jpg", "a.jpg", &format!("{}.png", "ab01".repeat(8)), &format!("{}.jpg", "AB01".repeat(8)), &format!("/{}.jpg", "ab01".repeat(7))] {
+            assert!(photo_file_name(bad).is_err(), "{bad}");
+        }
+        assert!(jpeg_bytes(&[0xFF, 0xD8, 0xFF, 0xE0, 1], 10, "x").is_ok());
+        assert!(jpeg_bytes(&[0x89, b'P', b'N', b'G'], 10, "x").is_err());
+        assert!(jpeg_bytes(&[0xFF, 0xD8, 0xFF, 0xE0, 1, 2, 3], 5, "x").is_err());
+        assert!(jpeg_bytes(&[], 5, "x").is_err());
     }
 }

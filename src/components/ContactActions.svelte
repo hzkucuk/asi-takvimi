@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { api, errorMessage, type Contact, type ContactAction } from "../lib/api";
+  import { api, type Contact, type ContactAction } from "../lib/api";
   import { showToast } from "../lib/toast.svelte";
+  import { errorText, t } from "../lib/i18n.svelte";
   import Icon from "./Icon.svelte";
 
   interface Props { contact: Contact; labels?: boolean; email?: boolean }
@@ -13,7 +14,7 @@
     try {
       await api.contactAction(contact.id, action);
     } catch (e) {
-      showToast(errorMessage(e), "error");
+      showToast(errorText(e), "error");
     } finally {
       busy = false;
     }
@@ -23,16 +24,16 @@
 {#if contact.phone || (email && contact.email)}
   <div class="acts" class:labels>
     {#if contact.phone}
-      <button type="button" class="act" aria-label="{contact.name} kişisini ara" disabled={busy} onclick={() => run("call")}>
-        <Icon name="call" size={20} />{#if labels}<span>Ara</span>{/if}
+      <button type="button" class="act" aria-label={t("contact.callAria", { name: contact.name })} disabled={busy} onclick={() => run("call")}>
+        <Icon name="call" size={20} />{#if labels}<span>{t("contact.call")}</span>{/if}
       </button>
-      <button type="button" class="act" aria-label="{contact.name} kişisine WhatsApp mesajı yaz" disabled={busy} onclick={() => run("whatsapp")}>
-        <Icon name="message" size={20} />{#if labels}<span>WhatsApp</span>{/if}
+      <button type="button" class="act" aria-label={t("contact.whatsappAria", { name: contact.name })} disabled={busy} onclick={() => run("whatsapp")}>
+        <Icon name="message" size={20} />{#if labels}<span>{t("contact.whatsapp")}</span>{/if}
       </button>
     {/if}
     {#if email && contact.email}
-      <button type="button" class="act" aria-label="{contact.name} kişisine e-posta yaz" disabled={busy} onclick={() => run("email")}>
-        <Icon name="mail" size={20} />{#if labels}<span>E-posta</span>{/if}
+      <button type="button" class="act" aria-label={t("contact.emailAria", { name: contact.name })} disabled={busy} onclick={() => run("email")}>
+        <Icon name="mail" size={20} />{#if labels}<span>{t("contact.email")}</span>{/if}
       </button>
     {/if}
   </div>

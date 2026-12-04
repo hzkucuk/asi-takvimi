@@ -1,6 +1,8 @@
 // Tarih yardımcıları. Her yerde "YYYY-AA-GG" (yerel tarih). UTC kaydırması yapılmaz:
 // `toISOString()` kullanılmaz; ISO metin yerel bileşenlerden üretilir.
 
+import { formatNumber, localeTag, t, upperLocale } from "./i18n.svelte";
+
 const ISO_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 function pad(n: number, w = 2): string {
@@ -100,16 +102,16 @@ export function ageParts(birth: string, today: string): AgeParts {
   };
 }
 
-/** Kısa yaş metni: "5 günlük", "2 haftalık", "8 aylık", "4 yaş". */
+/** Kısa yaş metni: "5 günlük", "2 haftalık", "8 aylık", "4 yaş" (dile göre). */
 export function ageText(birth: string, today: string): string {
   const a = ageParts(birth, today);
   if (a.totalMonths < 1) {
-    if (a.totalDays < 1) return "Yeni doğdu";
-    if (a.totalDays < 7) return `${a.totalDays} günlük`;
-    return `${Math.floor(a.totalDays / 7)} haftalık`;
+    if (a.totalDays < 1) return t("age.newborn");
+    if (a.totalDays < 7) return t("age.days", { count: a.totalDays });
+    return t("age.weeks", { count: Math.floor(a.totalDays / 7) });
   }
-  if (a.totalMonths < 24) return `${a.totalMonths} aylık`;
-  return `${a.years} yaş`;
+  if (a.totalMonths < 24) return t("age.months", { count: a.totalMonths });
+  return t("age.years", { count: a.years });
 }
 
 /** Ayrıntılı yaş: "8 aylık, 2 haftalık", "1 yaş, 3 aylık", "4 yaş". */
@@ -118,79 +120,93 @@ export function ageDetail(birth: string, today: string): string {
   if (a.totalMonths < 1) return ageText(birth, today);
   const parts: string[] = [];
   if (a.years >= 1) {
-    parts.push(`${a.years} yaş`);
-    if (a.months > 0) parts.push(`${a.months} aylık`);
+    parts.push(t("ageD.years", { count: a.years }));
+    if (a.months > 0) parts.push(t("ageD.months", { count: a.months }));
   } else {
-    parts.push(`${a.months} aylık`);
-    if (a.weeks > 0) parts.push(`${a.weeks} haftalık`);
+    parts.push(t("ageD.months", { count: a.months }));
+    if (a.weeks > 0) parts.push(t("ageD.weeks", { count: a.weeks }));
   }
-  return parts.join(", ");
+  return parts.join(t("common.sep"));
 }
 
-const trUpper = (s: string) => s.toLocaleUpperCase("tr-TR");
-
-const fmtLong = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric" });
-const fmtShort = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short", year: "numeric" });
-const fmtDayMonth = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short" });
-const fmtMonthShort = new Intl.DateTimeFormat("tr-TR", { month: "short" });
-const fmtDayMonthLong = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long" });
-const fmtWeekday = new Intl.DateTimeFormat("tr-TR", { weekday: "long" });
-const fmtMonthYear = new Intl.DateTimeFormat("tr-TR", { month: "long", year: "numeric" });
+// Biçimleyiciler dil başına önbelleğe alınır. Tarihler ve sayılar klinik veridir: Arapçada da Latin rakam (nu-latn).
+type Fmt = "long" | "short" | "dayMonth" | "monthShort" | "dayMonthLong" | "weekday" | "monthYear";
+const FMT_OPTS: Record<Fmt, Intl.DateTimeFormatOptions> = {
+  long: { day: "numeric", month: "long", year: "numeric" },
+  short: { day: "numeric", month: "short", year: "numeric" },
+  dayMonth: { day: "numeric", month: "short" },
+  monthShort: { month: "short" },
+  dayMonthLong: { day: "numeric", month: "long" },
+  weekday: { weekday: "long" },
+  monthYear: { month: "long", year: "numeric" },
+};
+const fmtCache = new Map<string, Intl.DateTimeFormat>();
+function fmt(kind: Fmt): Intl.DateTimeFormat {
+  const tag = localeTag();
+  const key = `${tag}|${kind}`;
+  let f = fmtCache.get(key);
+  if (!f) {
+    f = new Intl.DateTimeFormat(tag, FMT_OPTS[kind]);
+    fmtCache.set(key, f);
+  }
+  return f;
+}
 
 /** "14 Mart 2026" */
 export function formatLong(s: string): string {
-  return fmtLong.format(toDate(s));
+  return fmt("long").format(toDate(s));
 }
 /** "14 Mar 2026" */
 export function formatShort(s: string): string {
-  return fmtShort.format(toDate(s));
+  return fmt("short").format(toDate(s));
 }
 /** "14 Ara" */
 export function formatDayMonth(s: string): string {
-  return fmtDayMonth.format(toDate(s));
+  return fmt("dayMonth").format(toDate(s));
 }
 /** Gün numarası ("14"). */
 export function dayOf(s: string): string {
-  return String(parseISO(s)?.d ?? "");
+  const d = parseISO(s)?.d;
+  return d === undefined ? "" : formatNumber(d);
 }
 /** "ARA" */
 export function monthTag(s: string): string {
-  return trUpper(fmtMonthShort.format(toDate(s)).replace(".", ""));
+  return upperLocale(fmt("monthShort").format(toDate(s)).replace(".", ""));
 }
 /** "3 Aralık, Perşembe" */
 export function formatToday(s: string): string {
   const d = toDate(s);
-  return `${fmtDayMonthLong.format(d)}, ${fmtWeekday.format(d)}`;
+  return t("date.todayFmt", { date: fmt("dayMonthLong").format(d), weekday: fmt("weekday").format(d) });
 }
 /** "2026-09" -> "Eylül 2026" */
 export function formatMonthYear(ym: string): string {
   const m = /^(\d{4})-(\d{2})$/.exec(ym);
   if (!m) return ym;
-  return fmtMonthYear.format(new Date(+m[1], +m[2] - 1, 1, 12));
+  return fmt("monthYear").format(new Date(+m[1], +m[2] - 1, 1, 12));
 }
 
 /** days_left değerinden kısa ifade: "3 gün gecikti", "Bugün", "Yarın", "11 gün sonra". */
 export function relativeDays(n: number): string {
-  if (n < 0) return `${-n} gün gecikti`;
-  if (n === 0) return "Bugün";
-  if (n === 1) return "Yarın";
-  return `${n} gün sonra`;
+  if (n < 0) return t("rel.late", { count: -n });
+  if (n === 0) return t("rel.today");
+  if (n === 1) return t("rel.tomorrow");
+  return t("rel.in", { count: n });
 }
 
 /** Bir tarihten bu yana geçen gün için ifade ("42 gün önce", "Bugün", "Dün"). */
 export function agoText(days: number): string {
-  if (days <= 0) return "Bugün";
-  if (days === 1) return "Dün";
-  return `${days} gün önce`;
+  if (days <= 0) return t("ago.today");
+  if (days === 1) return t("ago.yesterday");
+  return t("ago.days", { count: days });
 }
 
-/** Türkçe-duyarlı küçük harf (arama için). */
+/** Türkçe-duyarlı küçük harf (Türkçe arama ve testler için; dil-bağımsız her zaman tr-TR). */
 export function trLower(s: string): string {
   return s.toLocaleLowerCase("tr-TR");
 }
 
-/** İlk harf, büyük (Türkçe İ/I kurallarıyla); boşsa "?". */
+/** İlk harf, büyük (geçerli dilin kurallarıyla; Türkçede İ/I); boşsa "?". */
 export function initialOf(name: string): string {
   const first = Array.from(name.trim())[0];
-  return first ? trUpper(first) : "?";
+  return first ? upperLocale(first) : "?";
 }

@@ -1,7 +1,14 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Ana pencere: yalnızca uygulamanın kendi komutları. Eklenti (fs, dialog, notification) izni verilmez; dosya ve bildirim işlemleri Rust tarafında yapılır.",
+  "description": "Ana pencere: yalnızca uygulamanın kendi komutları ve yerel köprü komutları (tarama, fotoğraf, PDF, dosya paylaşma, eşitleme dosyası, widget). Eklenti (fs, dialog, notification) izni verilmez; dosya ve bildirim işlemleri Rust tarafında yapılır.",
   "windows": ["main"],
-  "permissions": []
+  "permissions": [
+    "asi-native:allow-scan-document",
+    "asi-native:allow-pick-image",
+    "asi-native:allow-html-to-pdf",
+    "asi-native:allow-share-file",
+    "asi-native:allow-take-pending-sync-file",
+    "asi-native:allow-widget-update"
+  ]
 }

@@ -3,20 +3,37 @@
   import { ageText, diffDays, formatLong, formatShort } from "../lib/date";
   import { groupDoses, isOverdue, isPending, progress, ringSegs, type DoseGroup } from "../lib/schedule";
   import type { Dose } from "../lib/api";
+  import { doseLabel, doseVaccineName, ineligibleText } from "../lib/catalog-i18n";
+  import { t, type MessageKey } from "../lib/i18n.svelte";
   import { router, withQuery } from "../lib/router.svelte";
   import BackButton from "../components/BackButton.svelte";
   import ContactActions from "../components/ContactActions.svelte";
   import Icon from "../components/Icon.svelte";
+  import Hint from "../components/Hint.svelte";
   import Nazar from "../components/Nazar.svelte";
+  import GrowthPanel from "../components/GrowthPanel.svelte";
+  import PhotoAlbum from "../components/PhotoAlbum.svelte";
+  import ReactionsPanel from "../components/ReactionsPanel.svelte";
+
+  type Tab = "doses" | "growth" | "after" | "card";
+  const TABS: { id: Tab; label: MessageKey }[] = [
+    { id: "doses", label: "detail.tab.doses" },
+    { id: "growth", label: "detail.tab.growth" },
+    { id: "after", label: "detail.tab.after" },
+    { id: "card", label: "detail.tab.card" },
+  ];
+  // Bağlantıyla doğrudan bir bölüme gidilebilir: #/cocuk/ID?sekme=growth|after|card
+  const initialTab = router.route.query.get("sekme");
+  let tab = $state<Tab>(TABS.some((x) => x.id === initialTab) ? (initialTab as Tab) : "doses");
 
   interface Props { childId: number }
   let { childId }: Props = $props();
 
   type Filter = "all" | "next" | "done";
-  const FILTERS: { id: Filter; label: string }[] = [
-    { id: "all", label: "Tümü" },
-    { id: "next", label: "Sıradaki" },
-    { id: "done", label: "Yapılan" },
+  const FILTERS: { id: Filter; label: MessageKey }[] = [
+    { id: "all", label: "detail.filter.all" },
+    { id: "next", label: "detail.filter.next" },
+    { id: "done", label: "detail.filter.done" },
   ];
   let filter = $state<Filter>("all");
 
@@ -40,13 +57,13 @@
   }
 
   function tag(d: Dose, isNext: boolean): { text: string; cls: string } {
-    if (d.status === "done") return { text: "Yapıldı", cls: "done" };
-    if (d.status === "skipped") return { text: "Yapılmayacak", cls: "plan" };
+    if (d.status === "done") return { text: t("tag.done"), cls: "done" };
+    if (d.status === "skipped") return { text: t("tag.skipped"), cls: "plan" };
     const left = diffDays(app.today, d.due_date);
-    if (isOverdue(d, app.today)) return { text: `${-left} gün gecikti`, cls: "late" };
-    if (d.status === "postponed") return { text: `Ertelendi · ${formatShort(d.due_date)}`, cls: "post" };
-    if (isNext) return { text: left === 0 ? "Bugün" : `${left} gün`, cls: "soon" };
-    return { text: "Planlı", cls: "plan" };
+    if (isOverdue(d, app.today)) return { text: t("rel.late", { count: -left }), cls: "late" };
+    if (d.status === "postponed") return { text: t("tag.postponed", { date: formatShort(d.due_date) }), cls: "post" };
+    if (isNext) return { text: left === 0 ? t("tag.today") : t("tag.inDays", { count: left }), cls: "soon" };
+    return { text: t("tag.planned"), cls: "plan" };
   }
 </script>
 
@@ -54,20 +71,20 @@
   <header>
     <div class="bar">
       <BackButton fallback="/bugun" soft />
-      <a class="iconbtn soft" href="#/cocuk/{childId}/duzenle" aria-label="Düzenle"><Icon name="pencil" size={20} /></a>
+      <a class="iconbtn soft" href="#/cocuk/{childId}/duzenle" aria-label={t("detail.edit")}><Icon name="pencil" size={20} /></a>
     </div>
     <div class="who">
-      {#if child}<span class="nz"><Nazar size={84} tone={child.color} {segs} /></span>{/if}
+      {#if child}<span class="nz"><Nazar size={84} tone={child.color} {segs} childId={child.id} /></span>{/if}
       <div class="wt">
         <h1>{child?.name}</h1>
         {#if child}<span>{ageText(child.birth_date, app.today)} · {formatLong(child.birth_date)}</span>{/if}
       </div>
       <div class="cnt">
         <b>{prog.done}/{prog.total}</b>
-        <span>doz yapıldı</span>
+        <span>{t("detail.dosesDone")}</span>
       </div>
     </div>
-    <a class="btn small outline share" href="#/cocuk/{childId}/rapor"><Icon name="share" size={18} />Rapor ve paylaş</a>
+    <a class="btn small outline share" href="#/cocuk/{childId}/rapor"><Icon name="share" size={18} />{t("detail.report")}</a>
     {#if doctor}
       <div class="doc">
         <Icon name="user" size={18} />
@@ -75,13 +92,27 @@
         <ContactActions contact={doctor} email={false} />
       </div>
     {/if}
-    <div class="seg filters" role="group" aria-label="Filtre">
-      {#each FILTERS as f (f.id)}
-        <button type="button" aria-pressed={filter === f.id} onclick={() => (filter = f.id)}>{f.label}</button>
+    <div class="seg tabs" role="group" aria-label={t("detail.tabs")}>
+      {#each TABS as x (x.id)}
+        <button type="button" aria-pressed={tab === x.id} onclick={() => (tab = x.id)}>{t(x.label)}</button>
       {/each}
     </div>
+    {#if tab === "doses"}
+      <div class="seg filters" role="group" aria-label={t("detail.filter")}>
+        {#each FILTERS as f (f.id)}
+          <button type="button" aria-pressed={filter === f.id} onclick={() => (filter = f.id)}>{t(f.label)}</button>
+        {/each}
+      </div>
+    {/if}
   </header>
 
+  {#if tab !== "doses"}
+    <div class="list">
+      {#if tab === "growth"}<GrowthPanel {childId} />
+      {:else if tab === "after"}<ReactionsPanel {childId} />
+      {:else}<PhotoAlbum {childId} />{/if}
+    </div>
+  {:else}
   <div class="list">
     {#each visible as { g, items } (g.key)}
       {@const isNext = g.key === nextKey}
@@ -100,27 +131,32 @@
           </div>
           <div class="gcard" class:next={isNext} class:plan={!isNext && !done}>
             {#each items as d (d.id)}
-              {@const t = tag(d, isNext)}
+              {@const tg = tag(d, isNext)}
               <a class="it" href={withQuery(router.route, { kaydet: d.id })}>
                 <span class="nm">
-                  <b>{d.vaccine_name}</b>
-                  <span>{d.dose_label}</span>
+                  <b>{doseVaccineName(d)}</b>
+                  <span>{doseLabel(d.dose_label)}</span>
+                  {#if d.shifted && isPending(d)}<span class="shn">{t("dose.shifted")}</span>{/if}
+                  {#if ineligibleText(d)}<span class="shn">{ineligibleText(d)}</span>{/if}
                 </span>
-                <span class="tag {t.cls}">{t.text}</span>
+                <span class="tag {tg.cls}">{tg.text}</span>
               </a>
             {/each}
           </div>
         </div>
       </div>
     {:else}
-      <p class="none">{filter === "done" ? "Henüz yapılmış aşı yok." : "Bekleyen aşı yok."}</p>
+      <p class="none">{filter === "done" ? t("detail.noneDone") : t("detail.nonePending")}</p>
     {/each}
+
+    {#if visible.some((v) => v.items.some((d) => d.shifted && isPending(d))) && !router.route.query.has("kaydet")}<Hint id="hint.catchUp" />{/if}
 
     <a class="custom" href="#/cocuk/{childId}/ozel">
       <Icon name="plus" size={18} stroke={2.2} />
-      Özel aşı ekle (rota, menenjit, grip…)
+      {t("detail.addCustom")}
     </a>
   </div>
+  {/if}
 </main>
 
 <style>
@@ -135,11 +171,13 @@
   .cnt b { font-family: var(--font-head); font-weight: 800; font-size: 22px; color: var(--primary); }
   .cnt span { font-size: 12px; color: var(--text-2); }
   .share { gap: 8px; }
-  .doc { display: flex; align-items: center; gap: 10px; background: var(--bg); border-radius: 14px; padding: 6px 8px 6px 12px; }
+  .doc { display: flex; align-items: center; gap: 10px; background: var(--bg); border-radius: 14px; padding: 6px; padding-inline: 12px 8px; }
   .doc > :global(svg) { color: var(--icon-muted); flex-shrink: 0; }
   .dn { flex: 1; min-width: 0; display: flex; flex-direction: column; }
   .dn b { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
   .dn span { font-size: 12px; color: var(--text-2); }
+  .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tabs button { font-size: 13px; padding: 0 2px; min-height: 44px; }
   .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .filters button { height: 38px; }
   .list { flex: 1; min-height: 0; overflow-y: auto; padding: 16px calc(20px + env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 24px) calc(20px + env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; }
@@ -162,6 +200,7 @@
   .nm { display: flex; flex-direction: column; min-width: 0; }
   .nm b { font-size: 15px; font-weight: 600; }
   .nm span { font-size: 13px; color: var(--text-2); }
+  .nm .shn { font-size: 12px; color: var(--amber); }
   .tag { font-size: 12px; font-weight: 600; border-radius: 8px; padding: 4px 8px; white-space: nowrap; }
   .tag.done { color: var(--primary-ink); background: var(--primary-soft); }
   .tag.soon { color: var(--on-primary); background: var(--primary-solid); }

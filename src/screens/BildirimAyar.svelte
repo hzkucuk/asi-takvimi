@@ -1,21 +1,25 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { api, errorMessage, type AlarmStatus, type SettingKey } from "../lib/api";
+  import { api, type AlarmStatus, type SettingKey } from "../lib/api";
+  import { errorText, t, type MessageKey } from "../lib/i18n.svelte";
   import { app, loadPermission, setting } from "../lib/state.svelte";
   import { showToast } from "../lib/toast.svelte";
   import BackButton from "../components/BackButton.svelte";
   import Icon from "../components/Icon.svelte";
+  import Hint from "../components/Hint.svelte";
 
-  const BEFORE = [
-    { v: 0, label: "Yalnızca aşı günü" },
-    { v: 1, label: "1 gün önce" },
-    { v: 3, label: "3 gün önce" },
-    { v: 7, label: "1 hafta önce" },
+  interface Opt { v: number; label: () => string }
+  const key = (k: MessageKey) => () => t(k);
+  const BEFORE: Opt[] = [
+    { v: 0, label: key("notif.before.0") },
+    { v: 1, label: key("notif.before.1") },
+    { v: 3, label: key("notif.before.3") },
+    { v: 7, label: key("notif.before.7") },
   ];
-  const REPEAT = [
-    { v: 0, label: "Kapalı" },
-    { v: 3, label: "3 günde bir" },
-    { v: 7, label: "Haftada bir" },
+  const REPEAT: Opt[] = [
+    { v: 0, label: key("notif.repeat.0") },
+    { v: 3, label: key("notif.repeat.3") },
+    { v: 7, label: key("notif.repeat.7") },
   ];
   const HOURS = Array.from({ length: 24 }, (_, h) => h);
 
@@ -27,8 +31,8 @@
   const hour = $derived(num("reminder_hour", 10));
   const repeat = $derived(num("overdue_repeat_days", 7));
   // Listede olmayan (ör. başka yoldan gelen) değerler de seçili görünsün.
-  const beforeOpts = $derived(BEFORE.some((o) => o.v === before) ? BEFORE : [...BEFORE, { v: before, label: `${before} gün önce` }]);
-  const repeatOpts = $derived(REPEAT.some((o) => o.v === repeat) ? REPEAT : [...REPEAT, { v: repeat, label: `${repeat} günde bir` }]);
+  const beforeOpts = $derived(BEFORE.some((o) => o.v === before) ? BEFORE : [...BEFORE, { v: before, label: () => t("notif.before.n", { count: before }) }]);
+  const repeatOpts = $derived(REPEAT.some((o) => o.v === repeat) ? REPEAT : [...REPEAT, { v: repeat, label: () => t("notif.repeat.n", { count: repeat }) }]);
 
   let scheduled = $state<number | null>(null);
   let note = $state("");
@@ -39,6 +43,19 @@
       scheduled = r.supported && r.permission_granted ? r.scheduled : null;
     } catch {
       scheduled = null;
+    }
+  }
+
+  const fluOn = $derived(setting("grip_hatirlatma", "1") === "1");
+  async function toggleFlu(el: HTMLInputElement) {
+    const want = el.checked;
+    try {
+      await api.setSetting("grip_hatirlatma", want ? "1" : "0");
+      if (app.settings) app.settings = { ...app.settings, grip_hatirlatma: want ? "1" : "0" };
+      await recount();
+    } catch (e) {
+      el.checked = !want;
+      showToast(errorText(e), "error");
     }
   }
 
@@ -65,7 +82,7 @@
       if (app.settings) app.settings = { ...app.settings, alarm_enabled: want ? "1" : "0" };
     } catch (e) {
       el.checked = !want;
-      showToast(errorMessage(e), "error");
+      showToast(errorText(e), "error");
     } finally {
       alarmBusy = false;
     }
@@ -90,7 +107,7 @@
       await recount();
     } catch (e) {
       app.settings = prev;
-      note = errorMessage(e);
+      note = errorText(e);
       showToast(note, "error");
     }
   }
@@ -100,85 +117,95 @@
       app.permission = await api.notificationPermission(true);
       await recount();
     } catch (e) {
-      showToast(errorMessage(e), "error");
+      showToast(errorText(e), "error");
     }
   }
+
+  // Pil kısıtı ipucu yalnız Android'de anlamlı.
+  const isAndroid = typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent);
 </script>
 
 <main class="screen">
   <div class="scroll body">
     <header>
       <BackButton fallback="/ayarlar" />
-      <h1>Bildirimler</h1>
+      <h1>{t("notif.title")}</h1>
     </header>
 
     {#if app.permission === "granted"}
       <div class="banner" role="status">
         <Icon name="check" size={20} stroke={2.2} />
-        <span>Bildirim izni açık{scheduled !== null ? ` · ${scheduled} hatırlatma kurulu` : ""}</span>
+        <span>{scheduled !== null ? t("notif.onCount", { count: scheduled }) : t("notif.on")}</span>
       </div>
     {:else if app.permission === "denied"}
       <div class="warncard" role="status">
         <Icon name="bell" size={22} />
-        <p>Bildirim izni kapalı. Hatırlatma alabilmek için telefonun ayarlarından Aşı Takvimi'nin bildirim iznini açın.</p>
+        <p>{t("notif.denied")}</p>
       </div>
     {:else if app.permission === "prompt"}
       <div class="warncard" role="status">
         <Icon name="bell" size={22} />
         <div class="ask">
-          <p>Hatırlatma göndermek için bildirim izni gerekiyor.</p>
-          <button type="button" class="btn small outline" onclick={ask}>İzin ver</button>
+          <p>{t("notif.prompt")}</p>
+          <button type="button" class="btn small outline" onclick={ask}>{t("notif.allow")}</button>
         </div>
       </div>
     {:else if app.permission === "unsupported"}
       <div class="banner neutral" role="status">
         <Icon name="info" size={20} />
-        <span>Bu cihazda uygulama bildirimleri desteklenmiyor.</span>
+        <span>{t("notif.unsupported")}</span>
       </div>
     {/if}
 
     <label class="setrow">
-      <span class="sl">Kaç gün önce hatırlatalım?<small>Seçtiğiniz günde ve aşı günü sabahı hatırlatılır.</small></span>
+      <span class="sl">{t("notif.before.label")}<small>{t("notif.before.hint")}</small></span>
       <select class="sel" value={before} onchange={(e) => save("reminder_days_before", +e.currentTarget.value)}>
-        {#each beforeOpts as o (o.v)}<option value={o.v}>{o.label}</option>{/each}
+        {#each beforeOpts as o (o.v)}<option value={o.v}>{o.label()}</option>{/each}
       </select>
     </label>
 
     <label class="setrow">
-      <span class="sl">Bildirim saati</span>
+      <span class="sl">{t("notif.hour")}</span>
       <select class="sel" value={hour} onchange={(e) => save("reminder_hour", +e.currentTarget.value)}>
         {#each HOURS as h (h)}<option value={h}>{String(h).padStart(2, "0")}:00</option>{/each}
       </select>
     </label>
 
     <label class="setrow">
-      <span class="sl">Gecikmede tekrar<small>Geciken aşı için nazik hatırlatma.</small></span>
+      <span class="sl">{t("notif.repeat.label")}<small>{t("notif.repeat.hint")}</small></span>
       <select class="sel" value={repeat} onchange={(e) => save("overdue_repeat_days", +e.currentTarget.value)}>
-        {#each repeatOpts as o (o.v)}<option value={o.v}>{o.label}</option>{/each}
+        {#each repeatOpts as o (o.v)}<option value={o.v}>{o.label()}</option>{/each}
       </select>
     </label>
 
     {#if note}<p class="err" role="alert">{note}</p>{/if}
 
+    <label class="setrow">
+      <span class="sl">{t("notif.flu.label")}<small>{t("notif.flu.hint")}</small></span>
+      <input type="checkbox" class="check" checked={fluOn} onchange={(e) => void toggleFlu(e.currentTarget)} />
+    </label>
+
     {#if alarmState !== "unsupported"}
       <section class="card alarm" aria-labelledby="alarm-t">
         <label class="setrow flat">
-          <span class="sl" id="alarm-t">Aşı günü alarmı<small>Aşı günü sabahı, sessiz modda da çalan alarm. Bildirimlere ek olarak.</small></span>
+          <span class="sl" id="alarm-t">{t("notif.alarm.label")}<small>{t("notif.alarm.hint")}</small></span>
           <input
             type="checkbox" class="check" checked={alarmOn} disabled={alarmBusy}
             onchange={(e) => void toggleAlarm(e.currentTarget)}
           />
         </label>
         {#if alarmDenied || alarmState === "denied"}
-          <p class="err" role="alert">Alarm izni verilmedi, bu yüzden alarm kapalı kaldı. Açmak için iPhone'da Ayarlar &gt; Aşı Takvimi bölümünden alarm iznini verin, sonra buraya dönün.</p>
+          <p class="err" role="alert">{t("notif.alarm.denied")}</p>
         {/if}
       </section>
     {/if}
 
     <div class="info card">
       <Icon name="info" size={20} />
-      <p>Bazı telefonlarda pil tasarrufu bildirimleri geciktirebilir. Hatırlatmalar gelmiyorsa pil ayarlarından Aşı Takvimi'ni "kısıtlama yok" yapın.</p>
+      <p>{t("notif.battery")}</p>
     </div>
+
+    {#if isAndroid}<Hint id="hint.notifBattery" />{/if}
   </div>
 </main>
 

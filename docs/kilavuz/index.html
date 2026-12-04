@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aşı Takvimi Kılavuzu</title>
+<style>
+  :root { --bg:#eaf1ff; --card:#fff; --text:#0e1a4a; --text2:#46548a; --primary:#1745c8; --soft:#dce8ff; --line:#dce4f7; --brass:#e8b84a; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b1e66; --card:#112677; --text:#e3ecff; --text2:#b8c8f5; --primary:#8ec5ff; --soft:#1b3590; --line:#2a47a8; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 32px; line-height: 1.15; letter-spacing: -0.5px; margin: 0 0 8px; }
+  h2 { font-size: 24px; margin: 40px 0 8px; line-height: 1.2; }
+  h3 { font-size: 19px; margin: 28px 0 6px; }
+  h4 { font-size: 16px; margin: 20px 0 4px; }
+  p { margin: 10px 0; }
+  a { color: var(--primary); }
+  .lead { color: var(--text2); }
+  .langs { display: grid; gap: 12px; margin: 28px 0; }
+  .langs a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 20px; border-radius: 999px; background: var(--card); text-decoration: none; color: var(--text); font-weight: 700; border: 1px solid var(--line); }
+  .langs a:hover, .langs a:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+  .langs small { font-weight: 400; color: var(--text2); }
+  .bead { display:inline-block; width:14px; height:14px; border-radius:50%; background:var(--brass); margin-inline-end:8px; vertical-align:-1px; }
+  .note { font-size: 14px; color: var(--text2); }
+  nav.top { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-bottom: 16px; font-size:15px; }
+  blockquote { margin: 14px 0; padding: 4px 16px; background: var(--soft); border-radius: 14px; border-inline-start: 4px solid var(--primary); }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 15px; display:block; overflow-x:auto; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: start; vertical-align: top; }
+  th { background: var(--soft); }
+  img { max-width: 100%; height: auto; border-radius: 12px; }
+  .ph { display:inline-block; padding: 6px 12px; border: 1px dashed var(--line); border-radius: 10px; color: var(--text2); font-size: 14px; }
+  code { background: var(--soft); padding: 1px 5px; border-radius: 5px; font-size: 0.92em; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
+  ul, ol { padding-inline-start: 24px; }
+  li { margin: 4px 0; }
+  #doc[dir="rtl"] { text-align: right; }
+</style>
+</head>
+<body>
+<main>
+  <section id="home">
+    <h1><span class="bead" aria-hidden="true"></span>Aşı Takvimi</h1>
+    <p class="lead">Kullanım kılavuzu · User guide · دليل الاستخدام</p>
+    <div class="langs">
+      <a href="?dil=tr" lang="tr">Türkçe kılavuz <small>kilavuz.tr.md</small></a>
+      <a href="?dil=en" lang="en">English guide <small>kilavuz.en.md</small></a>
+      <a href="?dil=ar" lang="ar" dir="rtl">الدليل بالعربية <small dir="ltr">kilavuz.ar.md</small></a>
+    </div>
+    <p class="note">Aşı Takvimi bir hatırlatma aracıdır; tıbbi tavsiye vermez. · Aşı Takvimi is a reminder tool and gives no medical advice. · Aşı Takvimi أداة تذكير ولا يقدّم نصيحة طبية.</p>
+    <p class="note"><a href="https://github.com/hzkucuk/asi-takvimi/issues">github.com/hzkucuk/asi-takvimi/issues</a></p>
+  </section>
+
+  <section id="reader" hidden>
+    <nav class="top" aria-label="Dil / Language">
+      <a href="./">&larr; Aşı Takvimi</a>
+      <a href="?dil=tr" lang="tr">Türkçe</a>
+      <a href="?dil=en" lang="en">English</a>
+      <a href="?dil=ar" lang="ar">العربية</a>
+      <a id="rawlink" href="#">.md</a>
+    </nav>
+    <article id="doc"></article>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var FILES = { tr: "kilavuz.tr.md", en: "kilavuz.en.md", ar: "kilavuz.ar.md" };
+  var lang = new URLSearchParams(location.search).get("dil");
+  if (!FILES[lang]) return;
+  var home = document.getElementById("home"), reader = document.getElementById("reader"), doc = document.getElementById("doc");
+  home.hidden = true; reader.hidden = false;
+  document.documentElement.lang = lang;
+  document.title = "Aşı Takvimi - " + (lang === "tr" ? "Kılavuz" : lang === "en" ? "Guide" : "الدليل");
+  doc.lang = lang;
+  doc.dir = lang === "ar" ? "rtl" : "ltr";
+  document.getElementById("rawlink").href = FILES[lang];
+
+  function el(tag, parent, text) { var e = document.createElement(tag); if (text) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+  function slug(s) { return s.toLowerCase().replace(/[^\p{L}\p{N}\p{M}\s-]/gu, "").trim().replace(/\s+/g, "-"); }
+  function safeHref(h) { return /^(https?:|#|\.\/|[\w.\-\/]+$)/.test(h) ? h : "#"; }
+
+  // Satır içi: ![alt](src), [metin](bağ), **kalın**, `kod`. Her şey DOM düğümü olarak eklenir; HTML dizgesi yok.
+  var INLINE_SRC = /!\[([^\]]*)\]\(([^)]+)\)|\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|`([^`]+)`/;
+  function inline(text, parent) {
+    // Özyinelemeli çağrılar lastIndex'i bozmasın diye her çağrıda yeni düzenli ifade.
+    var last = 0, m, INLINE = new RegExp(INLINE_SRC.source, "g");
+    while ((m = INLINE.exec(text))) {
+      if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+      if (m[2] !== undefined) {
+        var img = el("img", null); img.alt = m[1]; img.loading = "lazy"; img.src = safeHref(m[2]);
+        img.addEventListener("error", function () { var s = document.createElement("span"); s.className = "ph"; s.textContent = this.alt; this.replaceWith(s); });
+        parent.appendChild(img);
+      } else if (m[4] !== undefined) {
+        var a = el("a", parent); a.href = safeHref(m[4]); inline(m[3], a);
+      } else if (m[5] !== undefined) {
+        inline(m[5], el("strong", parent));
+      } else {
+        el("code", parent, m[6]);
+      }
+      last = INLINE.lastIndex;
+    }
+    if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+  }
+
+  function cells(line) { return line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(function (c) { return c.trim(); }); }
+
+  function render(md) {
+    var lines = md.replace(/\r/g, "").split("\n"), i = 0;
+    while (i < lines.length) {
+      var l = lines[i], m;
+      if (!l.trim()) { i++; continue; }
+      if (/^---+\s*$/.test(l)) { el("hr", doc); i++; continue; }
+      if ((m = /^(#{1,4})\s+(.*)$/.exec(l))) {
+        var h = el("h" + m[1].length, doc); h.id = slug(m[2]); inline(m[2], h); i++; continue;
+      }
+      if (/^\|/.test(l) && i + 1 < lines.length && /^\|[\s:|-]+\|?\s*$/.test(lines[i + 1])) {
+        var t = el("table", doc), head = el("tr", el("thead", t));
+        cells(l).forEach(function (c) { inline(c, el("th", head)); });
+        i += 2;
+        var body = el("tbody", t);
+        while (i < lines.length && /^\|/.test(lines[i])) { var tr = el("tr", body); cells(lines[i]).forEach(function (c) { inline(c, el("td", tr)); }); i++; }
+        continue;
+      }
+      if (/^>/.test(l)) {
+        var bq = el("blockquote", doc), buf = [];
+        while (i < lines.length && /^>/.test(lines[i])) { buf.push(lines[i].replace(/^>\s?/, "")); i++; }
+        inline(buf.join(" "), el("p", bq)); continue;
+      }
+      if (/^(\s*[-*]\s+)/.test(l) || /^\d+\.\s+/.test(l)) {
+        var ordered = /^\d+\./.test(l), list = el(ordered ? "ol" : "ul", doc);
+        while (i < lines.length && (ordered ? /^\d+\.\s+/.test(lines[i]) : /^\s*[-*]\s+/.test(lines[i]))) {
+          var li = el("li", list); inline(lines[i].replace(ordered ? /^\d+\.\s+/ : /^\s*[-*]\s+/, ""), li); i++;
+        }
+        continue;
+      }
+      var para = [];
+      while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|---|>|\||\s*[-*]\s+|\d+\.\s+)/.test(lines[i])) { para.push(lines[i].trim()); i++; }
+      if (para.length === 0) { para.push(lines[i].trim()); i++; }
+      inline(para.join(" "), el("p", doc));
+    }
+  }
+
+  doc.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href^='#']");
+    if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1)), t = document.getElementById(id);
+    if (t) { e.preventDefault(); t.scrollIntoView(); history.replaceState(null, "", "#" + id); }
+  });
+
+  fetch(FILES[lang]).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (md) {
+    render(md);
+    if (location.hash) { var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
+  }).catch(function () {
+    var p = el("p", doc, ""); p.appendChild(document.createTextNode("Belge yüklenemedi / Could not load: "));
+    var a = el("a", p, FILES[lang]); a.href = FILES[lang];
+  });
+})();
+</script>
+</body>
+</html>

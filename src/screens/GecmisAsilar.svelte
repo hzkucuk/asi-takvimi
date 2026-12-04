@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { api, errorMessage } from "../lib/api";
+  import { api } from "../lib/api";
+  import { doseLabel, doseVaccineName } from "../lib/catalog-i18n";
+  import { errorText, t } from "../lib/i18n.svelte";
   import { app, childById, dosesOf, refresh } from "../lib/state.svelte";
   import { formatShort } from "../lib/date";
   import { groupDoses, isPending } from "../lib/schedule";
@@ -34,7 +36,7 @@
       await refresh();
       next();
     } catch (e) {
-      error = errorMessage(e);
+      error = errorText(e);
     } finally {
       busy = false;
     }
@@ -45,15 +47,15 @@
   <header>
     <div class="top">
       <BackButton fallback="/cocuk-ekle" />
-      <span class="step">Adım 2 / 2</span>
+      <span class="step">{t("past.step", { n: 2, total: 2 })}</span>
     </div>
-    <h1>Bugüne kadarki aşılar yapıldı mı?</h1>
-    <p>{child?.name} için hepsini yapıldı saydık. Yapılmayanların işaretini kaldırmanız yeterli.</p>
+    <h1>{t("past.title")}</h1>
+    <p>{t("past.intro", { name: child?.name ?? "" })}</p>
   </header>
 
   <div class="list">
     {#if groups.length === 0}
-      <p class="note">Bu çocuk için geçmişte kalan aşı yok.</p>
+      <p class="note">{t("past.none")}</p>
     {/if}
     {#each groups as g (g.key)}
       <section class="card">
@@ -65,20 +67,20 @@
           <label class="item">
             <input type="checkbox" class="check" checked={!off[d.id]} onchange={() => (off[d.id] = !off[d.id])} />
             <span class="t">
-              <b>{d.vaccine_name}</b>
-              <span>{d.dose_label}</span>
+              <b>{doseVaccineName(d)}</b>
+              <span>{doseLabel(d.dose_label)}</span>
             </span>
           </label>
         {/each}
       </section>
     {/each}
-    <p class="note">Emin değilseniz aşı kartına ya da e-Nabız'daki aşı listesine bakabilirsiniz. Sonradan da değiştirebilirsiniz.</p>
+    <p class="note">{t("past.note")}</p>
   </div>
 
   <div class="foot">
-    <span class="sum" aria-live="polite">{on} / {total} doz yapıldı olarak kaydedilecek</span>
+    <span class="sum" aria-live="polite">{t("past.sum", { on, count: total })}</span>
     {#if error}<p class="err" role="alert">{error}</p>{/if}
-    <button type="button" class="btn" disabled={busy} onclick={save}>Kaydet</button>
+    <button type="button" class="btn" disabled={busy} onclick={save}>{t("common.save")}</button>
   </div>
 </main>
 

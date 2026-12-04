@@ -1,10 +1,14 @@
 <script lang="ts">
   import { untrack } from "svelte";
-  import { api, errorMessage, type ReportOptions, type ShareChannel } from "../lib/api";
-  import { app, childById, contactById, ROLE_LABELS } from "../lib/state.svelte";
+  import { api, type ReportOptions, type ShareChannel } from "../lib/api";
+  import { errorText, t, tSplit } from "../lib/i18n.svelte";
+  import { app, childById, contactById, dosesOf, ROLE_LABELS } from "../lib/state.svelte";
+  import { buildCardHtml, buildCardModel, slugify } from "../lib/kart-pdf";
+  import { htmlToPdf, NativeUnavailableError, shareFile } from "../lib/native";
   import { showToast } from "../lib/toast.svelte";
   import BackButton from "../components/BackButton.svelte";
   import Icon from "../components/Icon.svelte";
+  import Hint from "../components/Hint.svelte";
 
   interface Props { childId: number }
   let { childId }: Props = $props();
@@ -33,7 +37,7 @@
     loadError = "";
     api.buildReport(childId, opts).then(
       (t) => { if (my === seq) { text = t; loading = false; } },
-      (e) => { if (my === seq) { loadError = errorMessage(e); loading = false; } },
+      (e) => { if (my === seq) { loadError = errorText(e); loading = false; } },
     );
   });
 
@@ -59,7 +63,7 @@
     try {
       await api.shareReport(childId, options, channel, contactId);
     } catch (e) {
-      showToast(errorMessage(e), "error");
+      showToast(errorText(e), "error");
     } finally {
       sending = false;
     }
@@ -69,12 +73,28 @@
     if (loading || !text) return;
     try {
       await navigator.clipboard.writeText(text);
-      showToast("Rapor kopyalandı.");
+      showToast(t("report.copied"));
     } catch {
-      showToast("Kopyalanamadı. Metni önizlemeden seçip kopyalayabilirsiniz.", "error");
+      showToast(t("report.copyFail"), "error");
     }
   }
 
+  let pdfBusy = $state(false);
+  async function makePdf() {
+    if (pdfBusy || !child) return;
+    pdfBusy = true;
+    try {
+      const html = buildCardHtml(buildCardModel(child, dosesOf(childId), app.catalog, app.today));
+      const path = await htmlToPdf(html, `asi-karti-${slugify(child.name)}.pdf`);
+      await shareFile(path, "application/pdf", t("kart.shareTitle", { name: child.name }));
+    } catch (e) {
+      showToast(e instanceof NativeUnavailableError ? t("kart.unavailable") : errorText(e), "error");
+    } finally {
+      pdfBusy = false;
+    }
+  }
+
+  const noContactsParts = $derived(tSplit("report.noContacts"));
   const noReport = $derived(loading || !!loadError || !text);
 </script>
 
@@ -82,28 +102,28 @@
   <div class="scroll pad24 body">
     <header>
       <BackButton fallback="/cocuk/{childId}" />
-      <h1>Rapor ve paylaş{child ? ` · ${child.name}` : ""}</h1>
+      <h1>{t("report.title")}{child ? ` · ${child.name}` : ""}</h1>
     </header>
 
     <div class="warncard" role="note">
       <Icon name="warning" size={22} />
-      <p>Rapor çocuğunuzun sağlık bilgilerini içerir. Yalnızca güvendiğiniz kişilerle paylaşın.</p>
+      <p>{t("report.warn")}</p>
     </div>
 
     <fieldset class="opts card">
-      <legend class="sr-only">Rapor seçenekleri</legend>
-      <label class="row"><span>Planlanan aşıları ekle</span><input type="checkbox" class="check" bind:checked={includePlanned} /></label>
-      <label class="row"><span>Yer, seri no ve notları ekle</span><input type="checkbox" class="check" bind:checked={includeDetails} /></label>
+      <legend class="sr-only">{t("report.options")}</legend>
+      <label class="row"><span>{t("report.includePlanned")}</span><input type="checkbox" class="check" bind:checked={includePlanned} /></label>
+      <label class="row"><span>{t("report.includeDetails")}</span><input type="checkbox" class="check" bind:checked={includeDetails} /></label>
     </fieldset>
 
     <section aria-labelledby="onizleme">
-      <h2 id="onizleme">Önizleme</h2>
+      <h2 id="onizleme">{t("report.preview")}</h2>
       <!-- svelte-ignore a11y_no_noninteractive_tabindex (kaydırılabilir alan klavye ile odaklanabilmeli) -->
-      <div class="preview card" aria-busy={loading} tabindex="0" role="region" aria-label="Rapor önizlemesi">
+      <div class="preview card" aria-busy={loading} tabindex="0" role="region" aria-label={t("report.previewAria")}>
         {#if loadError}
           <p class="err" role="alert">{loadError}</p>
         {:else if !text && loading}
-          <p class="hint">Rapor hazırlanıyor…</p>
+          <p class="hint">{t("report.preparing")}</p>
         {:else}
           <pre class:dim={loading}>{#each parts as p}{#if p.b}<strong>{p.s}</strong>{:else}{p.s}{/if}{/each}</pre>
         {/if}
@@ -111,51 +131,61 @@
     </section>
 
     <section aria-labelledby="gonder">
-      <h2 id="gonder">Gönder</h2>
+      <h2 id="gonder">{t("report.send")}</h2>
 
       {#if app.contacts.length > 0}
         <div class="field">
-          <label for="alici">Alıcı</label>
+          <label for="alici">{t("report.recipient")}</label>
           <select id="alici" class="input" bind:value={recipientId}>
-            <option value={null}>Alıcı seçmeden paylaş</option>
+            <option value={null}>{t("report.noRecipient")}</option>
             {#each app.contacts as c (c.id)}
               <option value={c.id}>{c.name} · {ROLE_LABELS[c.role]}</option>
             {/each}
           </select>
         </div>
       {:else}
-        <p class="hint">Raporu doğrudan bir doktora göndermek için <a href="#/ayarlar/doktor-ekle">doktor ekleyin</a>.</p>
+        <p class="hint">{noContactsParts[0]}<a href="#/ayarlar/doktor-ekle">{t("report.addDoctor")}</a>{noContactsParts[1]}</p>
       {/if}
 
       <div class="btns">
         {#if recipient?.phone}
           <button type="button" class="btn small" disabled={noReport || sending} onclick={() => share("whatsapp", recipient.id)}>
-            <Icon name="message" size={18} />WhatsApp — {recipient.name}
+            <Icon name="message" size={18} />{t("report.whatsappTo", { name: recipient.name })}
           </button>
         {/if}
         {#if recipient?.email}
           <button type="button" class="btn small" disabled={noReport || sending} onclick={() => share("email", recipient.id)}>
-            <Icon name="mail" size={18} />E-posta — {recipient.name}
+            <Icon name="mail" size={18} />{t("report.emailTo", { name: recipient.name })}
           </button>
         {/if}
         {#if recipient?.phone}
           <button type="button" class="btn small outline" disabled={noReport || sending} onclick={() => share("sms", recipient.id)}>
-            <Icon name="message" size={18} />SMS — {recipient.name}
+            <Icon name="message" size={18} />{t("report.smsTo", { name: recipient.name })}
           </button>
         {/if}
         <button type="button" class="btn small outline" disabled={noReport || sending} onclick={() => share("whatsapp", null)}>
-          <Icon name="message" size={18} />WhatsApp'ta paylaş
+          <Icon name="message" size={18} />{t("report.whatsapp")}
         </button>
         <button type="button" class="btn small outline" disabled={noReport || sending} onclick={() => share("system", null)}>
-          <Icon name="share" size={18} />Diğer uygulamalarla paylaş
+          <Icon name="share" size={18} />{t("report.system")}
         </button>
         <button type="button" class="btn small outline" disabled={noReport} onclick={copy}>
-          <Icon name="copy" size={18} />Kopyala
+          <Icon name="copy" size={18} />{t("report.copy")}
         </button>
       </div>
     </section>
 
-    <p class="hint foot-note">Bu rapor resmi belge değildir; resmi kayıt için e-Nabız'ı kullanın.</p>
+    <section aria-labelledby="kart-pdf">
+      <h2 id="kart-pdf">{t("kart.title")}</h2>
+      <p class="hint">{t("kart.hint")}</p>
+      <button type="button" class="btn small outline" disabled={pdfBusy || !child} onclick={makePdf}>
+        <Icon name="file" size={18} />{pdfBusy ? t("kart.busy") : t("kart.button")}
+      </button>
+    </section>
+
+    <p class="hint foot-note">{t("report.footnote")}</p>
+
+    <Hint id="hint.report" />
   </div>
 </main>
 

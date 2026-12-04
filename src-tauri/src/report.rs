@@ -1,7 +1,8 @@
 //! Çocuk aşı raporu metni (saf fonksiyon). WhatsApp biçimlendirmesiyle uyumludur (`*kalın*`).
 //! Kullanıcı metinleri biçim karakterlerinden arındırılır; uzun alanlar kırpılır.
 
-use crate::calendar::{self, SOURCE_LINE};
+use crate::calendar;
+use crate::i18n::{self, Lang};
 use crate::store::{Child, Contact, Dose};
 use chrono::NaiveDate;
 use serde::Deserialize;
@@ -17,6 +18,7 @@ const LOT_CLIP: usize = 30;
 const NOTE_CLIP: usize = 100;
 const NAME_CLIP: usize = 60;
 
+#[cfg(test)]
 pub const DISCLAIMER: &str =
     "Ebeveyn tarafından girilen bilgilerdir, resmi belge değildir. Resmi kayıt: e-Nabız / aile hekimi.";
 
@@ -65,14 +67,20 @@ fn parse(iso: &str) -> Option<NaiveDate> {
 }
 
 /// "1 yaş 8 ay", "3 yaş", "8 ay", "12 gün".
+#[cfg(test)]
 pub fn age_text(birth: NaiveDate, today: NaiveDate) -> String {
+    age_text_l(Lang::Tr, birth, today)
+}
+
+pub fn age_text_l(lang: Lang, birth: NaiveDate, today: NaiveDate) -> String {
     let months = calendar::age_months(birth, today);
     let (y, m) = (months / 12, months % 12);
+    let (ys, ms) = (y.to_string(), m.to_string());
     match (y, m) {
-        (0, 0) => format!("{} gün", (today - birth).num_days().max(0)),
-        (0, m) => format!("{m} ay"),
-        (y, 0) => format!("{y} yaş"),
-        (y, m) => format!("{y} yaş {m} ay"),
+        (0, 0) => i18n::t(lang, "age.days", &[("n", &(today - birth).num_days().max(0).to_string())]),
+        (0, m) => i18n::t(lang, "age.months", &[("n", &m.to_string())]),
+        (y, 0) => i18n::t(lang, "age.years", &[("y", &y.to_string())]),
+        _ => i18n::t(lang, "age.ym", &[("y", &ys), ("m", &ms)]),
     }
 }
 
@@ -109,28 +117,33 @@ fn acc(n: usize) -> String {
     format!("{n}'{suffix}")
 }
 
-fn role_label(role: &str) -> &'static str {
-    match role {
-        "aile_hekimi" => "Aile hekimi",
-        "cocuk_doktoru" => "Çocuk doktoru",
-        _ => "Doktor",
-    }
+fn role_label(lang: Lang, role: &str) -> String {
+    i18n::t(
+        lang,
+        match role {
+            "aile_hekimi" => "r.role_family",
+            "cocuk_doktoru" => "r.role_pediatric",
+            _ => "r.role_other",
+        },
+        &[],
+    )
 }
 
-fn dose_title(d: &Dose) -> String {
-    format!("{} — {}", sanitize(&d.vaccine_name, NAME_CLIP), sanitize(&d.dose_label, 40))
+fn dose_title(lang: Lang, d: &Dose) -> String {
+    let name = if d.is_custom || lang == Lang::Tr { d.vaccine_name.clone() } else { i18n::vaccine_name(lang, &d.vaccine_code, &d.vaccine_name) };
+    format!("{} — {}", i18n::iso(lang, &sanitize(&name, NAME_CLIP)), sanitize(&i18n::dose_label(lang, &d.dose_label), 40))
 }
 
-fn details_line(d: &Dose) -> Option<String> {
+fn details_line(lang: Lang, d: &Dose) -> Option<String> {
     let mut parts = Vec::new();
     if let Some(p) = d.place.as_deref().map(|s| sanitize(s, PLACE_CLIP)).filter(|s| !s.is_empty()) {
-        parts.push(format!("Yer: {p}"));
+        parts.push(i18n::t(lang, "r.place", &[("v", &p)]));
     }
     if let Some(l) = d.lot_no.as_deref().map(|s| sanitize(s, LOT_CLIP)).filter(|s| !s.is_empty()) {
-        parts.push(format!("Lot: {l}"));
+        parts.push(i18n::t(lang, "r.lot", &[("v", &l)]));
     }
     if let Some(n) = d.note.as_deref().map(|s| sanitize(s, NOTE_CLIP)).filter(|s| !s.is_empty()) {
-        parts.push(format!("Not: {n}"));
+        parts.push(i18n::t(lang, "r.note", &[("v", &n)]));
     }
     if parts.is_empty() {
         None
@@ -143,6 +156,7 @@ fn details_line(d: &Dose) -> Option<String> {
 ///
 /// Bölümler: Yapılan; Geciken (planned/postponed ve vade < bugün); Planlanan (yalnızca `include_planned`,
 /// planned ve vade >= bugün); Ertelenen/Yapılmayacak (vadesi geçmemiş ertelenenler + atlananlar).
+#[cfg(test)]
 pub fn build_report(
     child: &Child,
     doctor: Option<&Contact>,
@@ -150,18 +164,31 @@ pub fn build_report(
     opts: ReportOptions,
     today: NaiveDate,
 ) -> String {
+    build_report_l(Lang::Tr, child, doctor, doses, opts, today)
+}
+
+pub fn build_report_l(
+    lang: Lang,
+    child: &Child,
+    doctor: Option<&Contact>,
+    doses: &[Dose],
+    opts: ReportOptions,
+    today: NaiveDate,
+) -> String {
     let mut out = String::new();
-    out.push_str(&format!("*Aşı Karnesi — {}*\n", sanitize(&child.name, NAME_CLIP)));
+    let title = i18n::t(lang, "r.title", &[("name", &i18n::iso(lang, &sanitize(&child.name, NAME_CLIP)))]);
+    out.push_str(&format!("*{title}*\n"));
     if let Some(b) = parse(&child.birth_date) {
-        out.push_str(&format!("Doğum tarihi: {} ({})\n", b.format("%d.%m.%Y"), age_text(b, today)));
+        out.push_str(&i18n::t(lang, "r.birth", &[("date", &b.format("%d.%m.%Y").to_string()), ("age", &age_text_l(lang, b, today))]));
+        out.push('\n');
     }
     match child.gender.as_deref() {
-        Some("k") => out.push_str("Cinsiyet: Kız\n"),
-        Some("e") => out.push_str("Cinsiyet: Erkek\n"),
+        Some("k") => out.push_str(&format!("{}\n", i18n::t(lang, "r.gender_f", &[]))),
+        Some("e") => out.push_str(&format!("{}\n", i18n::t(lang, "r.gender_m", &[]))),
         _ => {}
     }
     if let Some(k) = doctor {
-        out.push_str(&format!("{}: {}\n", role_label(&k.role), sanitize(&k.name, NAME_CLIP)));
+        out.push_str(&format!("{}: {}\n", role_label(lang, &k.role), i18n::iso(lang, &sanitize(&k.name, NAME_CLIP))));
     }
 
     let due = |d: &Dose| parse(&d.due_date).unwrap_or(NaiveDate::MAX);
@@ -181,12 +208,12 @@ pub fn build_report(
     held.sort_by_key(|d| due(d));
 
     if !done.is_empty() {
-        out.push_str("\n*✅ Yapılan aşılar*\n");
+        out.push_str(&format!("\n*{}*\n", i18n::t(lang, "r.h_done", &[])));
         for d in &done {
             let when = d.done_date.as_deref().map(fmt_date).unwrap_or_default();
-            out.push_str(&format!("• {} ({when})\n", dose_title(d)));
+            out.push_str(&format!("• {} ({when})\n", dose_title(lang, d)));
             if opts.include_details {
-                if let Some(l) = details_line(d) {
+                if let Some(l) = details_line(lang, d) {
                     out.push_str(&l);
                     out.push('\n');
                 }
@@ -194,42 +221,44 @@ pub fn build_report(
         }
     }
     if !overdue.is_empty() {
-        out.push_str("\n*⚠️ Geciken*\n");
+        out.push_str(&format!("\n*{}*\n", i18n::t(lang, "r.h_overdue", &[])));
         for d in &overdue {
             let days = (today - due(d)).num_days();
-            out.push_str(&format!("• {} (vade {}, {days} gün gecikti)\n", dose_title(d), fmt_date(&d.due_date)));
+            let line = i18n::t(
+                lang,
+                "r.overdue_line",
+                &[("title", &dose_title(lang, d)), ("due", &fmt_date(&d.due_date)), ("days", &days.to_string())],
+            );
+            out.push_str(&format!("• {line}\n"));
         }
     }
     if opts.include_planned && !planned.is_empty() {
-        out.push_str("\n*📅 Planlanan*\n");
+        out.push_str(&format!("\n*{}*\n", i18n::t(lang, "r.h_planned", &[])));
         for d in &planned {
-            out.push_str(&format!("• {} ({})\n", dose_title(d), fmt_date(&d.due_date)));
+            out.push_str(&format!("• {} ({})\n", dose_title(lang, d), fmt_date(&d.due_date)));
         }
     }
     if !held.is_empty() {
-        out.push_str("\n*⏸ Ertelenen/Yapılmayacak*\n");
+        out.push_str(&format!("\n*{}*\n", i18n::t(lang, "r.h_held", &[])));
         for d in &held {
             let tag = if d.status == "skipped" {
-                "yapılmayacak".to_string()
+                i18n::t(lang, "r.skipped", &[])
             } else {
-                format!("ertelendi, yeni vade {}", fmt_date(&d.due_date))
+                i18n::t(lang, "r.postponed", &[("due", &fmt_date(&d.due_date))])
             };
-            out.push_str(&format!("• {} ({tag})\n", dose_title(d)));
+            out.push_str(&format!("• {} ({tag})\n", dose_title(lang, d)));
             if opts.include_details {
                 if let Some(n) = d.note.as_deref().map(|s| sanitize(s, NOTE_CLIP)).filter(|s| !s.is_empty()) {
-                    out.push_str(&format!("   Not: {n}\n"));
+                    out.push_str(&format!("   {}\n", i18n::t(lang, "r.note", &[("v", &n)])));
                 }
             }
         }
     }
 
-    out.push_str(&format!(
-        "\n{} dozdan {} yapıldı.\n",
-        doses.len(),
-        acc(done.len())
-    ));
-    out.push_str(&format!("Kaynak: {SOURCE_LINE}\n"));
-    out.push_str(&format!("_{DISCLAIMER}_"));
+    let done_n = if lang == Lang::Tr { acc(done.len()) } else { done.len().to_string() };
+    out.push_str(&format!("\n{}\n", i18n::t(lang, "r.summary", &[("total", &doses.len().to_string()), ("done", &done_n)])));
+    out.push_str(&format!("{}\n", i18n::t(lang, "r.source_label", &[("src", &i18n::t(lang, "r.source", &[]))])));
+    out.push_str(&format!("_{}_", i18n::t(lang, "r.disclaimer", &[])));
     out
 }
 
@@ -252,6 +281,8 @@ mod tests {
             photo_path: None,
             doctor_id: Some(1),
             created_at: "x".into(),
+            uid: String::new(),
+            updated_at: String::new(),
         }
     }
 
@@ -264,6 +295,8 @@ mod tests {
             email: None,
             note: None,
             created_at: "x".into(),
+            uid: String::new(),
+            updated_at: String::new(),
         }
     }
 
@@ -290,6 +323,10 @@ mod tests {
                     note: (done && details).then(|| "Hafif ateş oldu".into()),
                     is_custom: false,
                     schedule_version: "2026-09".into(),
+                    uid: String::new(),
+                    updated_at: String::new(),
+                    shifted: false,
+                    uygun_degil: None,
                 }
             })
             .collect()
@@ -381,6 +418,10 @@ mod tests {
             note: None,
             is_custom: true,
             schedule_version: "2026-09".into(),
+            uid: String::new(),
+            updated_at: String::new(),
+            shifted: false,
+                    uygun_degil: None,
         });
         let r = build_report(&child(), None, &all, OPTS, d(2026, 11, 20));
         assert!(r.contains("• Suçiçeği — 1. doz (vade 01.05.2026"));
@@ -429,5 +470,26 @@ mod tests {
         for (n, s) in want {
             assert_eq!(acc(n), s);
         }
+    }
+
+    #[test]
+    fn report_in_english_and_arabic() {
+        let all = doses(3, true);
+        let t = d(2026, 11, 20);
+        let en = build_report_l(Lang::En, &child(), Some(&doctor()), &all, OPTS, t);
+        assert!(en.starts_with("*Vaccination record — Defne*\n"));
+        assert!(en.contains("Date of birth: 15.03.2025 (1 y 8 mo)"));
+        assert!(en.contains("Sex: Girl") && en.contains("Family doctor: Dr. Ayşe Yılmaz"));
+        assert!(en.contains("*✅ Vaccines given*") && en.contains("Dose 1"));
+        assert!(en.contains("3 of ") && en.contains("doses given."));
+        assert!(en.contains("Source: Ministry of Health National Childhood Immunization Schedule"));
+        assert!(!en.contains("Yapılan") && !en.contains("doz)"));
+        let ar = build_report_l(Lang::Ar, &child(), Some(&doctor()), &all, OPTS, t);
+        assert!(ar.contains("\u{2068}Defne\u{2069}"), "{ar}");
+        assert!(ar.contains("\u{2068}Dr. Ayşe Yılmaz\u{2069}"));
+        assert!(ar.contains("✅ اللقاحات المُعطاة") && ar.contains("الجرعة 1"));
+        // Türkçe çıktıda yalıtım karakteri yok
+        let tr = build_report(&child(), Some(&doctor()), &all, OPTS, t);
+        assert!(!tr.contains('\u{2068}') && !en.contains('\u{2068}'));
     }
 }

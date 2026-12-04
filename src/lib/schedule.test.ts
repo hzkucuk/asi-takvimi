@@ -6,11 +6,11 @@ const cat: Catalog = {
   surum: "2026-09", kaynak_ozet: "", kaynak_url: "", ozel_oneriler: [],
   asilar: [
     { kod: "KKK", ad: "Kızamık", kisa_ad: "KKK", tam_ad: "", aciklama: "", dozlar: [
-      { doz: 0, etiket: "Ek doz", yas_ay: 9, yas_metin: "9. ay sonu" },
-      { doz: 1, etiket: "1. doz", yas_ay: 12, yas_metin: "12. ay sonu" },
+      { doz: 0, etiket: "Ek doz", yas_ay: 9, yas_metin: "9. ay sonu", min_ara_gun: null, min_ara_not: null },
+      { doz: 1, etiket: "1. doz", yas_ay: 12, yas_metin: "12. ay sonu", min_ara_gun: null, min_ara_not: null },
     ] },
     { kod: "HEPB", ad: "Hepatit B", kisa_ad: "Hep-B", tam_ad: "", aciklama: "", dozlar: [
-      { doz: 1, etiket: "1. doz", yas_ay: 0, yas_metin: "Doğumda" },
+      { doz: 1, etiket: "1. doz", yas_ay: 0, yas_metin: "Doğumda", min_ara_gun: null, min_ara_not: null },
     ] },
   ],
 };
@@ -19,7 +19,7 @@ let n = 0;
 function dose(p: Partial<Dose>): Dose {
   return {
     id: ++n, child_id: 1, vaccine_code: "KKK", vaccine_name: "Kızamık", dose_label: "1. doz", due_date: "2027-03-14",
-    status: "planned", done_date: null, place: null, lot_no: null, note: null, is_custom: false, schedule_version: "2026-09", ...p,
+    status: "planned", done_date: null, place: null, lot_no: null, note: null, is_custom: false, schedule_version: "2026-09", uid: `u${n}`, updated_at: "", shifted: false, ...p,
   };
 }
 
