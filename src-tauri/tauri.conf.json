@@ -32,6 +32,9 @@
     }
   },
   "bundle": {
+    "android": {
+      "versionCode": 2001001
+    },
     "active": true,
     "targets": "all",
     "category": "Medical",
