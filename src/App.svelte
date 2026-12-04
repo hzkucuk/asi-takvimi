@@ -6,8 +6,8 @@
   import { onSyncFileOpened, takePendingSyncFile } from "./lib/native";
   import { voiceRoute } from "./lib/voice";
   import { showToast } from "./lib/toast.svelte";
-  import { applyDocumentLang, i18n, t } from "./lib/i18n.svelte";
-  import { app, init, refresh, loadPermission, childById, contactById } from "./lib/state.svelte";
+  import { applyDocumentLang, i18n, setLangSetting, t } from "./lib/i18n.svelte";
+  import { app, init, refresh, refreshContacts, finishOnboarding, loadPermission, childById, contactById } from "./lib/state.svelte";
   import Modal from "./components/Modal.svelte";
   import Toast from "./components/Toast.svelte";
   import Karsilama from "./screens/Karsilama.svelte";
@@ -37,7 +37,8 @@
   import Yardim from "./screens/Yardim.svelte";
   import ENabizAktar from "./screens/ENabizAktar.svelte";
   import CinsiyetSec from "./screens/CinsiyetSec.svelte";
-  import { isTopicId } from "./lib/help";
+  import { HINT_TOPIC, isTopicId } from "./lib/help";
+  import { markHintSeen } from "./lib/help/seen";
 
   type Screen =
     | "karsilama" | "gizlilik" | "cocukEkle" | "cocukDuzenle" | "gecmis" | "izin" | "bugun" | "cocuklar"
@@ -88,6 +89,22 @@
       if (seg.length === 3 && b === "doktor" && intParam(c) !== null) return "doktorDuzenle";
     }
     return null;
+  });
+
+  // Debug derlemesi: ekran görüntüleri için açılış (bkz. src-tauri/src/demo.rs). Release'te komut null döner.
+  let debugBooted = false;
+  $effect(() => {
+    if (!app.ready || debugBooted) return;
+    debugBooted = true;
+    api.debugBoot().then(async (b) => {
+      if (!b) return;
+      if (b.lang) setLangSetting(b.lang);
+      for (const h of Object.keys(HINT_TOPIC)) markHintSeen(h);
+      finishOnboarding();
+      await refresh();
+      await refreshContacts();
+      if (b.route) replace(b.route);
+    }).catch(() => {});
   });
 
   // <html lang dir>: dil değişince (Ayarlar) anında güncellenir.

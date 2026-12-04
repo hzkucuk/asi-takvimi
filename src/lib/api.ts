@@ -207,6 +207,8 @@ export const api = {
     invoke<number>("bulk_mark_doses", { ids, status, doneDate: doneDate ?? null }),
   /** PDF seçtirir ve okur; hiçbir şey yazmaz. İptalde `null`. */
   enabizPick: (childId: number) => invoke<ENabizPreview | null>("enabiz_pick", { childId }),
+  /** Yalnızca debug derlemesi (ekran görüntüleri): kurgu veri / açılış rotası; release'te null. */
+  debugBoot: () => invoke<{ route: string | null; lang: "tr" | "en" | "ar" | null } | null>("debug_boot"),
   enabizApply: (childId: number, items: ENabizImportItem[], note: string) =>
     invoke<number>("enabiz_apply", { childId, items, note }),
   addCustomDose: (childId: number, input: CustomDoseInput) =>

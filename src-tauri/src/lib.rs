@@ -3,6 +3,7 @@ mod backup;
 mod calendar;
 mod commands;
 mod db;
+mod demo;
 mod enabiz;
 mod error;
 mod growth;
@@ -73,6 +74,7 @@ pub fn run() {
             commands::bulk_mark_doses,
             commands::add_custom_dose,
             commands::enabiz_pick,
+            commands::debug_boot,
             commands::enabiz_apply,
             commands::get_summary,
             commands::get_settings,

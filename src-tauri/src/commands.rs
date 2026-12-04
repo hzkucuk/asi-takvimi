@@ -632,6 +632,9 @@ pub async fn reschedule_notifications<R: Runtime>(app: AppHandle<R>) -> Result<R
 /// "granted" | "denied" | "prompt" | "unsupported". `request=true` ise sistem izin penceresini açar.
 #[tauri::command]
 pub async fn notification_permission<R: Runtime>(app: AppHandle<R>, request: bool) -> Result<String, AppError> {
+    if let Some(p) = crate::demo::forced_permission() {
+        return Ok(p);
+    }
     #[cfg(mobile)]
     {
         use tauri_plugin_notification::{NotificationExt, PermissionState};
@@ -889,4 +892,14 @@ pub async fn enabiz_apply<R: Runtime>(
     let n = crate::enabiz::apply(&mut *db.conn()?, child_id, &items, note.as_deref(), store::today())?;
     resync(&app);
     Ok(n)
+}
+
+/// Yalnızca debug derlemesi: ekran görüntüsü için kurgu veri / açılış rotası (bkz. demo.rs). Release'te `None`.
+#[tauri::command]
+pub async fn debug_boot<R: Runtime>(app: AppHandle<R>, db: State<'_, Db>) -> Result<Option<crate::demo::DebugBoot>, AppError> {
+    let b = crate::demo::boot(&mut *db.conn()?, store::today())?;
+    if b.is_some() {
+        resync(&app);
+    }
+    Ok(b)
 }
