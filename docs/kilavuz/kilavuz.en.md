@@ -73,7 +73,7 @@ Keep the app up to date: when the Ministry changes the schedule, the change arri
 
 1. In the bottom menu tap **Children**, then **+ Add child**.
 2. Type the **Name** and **Date of birth**. If you like, pick one of the four drawn portraits.
-3. Set **Gender**. It is needed for growth curves; if you prefer not to, choose **Prefer not to say** (only the percentile curves are then unavailable).
+3. Under **Gender**, choose **Girl** or **Boy**. The growth curves are drawn accordingly.
 4. If you have one, choose **Doctor / family doctor**; otherwise add one with **Add a new doctor**.
 5. Tap **Create the schedule**.
 6. On **Have the vaccines so far been given?**, if your child has already had vaccines, check the list. Past vaccines are counted as given; untick the ones that were not. If you are unsure, look at the vaccine card or e-Nabız; you can change it later.

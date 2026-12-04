@@ -38,7 +38,7 @@ const en: HelpPack<TopicId, HintId> = {
       steps: [
         "In the bottom menu tap **Children**, then **+ Add child**. On first launch you can also start from the Today screen.",
         "Fill in **Name** and **Date of birth**. If you like, pick a portrait or add a photo later.",
-        "To see growth curves, set **Gender**. If you choose **Prefer not to say**, only the percentile curves are unavailable.",
+        "Under **Gender**, choose **Girl** or **Boy**. The growth curves are drawn accordingly.",
         "If you have one, choose the person under **Doctor / family doctor**. If not saved yet, tap **Add a new doctor**.",
         "Tap **Create the schedule**. All vaccine dates are calculated automatically from the current Ministry schedule.",
         "If your child has already had vaccines, the next screen asks **Have the vaccines so far been given?** Past vaccines are counted as given; just untick the ones that were not.",

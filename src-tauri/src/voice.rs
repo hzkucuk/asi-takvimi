@@ -429,7 +429,7 @@ mod tests {
         let mut c = crate::db::open_memory();
         let today = NaiveDate::from_ymd_opt(2026, 12, 3).unwrap();
         let mk = |c: &mut Connection, name: &str, birth: &str| {
-            let input = ChildInput { name: name.into(), birth_date: birth.into(), gender: None, color: 0, photo_path: None };
+            let input = ChildInput { name: name.into(), birth_date: birth.into(), gender: Some("e".into()), color: 0, photo_path: None };
             store::add_child(c, &input, false, today).unwrap().id
         };
         let a = mk(&mut c, "Defne", "2025-01-01");
@@ -501,7 +501,7 @@ mod tests {
     fn ambiguous_name_and_no_children() {
         let (mut c, _, _) = setup();
         let today = NaiveDate::from_ymd_opt(2026, 12, 3).unwrap();
-        let input = ChildInput { name: "DEFNE".into(), birth_date: "2023-01-01".into(), gender: None, color: 0, photo_path: None };
+        let input = ChildInput { name: "DEFNE".into(), birth_date: "2023-01-01".into(), gender: Some("e".into()), color: 0, photo_path: None };
         store::add_child(&mut c, &input, false, today).unwrap();
         let t = resolve_voice_target(&c, Some("defne"), None).unwrap();
         assert_eq!(t.child_id, None);

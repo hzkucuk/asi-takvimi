@@ -25,7 +25,6 @@
   const GENDERS: { v: Gender; label: MessageKey }[] = [
     { v: "k", label: "child.gender.k" },
     { v: "e", label: "child.gender.e" },
-    { v: null, label: "child.gender.none" },
   ];
 
   let name = $state(initial?.name ?? "");
@@ -78,6 +77,7 @@
     if (Array.from(n).length > 60) return t("child.err.nameLong", { max: 60 });
     if (!birth || !isValidISO(birth)) return t("child.err.birthInvalid");
     if (birth > app.today) return t("child.err.birthFuture");
+    if (gender !== "k" && gender !== "e") return t("child.err.genderRequired");
     return "";
   }
 
@@ -186,7 +186,7 @@
     </div>
 
     <fieldset>
-      <legend class="lbl">{t("child.gender")} <span class="opt">{t("common.optional")}</span></legend>
+      <legend class="lbl">{t("child.gender")}</legend>
       <div class="genders">
         {#each GENDERS as g (g.label)}
           <button type="button" class="g" aria-pressed={gender === g.v} onclick={() => (gender = g.v)}>{t(g.label)}</button>
@@ -253,7 +253,7 @@
   .opt { font-weight: 400; color: var(--text-2); }
   fieldset { display: flex; flex-direction: column; gap: 8px; }
   legend.lbl { margin-bottom: 8px; }
-  .genders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .genders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .g { height: 46px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--card); font-size: 14px; font-weight: 600; }
   .g[aria-pressed="true"] { background: var(--primary-solid); border-color: var(--primary-solid); color: var(--on-primary); }
   .info { display: flex; gap: 12px; align-items: center; background: var(--primary-soft); border-radius: 16px; padding: 14px 16px; color: var(--primary-ink); font-size: 14px; line-height: 1.4; }

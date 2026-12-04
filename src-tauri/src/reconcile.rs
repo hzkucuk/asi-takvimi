@@ -209,7 +209,7 @@ mod tests {
         NaiveDate::from_ymd_opt(y, m, day).unwrap()
     }
     fn child(name: &str, birth: &str) -> ChildInput {
-        ChildInput { name: name.into(), birth_date: birth.into(), gender: None, color: 0, photo_path: None }
+        ChildInput { name: name.into(), birth_date: birth.into(), gender: Some("e".into()), color: 0, photo_path: None }
     }
     fn dose<'a>(l: &'a [store::Dose], code: &str, label: &str) -> &'a store::Dose {
         l.iter().find(|x| x.vaccine_code == code && x.dose_label == label).unwrap()

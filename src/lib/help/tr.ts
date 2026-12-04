@@ -38,7 +38,7 @@ const tr = {
       steps: [
         "Alttaki menüden **Çocuklar**'a, oradan **+ Çocuk ekle**'ye dokunun. İlk açılışta Bugün ekranından da aynı yere ulaşırsınız.",
         "**Adı** ve **Doğum tarihi** alanlarını doldurun. İsterseniz bir portre seçin ya da sonradan fotoğraf ekleyin.",
-        "Büyüme eğrilerini görmek istiyorsanız **Cinsiyet** alanını işaretleyin. **Belirtme**'yi seçerseniz yalnızca persentil eğrileri gösterilmez.",
+        "**Cinsiyet** alanında **Kız** ya da **Erkek**'i seçin. Büyüme eğrileri de buna göre çizilir.",
         "Varsa **Doktoru / aile hekimi** alanından kişiyi seçin. Henüz kayıtlı değilse **Yeni doktor ekle**'ye dokunabilirsiniz.",
         "**Takvimi oluştur**'a dokunun. Bakanlığın güncel takvimine göre bütün aşı tarihleri otomatik hesaplanır.",
         "Çocuk daha önce aşı olduysa sıradaki ekranda **Bugüne kadarki aşılar yapıldı mı?** sorusu çıkar. Geçmişteki aşılar yapıldı sayılır; yapılmayanların işaretini kaldırmanız yeterlidir.",

@@ -71,7 +71,7 @@ Uygulamayı güncel tutun: Sağlık Bakanlığı takvimi değiştirdiğinde değ
 
 1. Alttaki menüden **Çocuklar**'a, oradan **+ Çocuk ekle**'ye dokunun.
 2. **Adı** ve **Doğum tarihi**'ni yazın. İsterseniz dört çizimli portreden birini seçin.
-3. **Cinsiyet** alanını işaretleyin. Büyüme eğrileri için gerekir; istemezseniz **Belirtme**'yi seçin (yalnızca persentil eğrileri görünmez).
+3. **Cinsiyet** alanında **Kız** ya da **Erkek**'i seçin. Büyüme eğrileri buna göre çizilir.
 4. Varsa **Doktoru / aile hekimi**'ni seçin; yoksa **Yeni doktor ekle** ile ekleyin.
 5. **Takvimi oluştur**'a dokunun.
 6. **Bugüne kadarki aşılar yapıldı mı?** ekranında, çocuk daha önce aşı olduysa listeyi kontrol edin. Geçmişte kalan aşılar yapıldı sayılır; yapılmayanların işaretini kaldırın. Emin değilseniz aşı kartına ya da e-Nabız'a bakın; sonradan da değiştirebilirsiniz.

@@ -788,7 +788,7 @@ mod tests {
         let bytes = export(&src, "guclu-parola", FAST, &pd()).unwrap();
         assert_eq!(&bytes[..4], b"ASIB");
         let mut dst = open_memory();
-        let i = ChildInput { name: "Eski".into(), birth_date: "2020-01-01".into(), gender: None, color: 0, photo_path: None };
+        let i = ChildInput { name: "Eski".into(), birth_date: "2020-01-01".into(), gender: Some("e".into()), color: 0, photo_path: None };
         add_child(&mut dst, &i, false, today()).unwrap();
         let s = import(&mut dst, &bytes, "guclu-parola", today(), &pd()).unwrap();
         assert_eq!(s, ImportSummary { children: 1, doses: 20 });

@@ -383,7 +383,8 @@ fn clean_child(input: &ChildInput, today: NaiveDate) -> AppResult<CleanChild> {
     Ok(CleanChild {
         name: v::required_text(&input.name, "İsim", v::NAME_MAX)?,
         birth: v::birth_date(&input.birth_date, today)?,
-        gender: v::gender(&input.gender)?,
+        // Kız ya da Erkek zorunlu. Yedek/eşitlemeden gelen eski kayıtlarda boş olabilir (v::gender).
+        gender: Some(v::gender(&input.gender)?.ok_or_else(|| AppError::validation("Lütfen cinsiyeti seçin: Kız ya da Erkek."))?),
         color: v::color(input.color)?,
         photo: v::photo_path(&input.photo_path)?,
     })
@@ -1645,6 +1646,11 @@ mod tests {
         assert!(add_child(&mut c, &input("A", "1899-01-01"), false, t).is_err());
         let mut bad = input("A", "2020-01-01");
         bad.gender = Some("x".into());
+        assert!(add_child(&mut c, &bad, false, t).is_err());
+        // cinsiyet zorunlu: Kız ya da Erkek
+        bad.gender = None;
+        assert!(add_child(&mut c, &bad, false, t).is_err());
+        bad.gender = Some("".into());
         assert!(add_child(&mut c, &bad, false, t).is_err());
         assert!(list_children(&c).unwrap().is_empty());
     }
