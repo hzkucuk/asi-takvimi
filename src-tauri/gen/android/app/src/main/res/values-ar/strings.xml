@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">"Aşı Takvimi"</string>
+    <string name="main_activity_title">"Aşı Takvimi"</string>
+    <string name="shortcut_kaydet_short">تسجيل اللقاح</string>
+    <string name="shortcut_kaydet_long">تسجيل اللقاح</string>
+    <string name="shortcut_siradaki_short">اللقاح التالي</string>
+    <string name="shortcut_siradaki_long">اللقاح التالي</string>
+    <string name="shortcut_child_record">%1$s — تسجيل اللقاح</string>
+    <string name="widget_description">يعرض اللقاحات القادمة والمتأخرة</string>
+</resources>

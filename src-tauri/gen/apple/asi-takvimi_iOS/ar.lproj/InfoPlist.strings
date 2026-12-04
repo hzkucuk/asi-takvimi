@@ -1,0 +1,4 @@
+CFBundleDisplayName = "Aşı Takvimi";
+NSAlarmKitUsageDescription = "لضبط منبّه صباح يوم اللقاح يُسمَع حتى عندما يكون هاتفكم على الوضع الصامت.";
+NSCalendarsWriteOnlyAccessUsageDescription = "لإضافة يوم اللقاح إلى تقويمكم فقط عندما توافقون على ذلك. لا يقرأ التطبيق تقويمكم.";
+NSCameraUsageDescription = "تُستخدم الكاميرا لمسح بطاقة اللقاحات. تبقى الصور على هاتفكم فقط.";

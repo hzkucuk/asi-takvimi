@@ -1,0 +1,74 @@
+{
+  "sourceLanguage": "tr",
+  "strings": {
+    "${applicationName} sıradaki aşı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} next vaccine"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} اللقاح التالي"
+          }
+        }
+      }
+    },
+    "${applicationName} ile ${child} için sıradaki aşı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} next vaccine for ${child}"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} اللقاح التالي لـ${child}"
+          }
+        }
+      }
+    },
+    "${applicationName} aşı kaydet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} record vaccine"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} تسجيل لقاح"
+          }
+        }
+      }
+    },
+    "${applicationName} ile ${child} aşısını kaydet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} record vaccine for ${child}"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} تسجيل لقاح ${child}"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

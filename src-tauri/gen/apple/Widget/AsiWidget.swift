@@ -32,15 +32,15 @@ struct WidgetItem: Decodable {
 }
 
 struct WidgetData: Decodable {
-  var title: String = "Aşı Takvimi"
-  var emptyText: String = "Yaklaşan aşı yok"
-  var lateText: String = "Gecikti"
-  var nextText: String = "Sıradaki"
-  var todayText: String = "Bugün"
-  var tomorrowText: String = "Yarın"
+  var title: String = String(localized: "Aşı Takvimi")
+  var emptyText: String = String(localized: "Yaklaşan aşı yok")
+  var lateText: String = String(localized: "Gecikti")
+  var nextText: String = String(localized: "Sıradaki")
+  var todayText: String = String(localized: "Bugün")
+  var tomorrowText: String = String(localized: "Yarın")
   /// "{n}" yer tutucusu kalan gün sayısıyla değişir.
-  var inDaysText: String = "{n} gün"
-  var lateDaysText: String = "{n} gün gecikti"
+  var inDaysText: String = String(localized: "{n} gün")
+  var lateDaysText: String = String(localized: "{n} gün gecikti")
   /// true: bildirimlerde "içeriği gizle" açık; ad/renk gösterilmez (ön yüz childName'i de boş gönderir).
   var hidden: Bool = false
   var items: [WidgetItem] = []
@@ -160,8 +160,9 @@ struct AsiProvider: TimelineProvider {
       i.dueDate = Calc.parser.string(from: date)
       return i
     }
-    d.items = [item("Defne", "KKK", "1. doz", past, "#FF8E6E"), item("Defne", "Hepatit A", "2. doz", due, "#E8B84A"),
-      item("Can", "DaBT-İPA", "4. doz", due, "#7FB2FF")]
+    d.items = [item("Defne", "KKK", String(localized: "1. doz"), past, "#FF8E6E"),
+      item("Defne", "Hepatit A", String(localized: "2. doz"), due, "#E8B84A"),
+      item("Can", "DaBT-İPA", String(localized: "4. doz"), due, "#7FB2FF")]
     return d
   }
 }
@@ -318,8 +319,8 @@ struct AsiWidget: Widget {
     StaticConfiguration(kind: "AsiWidget", provider: AsiProvider()) { entry in
       AsiWidgetView(entry: entry)
     }
-    .configurationDisplayName("Sıradaki aşı")
-    .description("Yaklaşan ve geciken aşıları bir bakışta gösterir.")
+    .configurationDisplayName(LocalizedStringResource("Sıradaki aşı"))
+    .description(LocalizedStringResource("Yaklaşan ve geciken aşıları bir bakışta gösterir."))
     .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular, .accessoryCircular])
   }
 }

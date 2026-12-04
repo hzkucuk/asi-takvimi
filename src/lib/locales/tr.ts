@@ -119,7 +119,7 @@ const tr = {
   "privacy.title": "Bilgileriniz internete yüklenmez.",
   "privacy.text": "Hesap açmanız gerekmiyor. Hiçbir veri sunucuya gönderilmiyor, reklam ya da analiz aracı yok. İsterseniz aile eşitlemesiyle yalnızca eşinizin telefonuyla paylaşırsınız.",
   "privacy.noAccount.title": "Hesap yok, bulut yok",
-  "privacy.noAccount.text": "Çocuğunuzun sağlık bilgileri bir sunucuya ya da buluta yüklenmez; telefonunuzda durur.",
+  "privacy.noAccount.text": "Çocuğunuzun sağlık bilgileri ve fotoğrafları bir sunucuya ya da buluta yüklenmez; telefonunuzda durur.",
   "privacy.backup.title": "Şifreli yedek sizde",
   "privacy.backup.text": "Telefon değiştirirken parolayla korunan yedek dosyasını taşırsınız.",
   "privacy.reminder.title": "Hatırlatma amaçlıdır",

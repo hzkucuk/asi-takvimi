@@ -1,0 +1,312 @@
+{
+  "sourceLanguage": "tr",
+  "strings": {
+    "Çocuk": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Child"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الطفل"
+          }
+        }
+      }
+    },
+    "Sıradaki aşı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next vaccine"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اللقاح التالي"
+          }
+        }
+      }
+    },
+    "Çocuğun sıradaki aşısını söyler.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tells you the child's next vaccine."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يخبركم باللقاح التالي للطفل."
+          }
+        }
+      }
+    },
+    "Henüz kayıtlı çocuk yok.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No children have been added yet."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تتم إضافة أي طفل بعد."
+          }
+        }
+      }
+    },
+    "Hangi çocuk için?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which child?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لأي طفل؟"
+          }
+        }
+      }
+    },
+    "Aşı kaydet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record vaccine"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيل اللقاح"
+          }
+        }
+      }
+    },
+    "Aşı Takvimi'ni açar ve aşı kaydı sayfasını hazırlar.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens Aşı Takvimi and prepares the vaccine record page."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يفتح Aşı Takvimi ويجهّز صفحة تسجيل اللقاح."
+          }
+        }
+      }
+    },
+    "Aşıyı aç": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open vaccine"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح اللقاح"
+          }
+        }
+      }
+    },
+    "Aşı Takvimi'ni açıp sıradaki aşıyı gösterir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens Aşı Takvimi and shows the next vaccine."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يفتح Aşı Takvimi ويعرض اللقاح التالي."
+          }
+        }
+      }
+    },
+    "%@ için bekleyen aşı yok.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no pending vaccines for %@."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد لقاحات بانتظار %@."
+          }
+        }
+      }
+    },
+    "%@ için gecikmiş aşı var: %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ has an overdue vaccine: %2$@."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لدى %1$@ لقاح متأخر: %2$@."
+          }
+        }
+      }
+    },
+    "%@ için %lld gecikmiş aşı var; en eskisi %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ has %2$lld overdue vaccines; the oldest is %3$@."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عدد اللقاحات المتأخرة لدى %1$@: %2$lld، وأقدمها %3$@."
+          }
+        }
+      }
+    },
+    "%@ için sıradaki aşı %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@'s next vaccine is %2$@."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اللقاح التالي لـ%1$@ هو %2$@."
+          }
+        }
+      }
+    },
+    "Sıradaki aşı %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The next vaccine is %@."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اللقاح التالي هو %@."
+          }
+        }
+      }
+    },
+    "%lld. doz": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dose %lld"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجرعة %lld"
+          }
+        }
+      }
+    },
+    "rapel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "booster"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجرعة المنشّطة"
+          }
+        }
+      }
+    },
+    "ek doz": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "extra dose"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جرعة إضافية"
+          }
+        }
+      }
+    },
+    "tek doz": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "single dose"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جرعة واحدة"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

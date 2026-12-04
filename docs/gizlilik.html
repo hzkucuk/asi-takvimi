@@ -4,9 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aşı Takvimi Gizlilik Politikası</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: sakin, açık, güven veren; bir ebeveynin tek oturuşta okuyacağı kurallar belgesi.
    IDEA: uygulamanın kendi aşı karnesi — beyaz kâğıt, yeşil-mavi şerit, sade tablo.
@@ -70,55 +67,86 @@ footer{color:var(--ink2);font-size:14px;margin-top:40px;padding-top:16px;border-
     </div>
     <h1>Gizlilik Politikası</h1>
     <p class="lead">Çocuğunuzun aşı bilgileri yalnızca sizin telefonunuzda kalır. Uygulamanın sunucusu, hesabı, reklamı ve analitiği yoktur; geliştiriciye hiçbir veri gelmez.</p>
-    <p class="meta">Yürürlük tarihi: 3 Aralık 2026 · Uygulama sürümü 2.0</p>
+    <p class="meta">Yürürlük tarihi: 4 Aralık 2026 · Uygulama sürümü 2.1</p>
   </div>
 </header>
 
 <section class="facts" aria-label="Özet">
-  <div class="fact"><b>Telefonda kalır</b><p>Girdiğiniz her şey cihazdaki uygulama veritabanında saklanır. Hiçbir yere gönderilmez.</p></div>
-  <div class="fact"><b>İnternet yok</b><p>Uygulama internete bağlanmaz; Android sürümü internet izni bile istemez.</p></div>
+  <div class="fact"><b>Telefonda kalır</b><p>Girdiğiniz her şey (fotoğraflar dahil) cihazdaki uygulama alanında saklanır. Geliştiriciye hiçbir şey gönderilmez.</p></div>
+  <div class="fact"><b>İnternet yok</b><p>Uygulamanın kendisi internete bağlanmaz; Android sürümü internet izni bile istemez. İki istisna aşağıda: Android'de belge tarayıcıyı sağlayan Google Play hizmetleri ve sizin seçtiğiniz paylaşım uygulamaları.</p></div>
   <div class="fact"><b>Reklam ve izleme yok</b><p>Ücretsizdir. Reklam, analitik, çökme raporlama ya da izleme kitaplığı içermez.</p></div>
-  <div class="fact"><b>Paylaşım sizin elinizde</b><p>Rapor ya da yedek ancak siz bir düğmeye bastığınızda, sizin seçtiğiniz yere gider.</p></div>
+  <div class="fact"><b>Paylaşım sizin elinizde</b><p>Rapor, PDF, yedek ya da eşitleme dosyası ancak siz bir düğmeye bastığınızda, sizin seçtiğiniz yere gider.</p></div>
 </section>
 
 <main class="band doc">
   <nav class="toc" aria-label="Bölümler">
-    <a href="#veriler">Hangi bilgiler</a><a href="#izinler">İzinler</a><a href="#yedek">Yedekleme</a><a href="#paylasim">Paylaşım</a><a href="#asistan">Sesli asistan</a><a href="#cocuklar">Çocuklar</a><a href="#silme">Silme</a><a href="#saglik">Sağlık uyarısı</a><a href="#iletisim">İletişim</a><a href="#english">English</a>
+    <a href="#veriler">Hangi bilgiler</a><a href="#fotograflar">Fotoğraflar</a><a href="#aile">Aile eşitlemesi</a><a href="#izinler">İzinler</a><a href="#widget">Widget</a><a href="#yedek">Yedekleme</a><a href="#paylasim">Paylaşım ve PDF</a><a href="#asistan">Sesli asistan</a><a href="#takvim">Takvim güncellemeleri</a><a href="#cocuklar">Çocuklar</a><a href="#silme">Silme</a><a href="#saglik">Sağlık uyarısı</a><a href="#iletisim">İletişim</a><a href="#english">English</a>
   </nav>
 
   <h2 id="veriler">Uygulama hangi bilgileri tutar?</h2>
-  <p>Yalnızca sizin uygulamaya yazdığınız bilgileri tutar. Bunların tamamı telefonunuzdaki uygulama veritabanında saklanır; geliştirici bu bilgileri göremez, alamaz ve işlemez.</p>
+  <p>Yalnızca sizin uygulamaya yazdığınız ya da eklediğiniz bilgileri tutar. Bunların tamamı telefonunuzdaki uygulama alanında saklanır; geliştirici bu bilgileri göremez, alamaz ve işlemez. Uygulama Türkçe, İngilizce ve Arapça kullanılabilir; bu politika Türkçe yazılmıştır ve sonunda İngilizce bir özet içerir.</p>
   <table class="stack">
     <thead><tr><th>Bilgi</th><th>Ne için</th></tr></thead>
     <tbody>
       <tr><td>Çocuğun adı, doğum tarihi, isteğe bağlı cinsiyeti ve kart rengi</td><td>Sağlık Bakanlığı aşı takvimine göre doz tarihlerini hesaplamak</td></tr>
       <tr><td>Aşı kayıtları: yapıldığı ya da ertelendiği tarih, isteğe bağlı yer, seri/lot numarası ve not</td><td>Takibi ve raporu oluşturmak</td></tr>
+      <tr><td>Büyüme ölçümleri: kilo, boy, baş çevresi</td><td>DSÖ (WHO) büyüme eğrilerini çizmek</td></tr>
+      <tr><td>Aşı sonrası takip: ateş, belirtiler, notlar</td><td>Aşıdan sonraki günleri kaydetmek ve doktorunuza göstermek</td></tr>
+      <tr><td>Fotoğraflar: aşı karnesi, doz etiketi, isteğe bağlı çocuk fotoğrafı</td><td>Karneyi ve etiketi kayıtla birlikte saklamak; çocuğun halkasında göstermek (ayrıntı aşağıda)</td></tr>
       <tr><td>Doktor ve aile hekimi kişileri: ad, görev, isteğe bağlı telefon, e-posta, not</td><td>Doktoru aramak, mesaj göndermek, raporu paylaşmak</td></tr>
-      <tr><td>Ayarlar: hatırlatma günü ve saati, tema, içerik gizleme, alarm</td><td>Uygulamanın sizin tercihinize göre çalışması</td></tr>
+      <tr><td>Aile eşitlemesi durumu: cihaz kimliği ve telefonda saklanan aile kodu (yalnızca eşitlemeyi açarsanız)</td><td>Eşinizle eşitlemeyi çalıştırmak</td></tr>
+      <tr><td>Ayarlar: hatırlatma günü ve saati, tema, dil, içerik gizleme, alarm</td><td>Uygulamanın sizin tercihinize göre çalışması</td></tr>
     </tbody>
   </table>
-  <p>Uygulama konum, rehber, fotoğraf, mikrofon, cihaz kimliği ya da reklam kimliği toplamaz. Hesap açma ya da oturum açma yoktur.</p>
+  <p>Uygulama konum, rehber, mikrofon, cihaz kimliği ya da reklam kimliği toplamaz. Hesap açma ya da oturum açma yoktur. Fotoğraflar yalnızca sizin eklediğiniz kadardır; aşağıda anlatılmıştır.</p>
+
+  <h2 id="fotograflar">Fotoğraflar</h2>
+  <ul>
+    <li><strong>Neler eklenebilir:</strong> aşı karnesinin fotoğrafları (albüm), bir dozun etiket ya da çıkartma fotoğrafı ve isteğe bağlı olarak çocuğun halkada görünen fotoğrafı. Hiçbiri zorunlu değildir.</li>
+    <li><strong>Nasıl alınır:</strong> belge tarayıcıyla ya da sistemin fotoğraf seçicisiyle galeriden seçerek. iPhone'da tarama VisionKit ile, telefonun içinde yapılır. Android'de tarama, Google Play hizmetleri üzerinden sağlanan Google ML Kit Belge Tarayıcı ile yapılır. Uygulamanın galeriyi okuma izni yoktur; yalnızca sizin seçtiğiniz fotoğrafı görür. iPhone'daki kamera izni yalnızca tarama için kullanılır.</li>
+    <li><strong>Nerede durur:</strong> fotoğraflar telefondaki uygulama alanında, en fazla 1600 piksele küçültülmüş olarak saklanır. Çocuğu ya da dozu sildiğinizde ona ait fotoğraflar da silinir.</li>
+    <li><strong>Google ML Kit (yalnızca Android):</strong> Belge Tarayıcı'nın modelleri ve ekranı Google Play hizmetleri tarafından indirilir ve çalıştırılır; bu bağlantıyı uygulama değil, Google Play hizmetleri kurar. Google, ML Kit'in yayımlanmış koşullarına göre kullanım ve performans ölçümleri gönderilmesini ve tanılama bilgisi toplamasını söyler: cihaz bilgisi (üretici, model, sistem sürümü gibi), uygulama bilgisi, tanımlayıcılar, performans ölçümleri ve hata kodları. Google'ın yayımladığı listede taranan görüntülerin içeriği yer almaz, ancak belge tarayıcı için ayrı bir madde de bulunmaz. Google bu verinin aktarım sırasında şifrelendiğini ve üçüncü taraflara aktarılmadığını belirtir. Bu veriyi geliştirici almaz. Ayrıntı için Google'ın kendi sayfalarına bakabilirsiniz: <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit Android veri açıklaması</a> ve <a href="https://developers.google.com/ml-kit/terms">ML Kit koşulları</a>.</li>
+  </ul>
+
+  <h2 id="aile">Aile eşitlemesi (isteğe bağlı)</h2>
+  <p>Varsayılan olarak kapalıdır. Kapalıyken telefonunuzdan hiçbir şey çıkmaz.</p>
+  <ul>
+    <li><strong>Aile kodu:</strong> iki ebeveyn, 24 karakterlik bir aile kodunu paylaşır; kod ekranda gösterilir ya da QR kod olarak okutulur. Koddan Argon2id ile bir anahtar türetilir.</li>
+    <li><strong>Dosya:</strong> değişiklikler XChaCha20-Poly1305 ile şifrelenmiş bir dosyaya konur. Dosyayı siz seçtiğiniz bir uygulamayla (WhatsApp, e-posta, AirDrop gibi) gönderirsiniz; diğer ebeveyn açar.</li>
+    <li><strong>İçinde ne var:</strong> çocuklar, aşı kayıtları, doktorlar, büyüme ölçümleri, aşı sonrası notlar, silinenler ve en fazla 1200 piksele küçültülmüş fotoğraf kopyaları.</li>
+    <li><strong>Sunucu yok:</strong> geliştirici dosyayı da kodu da hiçbir zaman almaz.</li>
+    <li><strong>Mesajlaşma uygulaması:</strong> yalnızca okuyamadığı şifreli bir dosyayı taşır. Dosya boyutu ve zaman gibi üst veriler için o uygulamanın kendi gizlilik politikası geçerlidir.</li>
+    <li><strong>Dikkat:</strong> aile kodunu ele geçiren herkes dosyaları okuyabilir; kodu yalnızca eşinizle paylaşın. Bir telefonda aileden ayrılırsanız o telefonda eşitleme durur.</li>
+  </ul>
 
   <h2 id="izinler">İstenen izinler</h2>
+  <p>Android sürümünün yayın (release) birleşik manifestinde şu izinler bulunur, başka yoktur:</p>
   <ul>
-    <li><strong>Bildirim:</strong> aşı günü yaklaşınca ve aşı geciktiğinde hatırlatmak için. İzni ilk çocuğu ekledikten sonra sorarız; vermezseniz uygulama hatırlatma olmadan çalışır.</li>
-    <li><strong>Android, açılışta başlatma ve uyanık tutma</strong> (<em>RECEIVE_BOOT_COMPLETED</em>, <em>WAKE_LOCK</em>): telefon yeniden başladığında hatırlatmaların kaybolmaması için.</li>
+    <li><strong>Bildirim</strong> (<em>POST_NOTIFICATIONS</em>): aşı günü yaklaşınca ve aşı geciktiğinde hatırlatmak için. İzni ilk çocuğu ekledikten sonra sorarız; vermezseniz uygulama hatırlatma olmadan çalışır.</li>
+    <li><strong>Açılışta başlatma ve uyanık tutma</strong> (<em>RECEIVE_BOOT_COMPLETED</em>, <em>WAKE_LOCK</em>): telefon yeniden başladığında hatırlatmaların kaybolmaması için.</li>
+    <li><strong>Uygulamaya özel dahili izin</strong> (<em>DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</em>): Android'in kendi kitaplıkları tarafından eklenir; yalnızca uygulamanın kendi yayın alıcılarını diğer uygulamalardan korur, size ait bir veriye erişmez.</li>
+    <li><strong>İnternet izni yoktur.</strong> <em>INTERNET</em> izni bilerek kaldırılmıştır (belge tarayıcı kitaplığının eklediği izin manifest birleşiminden çıkarılır). Kamera ve depolama izni de yoktur.</li>
+    <li><strong>iPhone, kamera:</strong> yalnızca aşı kartını ve etiketi taramak için. Fotoğraflar telefonda kalır.</li>
     <li><strong>iPhone, alarm</strong> (iOS 26 ve sonrası, isteğe bağlı, varsayılan kapalı): aşı günü sabahı sessiz modda da duyulan bir alarm kurmak için.</li>
     <li><strong>Takvime ekleme:</strong> izin istemez. Telefonunuzun takvim ekranı açılır; etkinliği siz onaylarsanız eklenir. Uygulama takviminizi okumaz.</li>
-    <li><strong>Dosya seçimi:</strong> yalnızca yedek kaydederken ya da geri yüklerken, sizin seçtiğiniz dosya için.</li>
+    <li><strong>Dosya ve fotoğraf seçimi:</strong> yalnızca yedek kaydederken ya da geri yüklerken, ya da galeriden fotoğraf eklerken, sizin seçtiğiniz dosya için. Sistemin seçicisi kullanılır.</li>
   </ul>
-  <p>Kilit ekranında bildirim ve alarm metinleri çocuğun adını ve aşının adını gösterebilir. Ayarlar'daki <em>Bildirimlerde içeriği gizle</em> seçeneği açıkken bu metinler genel bir ifadeyle değiştirilir ve çocuk adlı ana ekran kısayolları kaldırılır.</p>
+  <p>Kilit ekranında bildirim ve alarm metinleri çocuğun adını ve aşının adını gösterebilir. Ayarlar'daki <em>Bildirimde içeriği gizle</em> seçeneği açıkken bu metinler genel bir ifadeyle değiştirilir ve çocuk adlı ana ekran kısayolları kaldırılır.</p>
+
+  <h2 id="widget">Ana ekran widget'ı</h2>
+  <p>Widget yaklaşan ve geciken aşıları çocuk adlarıyla gösterir. <em>Bildirimde içeriği gizle</em> açıkken adlar gösterilmez. iPhone kilit ekranı widget'ında adlar hiçbir zaman gösterilmez. Widget'ın verisi telefonda, uygulamanın ortak alanında kalır; hiçbir yere gönderilmez.</p>
 
   <h2 id="yedek">Yedekleme</h2>
   <p>Telefonun otomatik bulut ya da bilgisayar yedeği bu uygulamanın verilerini almaz. Veriler yalnızca sizin elle aldığınız yedekle taşınır:</p>
   <ul>
+    <li>Elle alınan yedek artık fotoğrafları, büyüme ölçümlerini ve aşı sonrası takip kayıtlarını da içerir.</li>
     <li>Yedek dosyası, sizin belirlediğiniz parolayla şifrelenir (Argon2id ile türetilen anahtar, XChaCha20-Poly1305 şifreleme). Parolasız yedek alınamaz.</li>
     <li>Dosya, sizin seçtiğiniz yere kaydedilir ya da paylaşılır (örneğin kendi bulut sürücünüz). Oradaki saklama o hizmetin kurallarına tabidir.</li>
     <li>Parola geliştiricide yoktur ve kurtarılamaz. Parolayı unutursanız yedek açılamaz.</li>
   </ul>
 
-  <h2 id="paylasim">Rapor paylaşma ve doktorla iletişim</h2>
-  <p>Aşı raporu ya da doktora mesaj yalnızca siz istediğinizde oluşturulur. Gönderme seçenekleri telefonunuzdaki uygulamaları açar: WhatsApp, e-posta, SMS, telefon ya da sistemin paylaşım menüsü. Gönderdiğiniz anda bilgi o uygulamaya ve alıcıya ulaşır; bundan sonrası seçtiğiniz uygulamanın gizlilik politikasına tabidir. Rapor çocuğunuzun sağlık bilgilerini içerir; yalnızca güvendiğiniz kişilerle paylaşın. Doktorun telefon ve e-postası rapora eklenmez.</p>
+  <h2 id="paylasim">Rapor, PDF aşı kartı ve doktorla iletişim</h2>
+  <p>Aşı raporu, PDF aşı kartı ya da doktora mesaj yalnızca siz istediğinizde oluşturulur. PDF aşı kartı telefonunuzda üretilir ve ancak siz paylaştığınızda bir yere gider. Gönderme seçenekleri telefonunuzdaki uygulamaları açar: WhatsApp, e-posta, SMS, telefon ya da sistemin paylaşım menüsü. Gönderdiğiniz anda bilgi o uygulamaya ve alıcıya ulaşır; bundan sonrası seçtiğiniz uygulamanın gizlilik politikasına tabidir. Rapor çocuğunuzun sağlık bilgilerini içerir; yalnızca güvendiğiniz kişilerle paylaşın. Doktorun telefon ve e-postası rapora eklenmez.</p>
 
   <h2 id="asistan">Sesli asistan ve kısayollar</h2>
   <ul>
@@ -127,15 +155,18 @@ footer{color:var(--ink2);font-size:14px;margin-top:40px;padding-top:16px;border-
     <li>Google Asistan ya da Gemini gibi bir asistanı kendiniz kullanırsanız, söyledikleriniz o hizmetin sağlayıcısına iletilir.</li>
   </ul>
 
+  <h2 id="takvim">Takvim güncellemeleri</h2>
+  <p>Aşı takvimi uygulama güncellemeleriyle birlikte gelir; uygulama takvimi internetten indirmez. Takvim değiştiğinde uygulama henüz yapılmamış planlı dozları yeniden hesaplar, kaydettiğiniz dozlara dokunmaz. Bir kez bilgilendirme notu gösterir. Bu yalnızca bir uyarıdır; ne yapılacağı için aile hekiminize danışın.</p>
+
   <h2 id="cocuklar">Çocukların gizliliği</h2>
   <p>Aşı Takvimi ebeveynler ve vasiler içindir; çocukların kendisinin kullanması için tasarlanmamıştır. Uygulama çocuklardan ya da herhangi bir kullanıcıdan bilgi toplamaz ve geliştiriciye bilgi aktarmaz.</p>
 
   <h2 id="silme">Saklama ve silme</h2>
-  <p>Bilgiler siz silene kadar telefonunuzda kalır. Bir çocuğu sildiğinizde ona ait bütün aşı kayıtları da silinir. Uygulamayı kaldırdığınızda bütün veriler telefondan silinir. Aldığınız yedek dosyalarını siz silersiniz. Geliştiricinin elinde silinecek bir veri yoktur.</p>
+  <p>Bilgiler siz silene kadar telefonunuzda kalır. Bir çocuğu sildiğinizde ona ait bütün aşı kayıtları, ölçümler ve fotoğraflar da silinir; bir dozu sildiğinizde dozun fotoğrafı da silinir. Uygulamayı kaldırdığınızda bütün veriler telefondan silinir. Aldığınız yedek dosyalarını, gönderdiğiniz eşitleme dosyalarını ve paylaştığınız raporları siz silersiniz. Geliştiricinin elinde silinecek bir veri yoktur.</p>
   <p>Kişisel verileriniz geliştiriciye aktarılmadığı için 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamındaki başvurularınızda geliştiricinin size sunabileceği ya da silebileceği bir kayıt bulunmaz. Sorularınız için aşağıdaki adresten yazabilirsiniz.</p>
 
   <h2 id="saglik">Sağlık uyarısı</h2>
-  <div class="note"><p>Aşı Takvimi bir hatırlatma ve kayıt aracıdır; tıbbi tavsiye vermez ve resmi belge değildir. Takvim, T.C. Sağlık Bakanlığı Halk Sağlığı Genel Müdürlüğü'nün 1 Eylül 2026 tarihli Ulusal Çocukluk Dönemi Aşılama Takvimi'ne dayanır. Çocuğunuzun aşıları için aile hekiminize danışın; resmi kayıt e-Nabız'dadır.</p></div>
+  <div class="note"><p>Aşı Takvimi bir hatırlatma ve kayıt aracıdır; tıbbi tavsiye vermez ve resmi belge değildir. Takvim, T.C. Sağlık Bakanlığı Halk Sağlığı Genel Müdürlüğü'nün 1 Eylül 2026 tarihli Ulusal Çocukluk Dönemi Aşılama Takvimi'ne dayanır; uygulama Bakanlık tarafından onaylanmamıştır. Çocuğunuzun aşıları için aile hekiminize danışın; resmi kayıt e-Nabız'dadır.</p></div>
 
   <h2 id="degisiklik">Bu politikadaki değişiklikler</h2>
   <p>Politika değişirse yeni metin bu sayfada yayımlanır ve yürürlük tarihi güncellenir. Uygulama bir gün veri toplamaya başlayacak olursa, bu değişiklik uygulamada açıkça duyurulur ve sizden onay istenir.</p>
@@ -145,18 +176,22 @@ footer{color:var(--ink2);font-size:14px;margin-top:40px;padding-top:16px;border-
 
   <section class="en" id="english" lang="en">
     <h2>Privacy summary in English</h2>
-    <p>Aşı Takvimi (Vaccine Calendar) is a free, ad-free app that helps parents in Türkiye track their children's vaccinations according to the Ministry of Health schedule.</p>
+    <p>Aşı Takvimi (Vaccine Calendar) is a free, ad-free app that helps parents in Türkiye track their children's vaccinations according to the Ministry of Health schedule. It is available in Turkish, English and Arabic. Effective 4 December 2026, version 2.1.</p>
     <ul>
-      <li>All data you enter (child name, birth date, vaccination records, doctor contacts, settings) is stored only on your device. The developer receives no data. There are no accounts, servers, ads, analytics or tracking SDKs. The Android release does not request the Internet permission.</li>
-      <li>Device cloud/computer backups exclude the app's data. Manual backups are encrypted with a password you choose (Argon2id + XChaCha20-Poly1305) and saved only where you choose.</li>
+      <li>All data you enter (child name, birth date, vaccination records, growth measurements, post-vaccine notes, photos, doctor contacts, settings) is stored only on your device. The developer receives no data. There are no accounts, servers, ads, analytics or tracking SDKs. The app itself never connects to the internet and the Android release does not request the INTERNET permission. Two exceptions: Google Play services, which provides ML Kit on Android, and the apps you choose to share through.</li>
+      <li>Photos (vaccine card album, dose label, optional child photo) are taken with the document scanner (VisionKit on iPhone, on-device; Google ML Kit Document Scanner via Google Play services on Android) or picked with the system photo picker. The app has no gallery permission and sees only the photo you pick. They are stored in the app, downscaled to at most 1600 px, and deleted with the child or dose. According to <a href="https://developers.google.com/ml-kit/terms">ML Kit's terms</a> and <a href="https://developers.google.com/ml-kit/android-data-disclosure">data disclosure</a>, Google receives usage/performance metrics and diagnostic data (device and app information, identifiers, error codes) from ML Kit; the disclosure does not list image content, but it does not list the Document Scanner specifically either.</li>
+      <li>Family sync is optional and off by default. Two parents share a 24-character family code (shown or scanned as a QR code); a key is derived with Argon2id. Changes go into a file encrypted with XChaCha20-Poly1305 that you send through an app of your choice (WhatsApp, email, AirDrop). The file holds children, vaccine records, doctors, growth measurements, post-vaccine notes, deletions and photos downscaled to 1200 px. There is no server; the developer never receives the file or the code. The messaging app only carries an encrypted file and its own policy applies to metadata. Anyone who has the family code can read the files, so share it only with your partner.</li>
+      <li>Home-screen widgets show upcoming and overdue vaccines with child names; names are hidden when "hide content in notifications" is on and never shown on the iPhone lock screen. Widget data stays on the phone. The PDF vaccine card is generated on the phone and shared only when you choose.</li>
+      <li>The vaccination schedule ships inside app updates and is never downloaded. When it changes, planned doses are recalculated and recorded doses are never changed; a one-time advisory notice is shown. Consult your family doctor.</li>
+      <li>Device cloud/computer backups exclude the app's data. Manual backups now include photos, growth and follow-up data, are encrypted with a password you choose (Argon2id + XChaCha20-Poly1305) and are saved only where you choose.</li>
       <li>Reports and messages are sent only when you tap a button, through apps you choose (WhatsApp, email, SMS, share sheet); those apps' policies then apply.</li>
       <li>If you use Siri, Shortcuts or another voice assistant, your requests are processed by that provider. The app only exposes the child's name and next vaccine, never on a locked device, and never records a vaccine without your confirmation.</li>
-      <li>Permissions: notifications (reminders), boot/wake lock on Android (to restore reminders), optional AlarmKit alarms on iOS 26+. Adding to your calendar uses the system editor and needs no calendar access.</li>
-      <li>Delete data by deleting a child or uninstalling the app. Not medical advice. Contact: hzkucuk@zaferbilgisayar.com</li>
+      <li>Permissions. Android release: POST_NOTIFICATIONS (reminders), RECEIVE_BOOT_COMPLETED and WAKE_LOCK (to restore reminders after a restart) and an app-internal signature permission added by AndroidX; no INTERNET, camera or storage permission. iPhone: notifications, camera (scanning only), optional AlarmKit alarms on iOS 26+. Adding to your calendar uses the system editor and needs no calendar access.</li>
+      <li>Delete data by deleting a child or uninstalling the app. Not medical advice; not approved by the Ministry of Health. Contact: hzkucuk@zaferbilgisayar.com</li>
     </ul>
   </section>
 
-  <footer>© 2026 Zafer Software · Aşı Takvimi 2.0 · Bu sayfa uygulamanın Google Play ve App Store gizlilik politikasıdır.</footer>
+  <footer>© 2026 Zafer Software · Aşı Takvimi 2.1 · Yürürlük: 4 Aralık 2026 · Bu sayfa uygulamanın Google Play ve App Store gizlilik politikasıdır.</footer>
 </main>
 </body>
 </html>

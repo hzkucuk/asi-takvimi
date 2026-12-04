@@ -111,7 +111,7 @@ const en: Record<Key, Msg> = {
   "privacy.title": "Your information is not uploaded to the internet.",
   "privacy.text": "You do not need an account. No data is sent to a server, and there are no ads or analytics tools. If you wish, family sync shares it with your partner's phone only.",
   "privacy.noAccount.title": "No account, no cloud",
-  "privacy.noAccount.text": "Your child's health information is not uploaded to any server or cloud; it stays on your phone.",
+  "privacy.noAccount.text": "Your child's health information and photos are not uploaded to any server or cloud; they stay on your phone.",
   "privacy.backup.title": "The encrypted backup is yours",
   "privacy.backup.text": "When you change phones, you carry the password-protected backup file with you.",
   "privacy.reminder.title": "A reminder tool only",

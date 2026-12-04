@@ -1,6 +1,7 @@
 name: asi-takvimi
 options:
   bundleIdPrefix: com.zafersoftware.asitakvimi
+  developmentLanguage: tr
   deploymentTarget:
     iOS: 17.0
 fileGroups: [../../src]
@@ -47,6 +48,8 @@ targets:
     info:
       path: asi-takvimi_iOS/Info.plist
       properties:
+        CFBundleDevelopmentRegion: tr
+        CFBundleLocalizations: [tr, en, ar]
         LSRequiresIPhoneOS: true
         UILaunchStoryboardName: LaunchScreen
         UIRequiredDeviceCapabilities: [arm64, metal]
@@ -59,8 +62,8 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-        CFBundleShortVersionString: 2.0.0
-        CFBundleVersion: "2.0.0"
+        CFBundleShortVersionString: 2.1.0
+        CFBundleVersion: "2.1.0"
     entitlements:
       path: asi-takvimi_iOS/asi-takvimi_iOS.entitlements
       properties:
@@ -116,8 +119,10 @@ targets:
       path: Widget/Info.plist
       properties:
         CFBundleDisplayName: Aşı Takvimi
-        CFBundleShortVersionString: 2.0.0
-        CFBundleVersion: "2.0.0"
+        CFBundleDevelopmentRegion: tr
+        CFBundleLocalizations: [tr, en, ar]
+        CFBundleShortVersionString: 2.1.0
+        CFBundleVersion: "2.1.0"
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     entitlements:

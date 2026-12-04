@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">"Aşı Takvimi"</string>
+    <string name="main_activity_title">"Aşı Takvimi"</string>
+    <string name="shortcut_kaydet_short">Record vaccine</string>
+    <string name="shortcut_kaydet_long">Record vaccine</string>
+    <string name="shortcut_siradaki_short">Next vaccine</string>
+    <string name="shortcut_siradaki_long">Next vaccine</string>
+    <string name="shortcut_child_record">%1$s — record vaccine</string>
+    <string name="widget_description">Shows upcoming and overdue vaccines</string>
+</resources>

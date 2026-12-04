@@ -1,0 +1,4 @@
+CFBundleDisplayName = "Aşı Takvimi";
+NSAlarmKitUsageDescription = "To set an alarm on the morning of a vaccination day that sounds even when your phone is on silent.";
+NSCalendarsWriteOnlyAccessUsageDescription = "To add the vaccination day to your calendar only when you confirm. The app does not read your calendar.";
+NSCameraUsageDescription = "The camera is used to scan the vaccination card. Photos are stored only on your phone.";

@@ -76,6 +76,20 @@ enum VaccineNames {
 
     static func display(_ d: VaccineStore.Dose) -> String {
         let name = d.customName ?? table[d.vaccineCode] ?? d.vaccineCode
-        return "\(name) \(d.label.lowercased(with: Locale(identifier: "tr_TR")))"
+        return "\(name) \(doseLabel(d.label))"
+    }
+
+    /// Veritabanındaki Türkçe doz etiketini sistem diline çevirir ("1. doz", "Rapel", "Ek doz", "Tek doz");
+    /// tanınmayan etiketler olduğu gibi (küçük harfle) kalır.
+    static func doseLabel(_ raw: String) -> String {
+        let tr = Locale(identifier: "tr_TR")
+        let l = raw.trimmingCharacters(in: .whitespaces).lowercased(with: tr)
+        if l.hasSuffix(". doz"), let n = Int(l.dropLast(5)) { return String(localized: "\(n). doz") }
+        switch l {
+        case "rapel": return String(localized: "rapel")
+        case "ek doz": return String(localized: "ek doz")
+        case "tek doz": return String(localized: "tek doz")
+        default: return l
+        }
     }
 }

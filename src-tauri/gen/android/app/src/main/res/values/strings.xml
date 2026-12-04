@@ -5,5 +5,6 @@
     <string name="shortcut_kaydet_long">Aşı kaydet</string>
     <string name="shortcut_siradaki_short">Sıradaki aşı</string>
     <string name="shortcut_siradaki_long">Sıradaki aşı</string>
+    <string name="shortcut_child_record">%1$s — aşı kaydet</string>
     <string name="widget_description">Yaklaşan ve geciken aşıları gösterir</string>
 </resources>
