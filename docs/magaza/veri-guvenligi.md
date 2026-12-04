@@ -30,7 +30,7 @@ Bu belge Google Play "Veri güvenliği" ve App Store "Uygulama Gizliliği" (besl
 
 Karar gerektiren tek nokta ML Kit ölçüm verisidir (aşağıda "Sahibinin karar vereceği"). İki seçenek:
 
-**Seçenek A (temkinli, önerilen):** ML Kit ölçümlerini beyan et.
+**Seçenek A (seçildi, 4 Aralık 2026):** ML Kit ölçümlerini beyan et.
 
 | Soru | Yanıt |
 |---|---|
@@ -70,7 +70,13 @@ Sahibinin kontrol edeceği: Apple'ın "Privacy Manifest" ve gerekli neden API'le
 
 ## Sahibinin karar vereceği
 
-1. **Play'de A mı B mi?** Önerim A. Çünkü bulabildiğim tek resmî ifade, ML Kit'in cihaz/uygulama bilgisi ve tanımlayıcı gönderdiği ve beyan kararının geliştiriciye ait olduğu yönünde; politika da bunu açıkça söylüyor. Play İnceleme ekibinin tutumunu bilmiyorum.
+1. **Play'de A mı B mi?** Karar: A (4 Aralık 2026). Önerim de A idi. Çünkü bulabildiğim tek resmî ifade, ML Kit'in cihaz/uygulama bilgisi ve tanımlayıcı gönderdiği ve beyan kararının geliştiriciye ait olduğu yönünde; politika da bunu açıkça söylüyor. Play İnceleme ekibinin tutumunu bilmiyorum.
 2. **"Paylaşılıyor mu" sorusunda** Google'ı hizmet sağlayıcı saymak sizin yorumunuz.
 3. **Mağaza metni:** "İnternet yok" ve "geliştirici hiçbir veri almaz" ifadeleri doğru. "Tamamen çevrimdışı çalışır" Android'de ilk taramada Play hizmetlerinin modeli indirmesi gerekebileceğinden (Google sayfası: modeller dinamik indirilir) ayrıca bir not gerektirebilir; metinde yalnızca "internet olmadan çalışır" dedim, ilk Android taramasını gerçek cihazda çevrimdışı deneyin.
 4. **Politika sürümü:** `docs/gizlilik.html` yayımlanınca Play ve App Store'daki adres aynı kalmalı.
+
+## Alınan kararlar (4 Aralık 2026)
+
+- Play veri güvenliği: Seçenek A, yani ML Kit ölçümleri beyan edilir, paylaşılmıyor denir.
+- App Store: "Veri Toplanmıyor", izleme yok.
+- Arapça uygulama adı: "Aşı Takvimi" olarak kalır.
