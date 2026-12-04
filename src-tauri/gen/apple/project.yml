@@ -12,6 +12,7 @@ settingGroups:
   app:
     base:
       PRODUCT_NAME: Aşı Takvimi
+      EXECUTABLE_NAME: AsiTakvimi
       PRODUCT_BUNDLE_IDENTIFIER: com.zafersoftware.asitakvimi
       TARGETED_DEVICE_FAMILY: "1"
 targetTemplates:
