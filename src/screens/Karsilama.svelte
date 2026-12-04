@@ -21,6 +21,7 @@
 
     <div class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
     <a class="btn" href="#/gizlilik">{t("welcome.start")}</a>
+    <a class="linkbtn join" href="#/ayarlar/aile/katil?ilk">{t("welcome.join")}</a>
   </div>
 </main>
 
@@ -37,5 +38,6 @@
   p { font-size: 17px; line-height: 1.5; color: var(--ice); max-width: 34ch; }
   .dots span { background: rgba(255, 255, 255, 0.3); }
   .dots span.on { background: #ffffff; }
+  .join { color: var(--ice); font-weight: 600; font-size: 15px; text-align: center; align-self: center; padding: 6px 12px; }
   .btn { background: #ffffff; color: var(--deep); box-shadow: 0 12px 30px rgba(2, 8, 30, 0.45); }
 </style>

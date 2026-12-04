@@ -83,9 +83,9 @@
       </div>
       <button type="button" class="btn" onclick={() => close(true)}>{t("sync.close")}</button>
     {:else if phase === "applied" && result}
-      <div class="banner" role="status"><Icon name="check" size={20} stroke={2.2} /><span>{t("sync.res.applied", { count: result.applied_ops })}</span></div>
+      <div class="banner" role="status"><Icon name="check" size={20} stroke={2.2} /><span>{t("sync.res.applied", { count: result.applied_changes })}</span></div>
       <ul class="res">
-        {#if result.duplicate_ops > 0}<li>{t("sync.res.duplicate", { count: result.duplicate_ops })}</li>{/if}
+        {#if result.duplicate_changes > 0}<li>{t("sync.res.duplicate", { count: result.duplicate_changes })}</li>{/if}
         {#if result.new_photos > 0}<li>{t("sync.res.photos", { count: result.new_photos })}</li>{/if}
         {#if result.pending_rows > 0}<li>{t("sync.res.pending", { count: result.pending_rows })}</li>{/if}
         {#if result.delete_wins > 0}<li>{t("sync.deleteWins", { count: result.delete_wins })}</li>{/if}
@@ -94,10 +94,10 @@
 
       <MatchProposals proposals={result.proposals} />
 
-      {#if result.send_back_count > 0}
+      {#if result.send_back_changes > 0}
         <section class="back" aria-labelledby="sb">
           <Icon name="share" size={22} />
-          <p id="sb">{t("sync.sendBack", { name: result.from_name, count: result.send_back_count })}</p>
+          <p id="sb">{t("sync.sendBack", { name: result.from_name, count: result.send_back_changes })}</p>
           <button type="button" class="btn" disabled={family.sending} onclick={sendBack}>{t("sync.sendBack.button")}</button>
         </section>
       {/if}
@@ -109,7 +109,7 @@
       <section class="card box">
         <p class="from" dir="auto">{t("sync.from", { name: preview.from_name })}</p>
         <div class="counts">
-          <span class="chip"><b>{t("sync.counts", { count: preview.new_op_count })}</b></span>
+          <span class="chip"><b>{t("sync.counts", { count: preview.new_change_count })}</b></span>
           {#if preview.new_photos > 0}<span class="chip">{t("sync.photos", { count: preview.new_photos })}</span>{/if}
         </div>
       </section>

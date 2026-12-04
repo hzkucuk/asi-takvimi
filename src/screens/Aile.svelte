@@ -141,7 +141,7 @@
             <div class="pt">
               <b dir="auto">{p.name}</b>
               <span>{lastSync(p)}</span>
-              <span class:late={p.pending_ops > 0}>{p.pending_ops > 0 ? t("family.peer.pending", { count: p.pending_ops }) : t("family.peer.upToDate")}</span>
+              <span class:late={p.pending_changes > 0}>{p.pending_changes > 0 ? t("family.peer.pending", { count: p.pending_changes }) : t("family.peer.upToDate")}</span>
             </div>
             <button type="button" class="linkbtn rm" onclick={() => (confirm = { kind: "remove", peer: p })}>{t("family.removePeer")}</button>
           </div>

@@ -114,6 +114,7 @@ const tr = {
   "welcome.title": "Hiçbir aşıyı kaçırmayın.",
   "welcome.text": "Sağlık Bakanlığı'nın güncel takvimi, doğum tarihini girdiğiniz anda hazır. Zamanı gelince size hatırlatırız.",
   "welcome.start": "Başlayalım",
+  "welcome.join": "Eşinizin telefonunda aile kurulu mu? Aileye katılın",
 
   // Gizlilik
   "privacy.title": "Bilgileriniz internete yüklenmez.",
@@ -221,6 +222,7 @@ const tr = {
   "today.prompt.button": "Hatırlatmaları aç",
   "today.empty.title": "Henüz çocuk eklenmedi",
   "today.empty.text": "Doğum tarihini girin; Bakanlık takvimindeki tüm aşılar otomatik hesaplanır.",
+  "today.empty.family": "Aileye katıldınız. Eşinizin gönderdiği eşitleme dosyasını açınca çocuklarınız burada görünür.",
   "today.pickChild": "Çocuk seç",
   "today.lateDot": "gecikmiş aşı var",
   "today.openChart": "{name}: aşı çizelgesini aç",

@@ -3,8 +3,8 @@
   import { api, type JoinPreview } from "../lib/api";
   import { family, refreshFamily, sendChanges } from "../lib/family.svelte";
   import { errorText, t } from "../lib/i18n.svelte";
-  import { navigate, replace } from "../lib/router.svelte";
-  import { refresh } from "../lib/state.svelte";
+  import { navigate, replace, router } from "../lib/router.svelte";
+  import { app, finishOnboarding, refresh } from "../lib/state.svelte";
   import { showToast } from "../lib/toast.svelte";
   import BackButton from "../components/BackButton.svelte";
   import Icon from "../components/Icon.svelte";
@@ -19,6 +19,11 @@
   let busy = $state(false);
   let preview = $state<JoinPreview | null>(null);
   let step = $state<"form" | "confirm" | "done">("form");
+  // Karşılama ekranından (çocuğu olmayan ikinci ebeveyn): geri/vazgeç oraya döner, katılınca tanıtım biter
+  // ve sonraki ekran Bugün olur (çocuklar eşin dosyası açılınca gelir).
+  const firstRun = router.route.query.has("ilk") || (!app.onboardingDone && app.children.length === 0);
+  const back = firstRun ? "/karsilama" : "/ayarlar/aile";
+  const after = firstRun ? "/bugun" : "/ayarlar/aile";
 
   onMount(() => {
     // Derin bağlantıdan gelen kod yalnızca forma yazılır; katılmak için kullanıcı iki kez onaylar.
@@ -58,6 +63,7 @@
       await api.familyJoin(code.trim(), name.trim());
       code = ""; // kod bellekte kalmasın
       family.draftName = name.trim();
+      if (firstRun) finishOnboarding();
       step = "done";
       await Promise.all([refreshFamily(), refresh()]);
     } catch (e) {
@@ -69,14 +75,14 @@
   }
 
   async function sendFirst() {
-    if (await sendChanges()) replace("/ayarlar/aile");
+    if (await sendChanges()) replace(after);
   }
 </script>
 
 <main class="screen">
   <div class="scroll body">
     <header>
-      <BackButton fallback="/ayarlar/aile" />
+      <BackButton fallback={back} />
       <h1>{t("family.join.title")}</h1>
     </header>
 
@@ -87,7 +93,7 @@
       <button type="button" class="btn" disabled={family.sending} onclick={sendFirst}>
         <Icon name="share" size={20} />{t("family.join.sendFirst")}
       </button>
-      <button type="button" class="btn ghost" onclick={() => replace("/ayarlar/aile")}>{t("family.join.later")}</button>
+      <button type="button" class="btn ghost" onclick={() => replace(after)}>{t("family.join.later")}</button>
     {:else}
       <p class="lead">{t("family.join.hint")}</p>
 
@@ -105,7 +111,7 @@
       {#if error}<p class="err" role="alert">{error}</p>{/if}
 
       <button type="button" class="btn" disabled={busy} onclick={check}>{t("family.join.check")}</button>
-      <button type="button" class="btn ghost" onclick={() => navigate("/ayarlar/aile")}>{t("common.cancel")}</button>
+      <button type="button" class="btn ghost" onclick={() => navigate(back)}>{t("common.cancel")}</button>
     {/if}
   </div>
 </main>

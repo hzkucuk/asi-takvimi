@@ -107,6 +107,7 @@ const en: Record<Key, Msg> = {
   "welcome.title": "Never miss a vaccine.",
   "welcome.text": "The Ministry of Health's current schedule is ready as soon as you enter the date of birth. We will remind you when it is time.",
   "welcome.start": "Let's start",
+  "welcome.join": "Already set up on your partner's phone? Join their family",
 
   "privacy.title": "Your information is not uploaded to the internet.",
   "privacy.text": "You do not need an account. No data is sent to a server, and there are no ads or analytics tools. If you wish, family sync shares it with your partner's phone only.",
@@ -215,6 +216,7 @@ const en: Record<Key, Msg> = {
   "today.prompt.button": "Turn on reminders",
   "today.empty.title": "No child added yet",
   "today.empty.text": "Enter the date of birth; all vaccines in the Ministry schedule are worked out automatically.",
+  "today.empty.family": "You joined the family. Open the sync file your partner sends and your children will appear here.",
   "today.pickChild": "Choose a child",
   "today.lateDot": "has an overdue vaccine",
   "today.openChart": "{name}: open the vaccine schedule",

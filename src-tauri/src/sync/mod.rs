@@ -680,6 +680,14 @@ pub struct PeerInfo {
     pub last_sync: Option<String>,
     /// Bu eşin henüz görmediği değişiklik (op) sayısı.
     pub pending_ops: usize,
+    /// Aynı sayı, kayıt bazında (ekranda gösterilen).
+    pub pending_changes: usize,
+}
+
+/// Op'ların dokunduğu farklı kayıt sayısı. Ekranlar "değişiklik" olarak bunu gösterir; op (alan) sayısı
+/// kullanıcıya anlamsız ve sayılar birbirini tutmuyordu (bkz. FamilyStatus::pending_changes).
+pub fn distinct_rows<'a>(ops: impl IntoIterator<Item = &'a Op>) -> usize {
+    ops.into_iter().map(|o| (o.t.as_str(), o.r.as_str())).collect::<BTreeSet<_>>().len()
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -718,7 +726,7 @@ pub fn family_status(conn: &Connection) -> AppResult<FamilyStatus> {
                 union.insert((o.d.clone(), o.s));
                 rows_union.insert((o.t.clone(), o.r.clone()));
             }
-            peers.push(PeerInfo { device_id, name, last_sync, pending_ops: pend.len() });
+            peers.push(PeerInfo { device_id, name, last_sync, pending_ops: pend.len(), pending_changes: distinct_rows(&pend) });
         }
     }
     if peers.is_empty() {

@@ -1147,3 +1147,35 @@ fn suppressed_guard_resets_on_panic() {
     assert!(r.is_err());
     assert_eq!(SUPPRESS.with(|s| s.get()), 0);
 }
+
+#[test]
+fn change_counts_are_rows_and_agree_across_screens() {
+    let (mut devs, code) = family(2, &[]);
+    join(&mut devs[1], &code, "Baba");
+    send(&mut devs, 1, 0); // A, B'yi eş olarak tanısın
+
+    let kid = devs[0].child("Defne", "2026-04-16");
+    let hb = devs[0].dose_id(kid, "HEPB", "1. doz");
+    devs[0].mark(hb, "done", Some("2026-04-16"));
+
+    // Gönderen: banner ve eş satırı aynı (kayıt) sayıyı gösterir; op sayısından küçüktür.
+    let st = family_status(&devs[0].conn).unwrap();
+    assert_eq!(st.peers.len(), 1);
+    assert_eq!(st.peers[0].pending_changes, st.pending_changes);
+    assert!(st.pending_changes > 0 && st.pending_changes < st.pending_ops);
+
+    // Alıcı: önizleme ve uygulama sonucu aynı sayıyı verir.
+    let bid = devs[1].id();
+    let files = export_bytes(&mut devs[0], Some(&bid));
+    assert_eq!(files.len(), 1);
+    let f = open_file(devs[1].c(), &files[0]).unwrap();
+    let p = apply::preview(&devs[1].conn, &f, today()).unwrap();
+    assert_eq!(p.new_change_count, st.pending_changes);
+    let r = deliver(&mut devs[1], &files[0]).unwrap();
+    assert_eq!(r.applied_changes, st.pending_changes);
+    assert_eq!(r.duplicate_changes, 0);
+
+    // Aynı dosya ikinci kez: hepsi "zaten vardı".
+    let again = deliver(&mut devs[1], &files[0]).unwrap();
+    assert_eq!((again.applied_changes, again.duplicate_changes), (0, st.pending_changes));
+}

@@ -98,7 +98,7 @@
       <section class="empty">
         <Nazar size={150} eyes="closed" />
         <h2>{t("today.empty.title")}</h2>
-        <p>{t("today.empty.text")}</p>
+        <p>{family.status?.in_family ? t("today.empty.family") : t("today.empty.text")}</p>
         <a class="btn" href="#/cocuk-ekle">{t("common.addChild")}</a>
         <a class="how" href="#/yardim">{t("today.howTo")}</a>
       </section>

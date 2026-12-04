@@ -25,7 +25,11 @@ pub struct ChildProposal {
 pub struct ApplyResult {
     pub from_name: String,
     pub applied_ops: usize,
+    /// Uygulanan op'ların dokunduğu kayıt sayısı (ekranda gösterilen).
+    pub applied_changes: usize,
     pub duplicate_ops: usize,
+    /// Zaten var olan op'ların dokunduğu kayıt sayısı (ekranda gösterilen).
+    pub duplicate_changes: usize,
     pub rejected_ops: usize,
     pub rejected_rows: usize,
     /// Ebeveyn kaydı, fotoğraf görüntüsü ya da kullanıcı onayı bekleyen satır sayısı.
@@ -37,6 +41,8 @@ pub struct ApplyResult {
     pub device_rotated: bool,
     /// Gönderenin görmediği yerel op sayısı ("Geri gönder").
     pub send_back_count: usize,
+    /// Aynı sayı, kayıt bazında.
+    pub send_back_changes: usize,
     pub proposals: Vec<ChildProposal>,
 }
 
@@ -46,6 +52,8 @@ pub struct SyncPreview {
     pub created: String,
     pub op_count: usize,
     pub new_op_count: usize,
+    /// Yeni op'ların dokunduğu kayıt sayısı (ekranda gösterilen).
+    pub new_change_count: usize,
     pub already_applied: bool,
     pub lines: Vec<String>,
     pub new_photos: usize,
@@ -690,6 +698,8 @@ fn run(
         let mut cx = Cx { conn: &tx, blobs: &blobs, dir, today: slack, written: vec![], remove: vec![], affected: BTreeSet::new(), new_photos: 0 };
         let body = suppressed(|| -> AppResult<()> {
             let mut touched: BTreeSet<(usize, String, String)> = BTreeSet::new();
+            let mut applied_rows: BTreeSet<(String, String)> = BTreeSet::new();
+            let mut dup_rows: BTreeSet<(String, String)> = BTreeSet::new();
             if let Some(f) = file {
                 res.from_name = f.from_name.clone();
                 // Veritabanı geri alınmışsa (seq yeniden kullanılıyor): yeni cihaz kimliği, yeniden op'lama.
@@ -717,9 +727,11 @@ fn run(
                     }
                     if !insert_op(&tx, o)? {
                         res.duplicate_ops += 1;
+                        dup_rows.insert((o.t.clone(), c.clone()));
                         continue;
                     }
                     res.applied_ops += 1;
+                    applied_rows.insert((o.t.clone(), c.clone()));
                     observe_hlc(&tx, o.h)?;
                     if o.f == "sha256" && o.d == f.from {
                         // fotoğrafı çeken eşin elinde görüntü vardır
@@ -736,6 +748,8 @@ fn run(
                     touched.insert((tbl_rank(&o.t), o.t.clone(), c));
                 }
             }
+            res.applied_changes = applied_rows.len();
+            res.duplicate_changes = dup_rows.difference(&applied_rows).count();
             // Bekleyen satırları da yeniden dene
             {
                 let mut st = tx.prepare("SELECT tbl,row_uid FROM pending_ops")?;
@@ -792,7 +806,9 @@ fn run(
                          ON CONFLICT(device_id) DO UPDATE SET name=excluded.name, vv=excluded.vv, last_sync=excluded.last_sync",
                         params![f.from, f.from_name, serde_json::to_string(&merged).unwrap_or_default(), Utc::now().to_rfc3339_opts(SecondsFormat::Secs, true)],
                     )?;
-                    res.send_back_count = ops_since(&tx, &f.vv_sender)?.len();
+                    let back = ops_since(&tx, &f.vv_sender)?;
+                    res.send_back_count = back.len();
+                    res.send_back_changes = distinct_rows(&back);
                 }
                 res.pending_rows = count_pending(&tx)?;
                 res.proposals = pending_matches(&tx)?;
@@ -1016,6 +1032,7 @@ pub fn preview(conn: &Connection, file: &SyncFile, today: NaiveDate) -> AppResul
         created: file.created.clone(),
         op_count: file.ops.len(),
         new_op_count: new_ops.len(),
+        new_change_count: distinct_rows(new_ops.iter().copied()),
         already_applied: new_ops.is_empty() && file.blobs.is_empty(),
         lines,
         new_photos: photos_new.max(file.blobs.len()),

@@ -323,7 +323,7 @@ export interface InviteOut {
   qr: { size: number; path: string } | null;
 }
 export interface JoinPreview { fingerprint: string; already_in_family: boolean; same_family: boolean }
-export interface PeerInfo { device_id: string; name: string; last_sync: string | null; pending_ops: number }
+export interface PeerInfo { device_id: string; name: string; last_sync: string | null; pending_ops: number; pending_changes: number }
 export interface ChildProposal {
   incoming_uid: string; incoming_name: string; birth_date: string; local_child_id: number; local_name: string;
 }
@@ -336,13 +336,13 @@ export interface FamilyStatus {
 }
 export interface ExportResult { paths: string[]; op_count: number; photo_count: number }
 export interface SyncPreview {
-  from_name: string; created: string; op_count: number; new_op_count: number; already_applied: boolean;
+  from_name: string; created: string; op_count: number; new_op_count: number; new_change_count: number; already_applied: boolean;
   lines: string[]; new_photos: number; invalid_ops: number; delete_wins: number; pending_rows: number; proposals: ChildProposal[];
 }
 export interface ApplyResult {
-  from_name: string; applied_ops: number; duplicate_ops: number; rejected_ops: number; rejected_rows: number;
+  from_name: string; applied_ops: number; applied_changes: number; duplicate_ops: number; duplicate_changes: number; rejected_ops: number; rejected_rows: number;
   pending_rows: number; delete_wins: number; new_photos: number; device_rotated: boolean;
   /** "Geri gönder": gönderenin görmediği yerel değişiklik sayısı. */
-  send_back_count: number;
+  send_back_count: number; send_back_changes: number;
   proposals: ChildProposal[];
 }
