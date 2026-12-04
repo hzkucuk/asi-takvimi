@@ -26,7 +26,7 @@
 
 <style>
   .drench { border-radius: 0; }
-  .body { gap: 22px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px); }
+  .body { gap: 22px; padding-bottom: calc(var(--inset-bottom) + 28px); }
   header { display: flex; justify-content: space-between; align-items: center; }
   .name { font-family: var(--font-head); font-weight: 800; font-size: 20px; letter-spacing: -0.3px; }
   .skip { color: var(--ice); font-weight: 600; font-size: 16px; }

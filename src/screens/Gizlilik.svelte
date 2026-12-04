@@ -53,7 +53,7 @@
 </main>
 
 <style>
-  .body { gap: 24px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px); }
+  .body { gap: 24px; padding-bottom: calc(var(--inset-bottom) + 28px); }
   header { display: flex; justify-content: space-between; align-items: center; }
   .badge { width: 72px; height: 72px; flex-shrink: 0; border-radius: 22px; background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; }
   .copy { display: flex; flex-direction: column; gap: 10px; }

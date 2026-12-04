@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { api, type PeerInfo } from "../lib/api";
-  import { formatLong, isValidISO } from "../lib/date";
+  import { formatLong, isValidISO, toISO } from "../lib/date";
   import { family, refreshFamily, sendChanges } from "../lib/family.svelte";
   import { errorText, t } from "../lib/i18n.svelte";
   import { navigate } from "../lib/router.svelte";
@@ -64,7 +64,9 @@
   }
 
   function lastSync(p: PeerInfo): string {
-    const d = p.last_sync?.slice(0, 10) ?? "";
+    // last_sync UTC zaman damgası; tarih yerel saate göre gösterilir (gece yarısından sonra bir önceki gün çıkıyordu).
+    const t0 = p.last_sync ? new Date(p.last_sync) : null;
+    const d = t0 && !Number.isNaN(t0.getTime()) ? toISO(t0) : "";
     return isValidISO(d) ? t("family.peer.last", { date: formatLong(d) }) : t("family.peer.never");
   }
 
@@ -176,7 +178,7 @@
 </Modal>
 
 <style>
-  .body { gap: 18px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px); }
+  .body { gap: 18px; padding-bottom: calc(var(--inset-bottom) + 28px); }
   header { display: flex; align-items: center; gap: 12px; }
   h1 { font-weight: 800; font-size: 20px; }
   h2 { font-weight: 700; font-size: 17px; }

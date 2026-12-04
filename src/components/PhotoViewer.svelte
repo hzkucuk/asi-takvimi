@@ -42,7 +42,7 @@
 </div>
 
 <style>
-  .viewer { position: fixed; inset: 0; z-index: 60; background: #050b26; color: #ffffff; display: flex; flex-direction: column; outline: none; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .viewer { position: fixed; inset: 0; z-index: 60; background: #050b26; color: #ffffff; display: flex; flex-direction: column; outline: none; padding-top: env(safe-area-inset-top, 0px); padding-bottom: var(--inset-bottom); }
   .bar { display: flex; align-items: center; gap: 10px; padding: 10px calc(14px + env(safe-area-inset-right, 0px)) 10px calc(14px + env(safe-area-inset-left, 0px)); }
   .grow { flex: 1; }
   .stage { flex: 1; min-height: 0; overflow: auto; touch-action: pan-x pan-y pinch-zoom; display: flex; align-items: center; justify-content: center; }

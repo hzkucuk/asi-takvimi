@@ -21,4 +21,9 @@ applyTheme(storage.theme());
 // Kayıtlı (ya da sistem) dili ve <html lang dir> özniteliklerini ilk boyamadan önce uygula.
 initI18n();
 
+// Android: gezinme çubuğu/klavye yüksekliği (yerel AsiInsets arayüzü). Sonraki değişiklikleri yerel taraf
+// doğrudan yazar; bu yalnız sayfa yüklenmeden önce ölçülen değeri alır.
+const nativeInsets = (window as unknown as { AsiInsets?: { bottom(): number } }).AsiInsets;
+if (nativeInsets) document.documentElement.style.setProperty("--android-inset-bottom", `${nativeInsets.bottom()}px`);
+
 export default mount(App, { target: document.getElementById("app")! });

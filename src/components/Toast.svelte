@@ -15,7 +15,7 @@
 <style>
   .stack {
     position: fixed; inset-inline: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; gap: 8px;
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 84px); padding: 0 16px; pointer-events: none;
+    bottom: calc(var(--inset-bottom) + 84px); padding: 0 16px; pointer-events: none;
   }
   .toast {
     pointer-events: auto; display: flex; align-items: center; gap: 8px; max-width: 520px;

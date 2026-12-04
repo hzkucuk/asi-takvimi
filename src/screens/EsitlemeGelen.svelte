@@ -4,7 +4,7 @@
   import { family, refreshFamily, sendChanges } from "../lib/family.svelte";
   import { errorText, t } from "../lib/i18n.svelte";
   import { goBack, replace } from "../lib/router.svelte";
-  import { refresh } from "../lib/state.svelte";
+  import { refresh, refreshContacts } from "../lib/state.svelte";
   import { showToast } from "../lib/toast.svelte";
   import Icon from "../components/Icon.svelte";
   import Hint from "../components/Hint.svelte";
@@ -58,7 +58,7 @@
     try {
       result = await api.syncApply(path);
       phase = "applied"; // family.incoming ekrandan çıkınca (onDestroy) silinir; şimdi silinse rota koruması ekranı kapatırdı
-      await Promise.all([refresh(), refreshFamily()]);
+      await Promise.all([refresh(), refreshContacts(), refreshFamily()]); // eşten gelen doktorlar da
     } catch (e) {
       error = errorText(e);
       phase = "error";
@@ -143,7 +143,7 @@
 </main>
 
 <style>
-  .body { gap: 16px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px); }
+  .body { gap: 16px; padding-bottom: calc(var(--inset-bottom) + 28px); }
   h1 { font-weight: 800; font-size: 24px; letter-spacing: -0.4px; }
   h2 { font-weight: 700; font-size: 17px; }
   .box { border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }

@@ -87,7 +87,7 @@
 </main>
 
 <style>
-  .body { gap: 24px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px); }
+  .body { gap: 24px; padding-bottom: calc(var(--inset-bottom) + 28px); }
   .next { border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 10px 28px var(--shadow); }
   .nrow { display: flex; align-items: center; gap: 14px; }
   .tile { width: 52px; height: 52px; border-radius: 16px; background: var(--peach); color: var(--warn); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }

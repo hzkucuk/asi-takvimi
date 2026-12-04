@@ -184,7 +184,7 @@
   .tabs button { font-size: 13px; padding: 0 2px; min-height: 44px; }
   .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .filters button { height: 38px; }
-  .list { flex: 1; min-height: 0; overflow-y: auto; padding: 16px calc(20px + env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 24px) calc(20px + env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; }
+  .list { flex: 1; min-height: 0; overflow-y: auto; padding: 16px calc(20px + env(safe-area-inset-right, 0px)) calc(var(--inset-bottom) + 24px) calc(20px + env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; }
   .grp { display: flex; gap: 14px; }
   .rail { display: flex; flex-direction: column; align-items: center; width: 22px; flex-shrink: 0; }
   .dot { width: 22px; height: 22px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--ring); background: var(--card); display: flex; align-items: center; justify-content: center; color: var(--on-primary); flex-shrink: 0; }

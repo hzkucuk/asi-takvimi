@@ -346,7 +346,7 @@
   .scrim { position: absolute; inset: 0; border: 0; padding: 0; background: var(--scrim); cursor: default; animation: fade 0.18s ease-out; }
   .sheet {
     position: relative; width: 100%; max-width: 560px; max-height: 92dvh; overflow-y: auto; background: var(--card);
-    border-radius: 28px 28px 0 0; padding: 10px calc(20px + env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 24px) calc(20px + env(safe-area-inset-left, 0px));
+    border-radius: 28px 28px 0 0; padding: 10px calc(20px + env(safe-area-inset-right, 0px)) calc(var(--inset-bottom) + 24px) calc(20px + env(safe-area-inset-left, 0px));
     display: flex; flex-direction: column; gap: 16px; outline: none; animation: rise 0.22s ease-out;
   }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }

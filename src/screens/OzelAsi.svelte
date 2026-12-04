@@ -154,7 +154,7 @@
 </main>
 
 <style>
-  .body { gap: 20px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px); }
+  .body { gap: 20px; padding-bottom: calc(var(--inset-bottom) + 28px); }
   header { display: flex; align-items: center; gap: 12px; }
   .ht { display: flex; flex-direction: column; }
   h1 { font-weight: 800; font-size: 20px; }

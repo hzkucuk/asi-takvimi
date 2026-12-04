@@ -25,7 +25,7 @@
   /* Yüzen hap: altta güvenli alan payı, etkin sekme dolu. */
   nav {
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
-    margin: 0 calc(14px + env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 12px) calc(14px + env(safe-area-inset-left, 0px));
+    margin: 0 calc(14px + env(safe-area-inset-right, 0px)) calc(var(--inset-bottom) + 12px) calc(14px + env(safe-area-inset-left, 0px));
     padding: 6px; border-radius: 999px; background: var(--card);
     box-shadow: 0 10px 28px var(--shadow);
   }

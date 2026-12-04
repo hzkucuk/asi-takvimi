@@ -3,7 +3,7 @@
   import { formatLong } from "../lib/date";
   import { refreshFamily } from "../lib/family.svelte";
   import { errorText, t } from "../lib/i18n.svelte";
-  import { refresh } from "../lib/state.svelte";
+  import { refresh, refreshContacts } from "../lib/state.svelte";
   import { showToast } from "../lib/toast.svelte";
 
   interface Props { proposals: ChildProposal[]; onresolved?: () => void }
@@ -20,7 +20,7 @@
       await api.syncConfirmMatch(p.incoming_uid, merge);
       done[p.incoming_uid] = true;
       showToast(merge ? t("family.match.merged") : t("family.match.kept"));
-      await Promise.all([refresh(), refreshFamily()]);
+      await Promise.all([refresh(), refreshContacts(), refreshFamily()]);
       onresolved?.();
     } catch (e) {
       showToast(errorText(e), "error");

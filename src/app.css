@@ -2,6 +2,9 @@
    Açık tema buz mavisi zemin, koyu tema kobalt cam. Nazar paneli (.glass) iki temada da kobalttır.
    Tema: <html data-theme="light|dark">; öznitelik yoksa sistem tercihi (prefers-color-scheme). */
 :root {
+  /* Alt güvenli alan. Eski Android WebView'lar kenardan kenara uygulamada env() değerini 0 verir; gezinme
+     çubuğu/klavye yüksekliğini yerel taraf --android-inset-bottom olarak yazar (bkz. MainActivity.kt, main.ts). */
+  --inset-bottom: max(env(safe-area-inset-bottom, 0px), var(--android-inset-bottom, 0px));
   --font-body: "Onest", "Noto Sans Arabic", system-ui, sans-serif;
   --font-head: "Bricolage Grotesque", "Noto Sans Arabic", system-ui, sans-serif;
 
@@ -223,7 +226,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offs
 .scroll > * { flex-shrink: 0; }
 .scroll.pad24 { padding-left: calc(24px + env(safe-area-inset-left, 0px)); padding-right: calc(24px + env(safe-area-inset-right, 0px)); }
 .foot {
-  padding: 12px calc(20px + env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 20px) calc(20px + env(safe-area-inset-left, 0px));
+  padding: 12px calc(20px + env(safe-area-inset-right, 0px)) calc(var(--inset-bottom) + 20px) calc(20px + env(safe-area-inset-left, 0px));
   background: var(--card); border-top: 1px solid var(--line);
 }
 

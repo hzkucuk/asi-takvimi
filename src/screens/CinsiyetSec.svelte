@@ -69,5 +69,5 @@
   .genders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .g { height: 46px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--card); font-size: 14px; font-weight: 600; }
   .g[aria-pressed="true"] { background: var(--primary-solid); border-color: var(--primary-solid); color: var(--on-primary); }
-  .foot { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); padding-left: calc(24px + env(safe-area-inset-left, 0px)); padding-right: calc(24px + env(safe-area-inset-right, 0px)); }
+  .foot { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; padding-bottom: calc(var(--inset-bottom) + 16px); padding-left: calc(24px + env(safe-area-inset-left, 0px)); padding-right: calc(24px + env(safe-area-inset-right, 0px)); }
 </style>

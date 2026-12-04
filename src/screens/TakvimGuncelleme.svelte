@@ -105,7 +105,7 @@
 </main>
 
 <style>
-  .body { gap: 16px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px); }
+  .body { gap: 16px; padding-bottom: calc(var(--inset-bottom) + 28px); }
   header { display: flex; align-items: center; gap: 12px; }
   h1 { font-weight: 800; font-size: 20px; }
   .box { border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }

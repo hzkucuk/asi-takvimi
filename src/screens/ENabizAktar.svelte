@@ -176,6 +176,6 @@
   .t span { font-size: 13px; color: var(--text-2); }
   .note { font-size: 13px; line-height: 1.45; color: var(--text-2); }
   .note.strong { font-size: 15px; color: var(--text); }
-  .foot { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); padding-left: calc(24px + env(safe-area-inset-left, 0px)); padding-right: calc(24px + env(safe-area-inset-right, 0px)); }
+  .foot { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; padding-bottom: calc(var(--inset-bottom) + 16px); padding-left: calc(24px + env(safe-area-inset-left, 0px)); padding-right: calc(24px + env(safe-area-inset-right, 0px)); }
   .sum { font-size: 14px; color: var(--text-2); text-align: center; }
 </style>

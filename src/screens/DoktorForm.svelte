@@ -148,7 +148,7 @@
 </Modal>
 
 <style>
-  .body { gap: 22px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px); }
+  .body { gap: 22px; padding-bottom: calc(var(--inset-bottom) + 28px); }
   header { display: flex; align-items: center; gap: 12px; }
   h1 { font-weight: 800; font-size: 20px; }
   .opt { font-weight: 400; color: var(--text-2); }

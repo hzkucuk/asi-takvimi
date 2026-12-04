@@ -266,7 +266,11 @@ class CalendarPlugin(private val activity: Activity) : Plugin(activity) {
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 clipData = android.content.ClipData.newRawUri(file.name, uri)
             }
-            val chooser = Intent.createChooser(send, args.title.ifEmpty { null })
+            val chooser = Intent.createChooser(send, args.title.ifEmpty { null }).apply {
+                // Uygulama .asitakvimi dosyalarını SEND ile de kabul ediyor; kendi listede çıkmasın
+                // (seçilince dosya bu telefona geri döner, başka uygulama yoksa da doğrudan açılıyordu).
+                putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(android.content.ComponentName(ctx.packageName, activity.javaClass.name)))
+            }
             activity.runOnUiThread {
                 try {
                     activity.startActivity(chooser)
