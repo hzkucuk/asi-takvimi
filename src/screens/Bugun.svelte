@@ -45,7 +45,6 @@
   async function askPermission() {
     try {
       app.permission = await api.notificationPermission(true);
-      if (app.permission === "granted") await api.rescheduleNotifications();
     } catch (e) {
       showToast(errorText(e), "error");
     }

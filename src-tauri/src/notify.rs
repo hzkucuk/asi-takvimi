@@ -441,6 +441,7 @@ pub fn apply<R: tauri::Runtime>(
 
     let n = app.notification();
     let granted = matches!(n.permission_state(), Ok(PermissionState::Granted));
+    note_permission(granted);
     if !granted {
         return Ok(RescheduleReport { supported: true, permission_granted: false, scheduled: 0 });
     }
@@ -478,6 +479,19 @@ pub fn apply<R: tauri::Runtime>(
         }
     }
     Ok(RescheduleReport { supported: true, permission_granted: true, scheduled })
+}
+
+/// Son görülen bildirim izni: 0 bilinmiyor, 1 yok, 2 var.
+#[cfg(mobile)]
+static LAST_PERMISSION: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
+
+/// İzin durumunu kaydeder. İzin daha önce biliniyorsa ve değiştiyse `true` döner. Böylece
+/// uygulamaya her dönüşteki izin sorgusu, izin değişmediği sürece hatırlatmaları yeniden kurmaz.
+#[cfg(mobile)]
+pub fn note_permission(granted: bool) -> bool {
+    let now = if granted { 2 } else { 1 };
+    let prev = LAST_PERMISSION.swap(now, std::sync::atomic::Ordering::SeqCst);
+    prev != 0 && prev != now
 }
 
 /// Kurulan bildirim kimlikleri (uygulama veri klasöründe). `cancel_all` yerine bunlar silinir.

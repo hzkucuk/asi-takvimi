@@ -35,7 +35,6 @@
     try {
       const st = await api.notificationPermission(true);
       app.permission = st;
-      if (st === "granted") await api.rescheduleNotifications();
       // "unsupported" (masaüstü): sessizce geç.
     } catch (e) {
       showToast(errorText(e), "error");

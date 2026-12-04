@@ -48,7 +48,12 @@ fn sweep_photos<R: Runtime>(app: &AppHandle<R>) {
     photos::sweep_orphans(&dir, &keep);
 }
 
+/// Yeniden kurulumlar aynı anda çalışmasın: açılıştaki kurulum ile ekranlardan gelen çağrı
+/// çakışırsa biri ötekinin kurduğu hatırlatmaları silebilir.
+static RESCHEDULE_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 fn reschedule<R: Runtime>(app: &AppHandle<R>) -> AppResult<RescheduleReport> {
+    let _guard = RESCHEDULE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let planned = {
         let db = app.state::<Db>();
         let conn = db.conn()?;
@@ -171,7 +176,16 @@ pub async fn set_setting<R: Runtime>(
             "Alarm izni verilmedi. Açmak için iPhone Ayarlar > Aşı Takvimi bölümünden alarm iznini verin.",
         ));
     }
-    store::set_setting(&*db.conn()?, &key, &value)?;
+    // Ön yüz dili her açılışta yeniden yazar; değer aynıysa hatırlatmalar yeniden kurulmaz.
+    let changed = {
+        let conn = db.conn()?;
+        let before = store::get_settings(&conn)?.remove(&key);
+        store::set_setting(&conn, &key, &value)?;
+        store::get_settings(&conn)?.remove(&key) != before
+    };
+    if !changed {
+        return Ok(());
+    }
     if key == "dil" {
         crate::i18n::set_current(crate::i18n::Lang::from_code(&value));
     }
@@ -641,7 +655,11 @@ pub async fn notification_permission<R: Runtime>(app: AppHandle<R>, request: boo
         let n = app.notification();
         let st = if request { n.request_permission() } else { n.permission_state() }
             .map_err(AppError::internal)?;
-        if matches!(st, PermissionState::Granted) {
+        // İzin istendiyse ya da (ör. Ayarlar'dan) değiştiyse yeniden kur; değişmediyse açılıştaki
+        // kurulum yeterli.
+        let granted = matches!(st, PermissionState::Granted);
+        let changed = notify::note_permission(granted);
+        if granted && (changed || request) {
             resync(&app);
         }
         Ok(match st {
