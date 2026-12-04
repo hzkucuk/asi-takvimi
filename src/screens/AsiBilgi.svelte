@@ -16,11 +16,14 @@
     return v ? localizeVaccine(v) : undefined;
   });
 
-  // Seçili çocuk: ?cocuk=ID, yoksa tek çocuk ya da ilk çocuk.
+  // Seçili çocuk: ?cocuk=ID, yoksa uygulamanın seçili çocuğu (renk teması), o da yoksa ilk çocuk.
   const fromQuery = intParam(router.route.query.get("cocuk") ?? undefined);
-  let picked = $state<number | null>(fromQuery !== null && app.children.some((c) => c.id === fromQuery) ? fromQuery : null);
+  const has = (id: number | null) => id !== null && app.children.some((c) => c.id === id);
+  let picked = $state<number | null>(has(fromQuery) ? fromQuery : has(app.activeChildId) ? app.activeChildId : null);
   const childId = $derived(picked ?? app.children[0]?.id ?? null);
   const child = $derived(app.children.find((c) => c.id === childId));
+  // Seçim uygulamanın rengini de belirler (kız: pembe), Bugün seçicisindeki gibi.
+  $effect(() => { if (childId !== null) app.activeChildId = childId; });
   const doses = $derived(childId === null ? [] : dosesOf(childId).filter((d) => d.vaccine_code === kod));
   const nextDose = $derived(doses.find(isPending));
 </script>

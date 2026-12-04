@@ -17,8 +17,10 @@
   const NAME_MAX = 60;
   const suggestions = $derived((app.catalog?.ozel_oneriler ?? []).map(localizeSuggestion));
 
-  let picked = $state<number | null>(untrack(() => childId) ?? app.children[0]?.id ?? null);
+  let picked = $state<number | null>(untrack(() => childId) ?? app.activeChildId ?? app.children[0]?.id ?? null);
   const child = $derived(app.children.find((c) => c.id === picked));
+  // Seçilen çocuk uygulamanın rengini de belirler (kız: pembe).
+  $effect(() => { if (child) app.activeChildId = child.id; });
 
   let chip = $state<number>(-1); // -1: Diğer
   let name = $state("");
