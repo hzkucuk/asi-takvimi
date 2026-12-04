@@ -166,6 +166,8 @@ const ar: Record<Key, Msg> = {
   "child.deleteText": w(DOSE, "سيُحذف {name} وجميع سجلات لقاحاته نهائيًا من هذا الهاتف (", "). لا يمكن التراجع عن ذلك."),
   "child.err.nameRequired": "يرجى كتابة اسم الطفل.",
   "child.err.genderRequired": "يرجى اختيار الجنس: أنثى أو ذكر.",
+  "genderFix.title": "اختر جنس طفلك",
+  "genderFix.intro": "الجنس أصبح معلومة إلزامية. وهو فارغ في السجلات أدناه؛ اختر أنثى أو ذكر لكل منها. وتُرسم منحنيات النمو على هذا الأساس.",
   "child.err.nameLong": "يجب ألا يزيد الاسم عن {max} حرفًا.",
   "child.err.birthInvalid": "يرجى اختيار تاريخ ميلاد صحيح.",
   "child.err.birthFuture": "لا يمكن أن يكون تاريخ الميلاد في المستقبل.",

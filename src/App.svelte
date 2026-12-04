@@ -36,12 +36,13 @@
   import TakvimGuncelleme from "./screens/TakvimGuncelleme.svelte";
   import Yardim from "./screens/Yardim.svelte";
   import ENabizAktar from "./screens/ENabizAktar.svelte";
+  import CinsiyetSec from "./screens/CinsiyetSec.svelte";
   import { isTopicId } from "./lib/help";
 
   type Screen =
     | "karsilama" | "gizlilik" | "cocukEkle" | "cocukDuzenle" | "gecmis" | "izin" | "bugun" | "cocuklar"
     | "cocukDetay" | "cocukOzel" | "ozel" | "rehber" | "asi" | "ayarlar" | "bildirimAyar" | "yedek" | "uyari"
-    | "doktorlar" | "doktorEkle" | "doktorDuzenle" | "rapor" | "aile" | "aileDavet" | "aileKatil" | "esitleme" | "takvimGuncelleme" | "yardim" | "enabiz";
+    | "doktorlar" | "doktorEkle" | "doktorDuzenle" | "rapor" | "aile" | "aileDavet" | "aileKatil" | "esitleme" | "takvimGuncelleme" | "yardim" | "enabiz" | "cinsiyet";
 
   const seg = $derived(router.route.segs);
   const query = $derived(router.route.query);
@@ -65,6 +66,7 @@
       if (seg.length === 3 && c === "rapor") return "rapor";
       if (seg.length === 3 && c === "enabiz") return "enabiz";
     }
+    if (a === "cinsiyet" && seg.length === 1) return "cinsiyet";
     if (a === "esitleme" && seg.length === 1) return "esitleme";
     if (a === "takvim-guncellemesi" && seg.length === 1) return "takvimGuncelleme";
     if (a === "yardim" && seg.length <= 2) return "yardim";
@@ -108,6 +110,10 @@
     if (screen === "esitleme" && !family.incoming) return replace("/bugun");
     // Var olmayan kişiye işaret eden rota (silinmiş ya da elle yazılmış).
     if (screen === "doktorDuzenle" && !contactById(intParam(seg[2]))) return replace("/ayarlar/doktorlar");
+    // Cinsiyet zorunlu: boş kalmış eski kayıtlar için seçim ekranı (gelen eşitleme önizlemesi bölünmez).
+    const noGender = app.children.some((c) => c.gender !== "k" && c.gender !== "e");
+    if (noGender && screen !== "cinsiyet" && screen !== "esitleme" && screen !== "gizlilik") return replace("/cinsiyet");
+    if (!noGender && screen === "cinsiyet") return replace("/bugun");
     // Çocuklar sekmesi: tek çocuk varsa doğrudan çizelgesi.
     if (screen === "cocuklar" && app.children.length === 1) return replace(`/cocuk/${app.children[0].id}`);
   });
@@ -206,6 +212,7 @@
   {:else if screen === "cocukEkle"}<CocukEkle />
   {:else if screen === "cocukDuzenle" && id !== null}<CocukEkle editId={id} />
   {:else if screen === "gecmis" && id !== null}<GecmisAsilar childId={id} />
+  {:else if screen === "cinsiyet"}<CinsiyetSec />
   {:else if screen === "enabiz" && id !== null}<ENabizAktar childId={id} onboarding={query.has("ilk")} />
   {:else if screen === "izin" && id !== null}<BildirimIzni childId={id} />
   {:else if screen === "bugun"}<Bugun />

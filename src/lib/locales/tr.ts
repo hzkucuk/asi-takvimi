@@ -154,6 +154,8 @@ const tr = {
   "child.deleteText": "{name} ve tüm aşı kayıtları bu telefondan kalıcı olarak silinecek ({count} doz). Bu işlem geri alınamaz.",
   "child.err.nameRequired": "Lütfen çocuğun adını yazın.",
   "child.err.genderRequired": "Lütfen cinsiyeti seçin: Kız ya da Erkek.",
+  "genderFix.title": "Çocuğunuzun cinsiyetini seçin",
+  "genderFix.intro": "Cinsiyet artık zorunlu bir bilgi. Aşağıdaki kayıtlarda boş kalmış; her biri için Kız ya da Erkek seçin. Büyüme eğrileri buna göre çizilir.",
   "child.err.nameLong": "Ad en fazla {max} karakter olabilir.",
   "child.err.birthInvalid": "Lütfen geçerli bir doğum tarihi seçin.",
   "child.err.birthFuture": "Doğum tarihi gelecekte olamaz.",

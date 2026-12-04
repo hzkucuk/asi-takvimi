@@ -148,6 +148,8 @@ const en: Record<Key, Msg> = {
   },
   "child.err.nameRequired": "Please enter the child's name.",
   "child.err.genderRequired": "Please choose the sex: Girl or Boy.",
+  "genderFix.title": "Choose your child's sex",
+  "genderFix.intro": "Gender is now required. It is empty in the records below; choose Girl or Boy for each. Growth curves are drawn accordingly.",
   "child.err.nameLong": "The name can be at most {max} characters.",
   "child.err.birthInvalid": "Please choose a valid date of birth.",
   "child.err.birthFuture": "The date of birth cannot be in the future.",
