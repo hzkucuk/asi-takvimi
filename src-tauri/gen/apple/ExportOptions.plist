@@ -3,6 +3,21 @@
 <plist version="1.0">
 <dict>
     <key>method</key>
-    <string>debugging</string>
+    <string>app-store-connect</string>
+    <key>teamID</key>
+    <string>MRFDL75UWH</string>
+    <key>signingStyle</key>
+    <string>manual</string>
+    <key>signingCertificate</key>
+    <string>Apple Distribution</string>
+    <key>provisioningProfiles</key>
+    <dict>
+        <key>com.zafersoftware.asitakvimi</key>
+        <string>Asi Takvimi App Store</string>
+        <key>com.zafersoftware.asitakvimi.widget</key>
+        <string>Asi Takvimi Widget App Store</string>
+    </dict>
+    <key>uploadSymbols</key>
+    <true/>
 </dict>
 </plist>
