@@ -318,3 +318,10 @@ Ekran görüntüleri çocuğa hitap eden öğeler içermemeli (1.5) ve Bakanlık
 - **Bakanlık kaynağı:** Mağaza açıklamalarına kaynak bağlantısı eklendi (https://asi.saglik.gov.tr).
 - **Play veri güvenliği:** Seçenek A. **App Store:** "Veri Toplanmıyor".
 - **Arapça ad:** "Aşı Takvimi".
+- **Fransa:** Dağıtılmayacak. App Store'da ülke listesinden Fransa çıkarılır; Fransa şifreleme beyanı gerekmez.
+- **Play kapalı test:** Gerekmez. Hesap 13 Kasım 2023'ten önce açıldı ve bu, var olan uygulamanın güncellemesi.
+- **Kurumsal hesap / D-U-N-S:** Yok. Var olan uygulama bireysel hesapla güncellenecek; durum Play desteğine sorulacak.
+
+### Play desteğine gönderilecek soru (taslak)
+
+> Merhaba. "Aşı Takvimi" (com.zafersoftware.asitakvimi) uygulamam bireysel geliştirici hesabımda yıllardır yayında. 2.1 sürümüyle güncelliyorum. Uygulama, ebeveynlerin çocuklarının aşı tarihlerini Sağlık Bakanlığı takvimine göre telefonda takip ettiği ücretsiz, reklamsız ve çevrimdışı bir hatırlatma aracı. Tıbbi cihaz değil, teşhis ya da tedavi sunmuyor, veri toplamıyor ve resmî bir kurumla bağlantısı yok. Sağlık uygulamaları beyanında "Medical > Disease Prevention and Public Health" kategorisini seçeceğim. Bu güncelleme için kuruluş hesabı ya da D-U-N-S numarası gerekiyor mu, yoksa bireysel hesabımla yayınlamaya devam edebilir miyim? Teşekkürler.
