@@ -298,7 +298,7 @@ Ekran görüntüleri çocuğa hitap eden öğeler içermemeli (1.5) ve Bakanlık
 
 ## 4. Info.plist notu (tek satır)
 
-`src-tauri/gen/apple/asi-takvimi_iOS/Info.plist` içindeki `ITSAppUsesNonExemptEncryption` şu an `false`; 2.3'e göre muhafazakâr öneri `true`. **Değiştirmedim.** Karar sizin.
+`ITSAppUsesNonExemptEncryption` = `false` (sahibinin "muaf" kararı, 4 Aralık 2026). Hem `src-tauri/Info.ios.plist` hem `src-tauri/gen/apple/asi-takvimi_iOS/Info.plist`.
 
 ## 5. Sahibinin karar vereceği / açık sorular
 
@@ -312,7 +312,7 @@ Ekran görüntüleri çocuğa hitap eden öğeler içermemeli (1.5) ve Bakanlık
 
 ## Alınan kararlar (4 Aralık 2026)
 
-- **Şifreleme:** `ITSAppUsesNonExemptEncryption` = `true` (temkinli seçenek). App Store Connect'te şifreleme soruları cevaplanır. Fransa'da dağıtım için Fransa şifreleme beyanı gerekir. Beyan verilmeyecekse Fransa ülke listesinden çıkarılır.
+- **Şifreleme (4 Aralık 2026 akşam, güncel):** `ITSAppUsesNonExemptEncryption` = `false`. Sahibinin kararı: "muaf"; şifreleme yalnızca kullanıcının kendi yedek ve eşitleme dosyasını korur, uygulamanın birincil işlevi bilgi güvenliği değildir. Fransa yine dağıtım dışıdır.
 - **Cihaz:** Uygulama yalnızca iPhone için (`TARGETED_DEVICE_FAMILY = 1`). iPad ekran görüntüsü gerekmez; iPad'de iPhone uygulaması olarak çalışır.
 - **Tıbbi cihaz uyarısı:** "Tıbbi cihaz değildir; teşhis ya da tedavi amacı taşımaz" cümlesi uygulamanın sağlık uyarısı ekranına (tr/en/ar), gizlilik politikasına ve mağaza açıklamalarına eklendi.
 - **Bakanlık kaynağı:** Mağaza açıklamalarına kaynak bağlantısı eklendi (https://asi.saglik.gov.tr).

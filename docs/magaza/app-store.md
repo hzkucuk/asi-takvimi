@@ -38,6 +38,7 @@ NELER YAPAR
 • Grip ve hamilelik aşıları: Mevsimlik grip aşısını ve hamilelikte önerilen aşıları da takip edin.
 • Aşı karnesi fotoğrafları: Belge tarayıcıyla karneyi ya da doz etiketini fotoğraflayın, galeriden seçin; isteğe bağlı çocuk fotoğrafı ekleyin. Fotoğraflar telefonda saklanır.
 • PDF aşı kartı: Aşı geçmişini PDF olarak oluşturup doktorunuzla ya da kreşle, yalnızca siz istediğinizde paylaşın.
+• e-Nabız'dan aktarma: e-Nabız'dan indirdiğiniz Elektronik Aşı Kartı PDF'ini seçin; yapılmış aşılar, önizlemeyi onayladıktan sonra işlenir. Dosya telefonda okunur.
 • Büyüme eğrileri: Kilo, boy ve baş çevresini kaydedin; DSÖ (WHO) büyüme eğrileri üzerinde izleyin.
 • Aşı sonrası takip: Ateşi, belirtileri ve notları kaydedin, doktorunuza gösterin.
 • Aile eşitlemesi (isteğe bağlı): Eşinizle aynı kayıtları görün. Sunucu yoktur; değişiklikler şifreli bir dosyayla, WhatsApp, e-posta ya da AirDrop gibi seçtiğiniz bir uygulamayla gider.
@@ -112,6 +113,7 @@ WHAT IT DOES
 • Flu and pregnancy vaccines: track the seasonal flu shot and the vaccines recommended during pregnancy.
 • Vaccine card photos: scan the card or a dose label with the document scanner, or pick from your gallery; add an optional child photo. Photos are stored on your phone.
 • PDF vaccine card: create the vaccination history as a PDF and share it with your doctor or nursery, only when you choose.
+• Import from e-Nabız: pick the Electronic Vaccine Card PDF you downloaded from e-Nabız; vaccines already given are recorded after you approve a preview. The file is read on your phone.
 • Growth curves: record weight, height and head circumference and follow them on WHO growth curves.
 • Post-vaccine follow-up: note fever, symptoms and comments, and show them to your doctor.
 • Family sync (optional): see the same records as your partner. There is no server; changes travel in an encrypted file through an app you choose, such as WhatsApp, email or AirDrop.
@@ -186,6 +188,7 @@ Aşı Takvimi تطبيق يساعد الأهالي في تركيا على متا
 • لقاح الإنفلونزا ولقاحات الحمل: تابعوا لقاح الإنفلونزا الموسمي واللقاحات الموصى بها أثناء الحمل.
 • صور بطاقة اللقاحات: صوّروا البطاقة أو ملصق الجرعة بماسح المستندات، أو اختاروا صورة من المعرض، وأضيفوا صورة اختيارية للطفل. تُحفظ الصور على هاتفكم.
 • بطاقة لقاحات PDF: أنشئوا سجل اللقاحات بصيغة PDF وشاركوه مع طبيبكم أو الحضانة، ولا يحدث ذلك إلا حين تريدون.
+• الاستيراد من e-Nabız: اختاروا ملف PDF لبطاقة اللقاحات الإلكترونية الذي نزّلتموه من e-Nabız، فتُسجَّل اللقاحات المأخوذة بعد موافقتكم على المعاينة. يُقرأ الملف على هاتفكم.
 • منحنيات النمو: سجّلوا الوزن والطول ومحيط الرأس وتابعوها على منحنيات النمو لمنظمة الصحة العالمية.
 • متابعة ما بعد اللقاح: دوّنوا الحرارة والأعراض والملاحظات، وأروها لطبيبكم.
 • مزامنة العائلة (اختيارية): شاهدوا السجلات نفسها مع شريككم. لا يوجد خادم؛ تنتقل التغييرات في ملف مشفّر عبر تطبيق تختارونه، مثل واتساب أو البريد الإلكتروني أو AirDrop.
