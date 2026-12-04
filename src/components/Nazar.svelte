@@ -92,7 +92,7 @@
   .wh { fill: #ffffff; }
   .sk { fill: var(--sky); }
   .shine { fill: none; stroke: #ffffff; stroke-linecap: round; opacity: 0.8; }
-  .rim { stroke: #5f8cff; }
+  .rim { stroke: var(--rim); }
   .loop { fill: none; stroke: var(--brass); }
   .seg { fill: none; stroke-linecap: round; }
   .done { stroke: #ffffff; stroke-width: 12; }

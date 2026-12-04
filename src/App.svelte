@@ -36,6 +36,7 @@
   import TakvimGuncelleme from "./screens/TakvimGuncelleme.svelte";
   import Yardim from "./screens/Yardim.svelte";
   import ENabizAktar from "./screens/ENabizAktar.svelte";
+  import { applyTint } from "./lib/theme";
   import CinsiyetSec from "./screens/CinsiyetSec.svelte";
   import { HINT_TOPIC, isTopicId } from "./lib/help";
   import { markHintSeen } from "./lib/help/seen";
@@ -105,6 +106,16 @@
       await refreshContacts();
       if (b.route) replace(b.route);
     }).catch(() => {});
+  });
+
+  // Renk teması: açık çocuk ekranı o çocuğu seçili yapar; seçili çocuk kızsa pembe, değilse mavi.
+  const CHILD_SCREENS: (Screen | null)[] = ["cocukDetay", "cocukDuzenle", "cocukOzel", "rapor", "enabiz", "gecmis", "izin"];
+  $effect(() => {
+    if (id !== null && CHILD_SCREENS.includes(screen) && childById(id)) app.activeChildId = id;
+  });
+  $effect(() => {
+    const c = childById(app.activeChildId) ?? app.children[0];
+    applyTint(c?.gender === "k" ? "pink" : "blue");
   });
 
   // <html lang dir>: dil değişince (Ayarlar) anında güncellenir.

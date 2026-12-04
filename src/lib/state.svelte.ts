@@ -28,6 +28,8 @@ interface AppState {
   settings: Settings | null;
   permission: NotificationPermission | null;
   onboardingDone: boolean;
+  /** Uygulamanın renk teması bu çocuğa göre (kız: pembe). Bugün seçicisi ya da açık çocuk ekranı yazar. */
+  activeChildId: number | null;
 }
 
 export const app = $state<AppState>({
@@ -43,6 +45,7 @@ export const app = $state<AppState>({
   settings: null,
   permission: null,
   onboardingDone: storage.onboardingDone(),
+  activeChildId: null,
 });
 
 // Widget: değişikliklerden sonra 1,5 sn bekleyip (birleştirerek) yazılır; mobil dışında hiçbir şey yapmaz.

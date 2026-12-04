@@ -21,10 +21,12 @@
   const noChildren = $derived(app.children.length === 0);
 
   // Nazar paneli: seçilen çocuk; seçilmediyse en acil olan (gecikeni olan, yoksa ilk yaklaşan).
-  let picked = $state<number | null>(null);
+  let picked = $state<number | null>(app.activeChildId);
   const urgentId = $derived(overdue[0]?.[0].child_id ?? upcoming[0]?.[0].child_id ?? app.children[0]?.id ?? null);
   const focus = $derived(app.children.find((c) => c.id === picked) ?? app.children.find((c) => c.id === urgentId) ?? app.children[0]);
   const focusDoses = $derived(focus ? dosesOf(focus.id) : []);
+  // Seçili çocuk uygulamanın rengini belirler (kız: pembe).
+  $effect(() => { if (focus) app.activeChildId = focus.id; });
   const segs = $derived(ringSegs(groupDoses(focusDoses, app.index), app.today));
   const segDone = $derived(segs.filter((x) => x === "done").length);
   const nextDose = $derived(focusDoses.filter(isPending).sort((a, b) => a.due_date.localeCompare(b.due_date))[0]);
