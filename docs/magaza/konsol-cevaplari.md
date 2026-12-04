@@ -23,7 +23,7 @@ Yol: Play Console → uygulama → **Monitor and improve → Policy and programs
 ### 1.1 Gizlilik politikası URL'si
 
 - **Cevap:** `https://hzkucuk.github.io/asi-takvimi/gizlilik.html` (Pages açıldıktan ve sayfa 200 verdikten sonra).
-- **Durum:** `docs/gizlilik.html` depoda var (sürüm 2.1). Depo herkese açık, varsayılan dal `main`. Pages **etkin değil**. Ben açmadım.
+- **Durum:** `docs/gizlilik.html` depoda var (sürüm 2.1). Depo herkese açık, varsayılan dal `main`. Pages **etkin** (4 Aralık 2026): https://hzkucuk.github.io/asi-takvimi/gizlilik.html
 - **Pages'i açma adımları (sizin yapacağınız):**
   1. github.com/hzkucuk/asi-takvimi → **Settings → Pages**.
   2. Build and deployment → Source: **Deploy from a branch**.
