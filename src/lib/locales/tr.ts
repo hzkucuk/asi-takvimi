@@ -486,7 +486,7 @@ const tr = {
   // Sağlık uyarısı
   "warning.title": "Sağlık uyarısı",
   "warning.p1": "Yüksek ateş, nefes darlığı ya da sizi endişelendiren her durumda hemen doktorunuza başvurun.",
-  "warning.p2": "Aşı Takvimi bir hatırlatma aracıdır; tıbbi tavsiye vermez ve doktor muayenesinin yerini tutmaz.",
+  "warning.p2": "Aşı Takvimi bir hatırlatma ve kayıt aracıdır; tıbbi cihaz değildir, teşhis ya da tedavi amacı taşımaz, tıbbi tavsiye vermez ve doktor muayenesinin yerini tutmaz.",
   "warning.p3": "Aşı zamanlaması çocuğunuzun sağlık durumuna göre değişebilir. Aşı tarihleri için aile hekiminize ya da aile sağlığı merkezinize danışın; resmi kayıtlar ve aşı kartı esastır.",
   "warning.source": "Kaynak: {source}",
   "dose.shifted": "Önceki doz geç yapıldığı için en erken bu tarihte yapılabilir.",

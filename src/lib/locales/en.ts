@@ -470,7 +470,7 @@ const en: Record<Key, Msg> = {
 
   "warning.title": "Health warning",
   "warning.p1": "If there is a high fever, difficulty breathing, or anything that worries you, contact your doctor straight away.",
-  "warning.p2": "Aşı Takvimi is a reminder tool; it does not give medical advice and does not replace a doctor's examination.",
+  "warning.p2": "Aşı Takvimi is a reminder and record-keeping tool. It is not a medical device, is not intended to diagnose or treat any condition, does not give medical advice and does not replace a doctor's examination.",
   "warning.p3": "The timing of vaccines may change depending on your child's health. For vaccine dates, ask your family doctor or your family health centre (aile sağlığı merkezi); the official records and the vaccine card come first.",
   "warning.source": "Source: {source}",
   "dose.shifted": "Because the previous dose was given late, this is the earliest date this dose can be given.",

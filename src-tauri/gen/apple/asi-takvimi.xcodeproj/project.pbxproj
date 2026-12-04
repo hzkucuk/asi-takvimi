@@ -324,14 +324,14 @@
 			path = ../../src;
 			sourceTree = "<group>";
 		};
-		"TEMP_3DB4E008-6659-461F-8A80-ABE143E90D4A" /* x86_64 */ = {
+		"TEMP_716B0B0F-0873-4A5C-A1D0-218A1E73E901" /* x86_64 */ = {
 			isa = PBXGroup;
 			children = (
 			);
 			path = x86_64;
 			sourceTree = "<group>";
 		};
-		"TEMP_CE918EFC-146E-4E54-AFB1-4BBC5CD92364" /* arm64 */ = {
+		"TEMP_EDFC0125-9312-4D01-8BD2-C3F47E541AFE" /* arm64 */ = {
 			isa = PBXGroup;
 			children = (
 			);
@@ -538,7 +538,7 @@
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = debug;
 		};
@@ -555,7 +555,7 @@
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = release;
 		};
@@ -586,7 +586,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.zafersoftware.asitakvimi;
 				PRODUCT_NAME = "Aşı Takvimi";
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALID_ARCHS = arm64;
 				DEVELOPMENT_TEAM = "MRFDL75UWH";
 			};
@@ -619,7 +619,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.zafersoftware.asitakvimi;
 				PRODUCT_NAME = "Aşı Takvimi";
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALID_ARCHS = arm64;
 				DEVELOPMENT_TEAM = "MRFDL75UWH";
 			};

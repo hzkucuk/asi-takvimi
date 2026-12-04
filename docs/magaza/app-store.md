@@ -1,5 +1,7 @@
 # App Store mağaza metinleri
 
+> 4 Aralık 2026 düzeltmesi: tam açıklamalara "tıbbi cihaz değildir" cümlesi ve Bakanlık kaynak bağlantısı eklendi (her dilde yaklaşık 150–200 karakter). Aşağıdaki sayımlar bundan öncedir; hepsi hâlâ 4000 sınırının altındadır. Arapça uygulama adı "Aşı Takvimi" olarak düzeltildi.
+
 Karakter sayıları betikle sayıldı (Unicode karakter). Sınırlar: ad 30, alt başlık 30, tanıtım metni 170, açıklama 4000, anahtar kelimeler 100 (virgülden sonra boşluk yok), "Yenilikler" 4000.
 Yayıncı: Zafer Software · Paket: com.zafersoftware.asitakvimi · İletişim: hzkucuk@zaferbilgisayar.com
 Not: Android'e özgü ve iPhone'a özgü cümleler tek metinde durur; App Store sürümünde "Siri ve Kestirmeler" kalır, Play sürümünde de iPhone notuyla belirtilmiştir.
@@ -54,7 +56,7 @@ Aşı takvimi uygulama güncellemeleriyle gelir. Takvim değişirse planlı dozl
 
 ÖNEMLİ
 
-Aşı Takvimi, T.C. Sağlık Bakanlığı aşı takvimine göre hazırlanmış bağımsız bir hatırlatma ve kayıt aracıdır. Resmi bir uygulama değildir ve Sağlık Bakanlığı tarafından onaylanmamıştır. Tıbbi tavsiye vermez. Çocuğunuzun aşıları için aile hekiminize danışın; resmi kayıt e-Nabız'dadır.
+Aşı Takvimi, T.C. Sağlık Bakanlığı aşı takvimine göre hazırlanmış bağımsız bir hatırlatma ve kayıt aracıdır. Resmi bir uygulama değildir ve Sağlık Bakanlığı tarafından onaylanmamıştır. Tıbbi cihaz değildir; teşhis ya da tedavi amacı taşımaz ve tıbbi tavsiye vermez. Takvimin kaynağı: T.C. Sağlık Bakanlığı Aşı Portalı, https://asi.saglik.gov.tr Çocuğunuzun aşıları için aile hekiminize danışın; resmi kayıt e-Nabız'dadır.
 
 Yayıncı: Zafer Software · hzkucuk@zaferbilgisayar.com
 ```
@@ -128,7 +130,7 @@ The vaccination schedule ships with app updates. If it changes, planned doses ar
 
 IMPORTANT
 
-Aşı Takvimi is an independent reminder and record-keeping tool based on the Turkish Ministry of Health vaccination schedule. It is not an official app and is not approved by the Ministry of Health. It does not give medical advice. Ask your family doctor about your child's vaccines; the official record is in e-Nabız.
+Aşı Takvimi is an independent reminder and record-keeping tool based on the Turkish Ministry of Health vaccination schedule. It is not an official app and is not approved by the Ministry of Health. It is not a medical device, is not intended to diagnose or treat any condition, and does not give medical advice. Schedule source: Turkish Ministry of Health Vaccine Portal, https://asi.saglik.gov.tr Ask your family doctor about your child's vaccines; the official record is in e-Nabız.
 
 Publisher: Zafer Software · hzkucuk@zaferbilgisayar.com
 ```
@@ -157,7 +159,7 @@ Version 2.1
 **Ad** — 30/30 karakter
 
 ```
-تقويم اللقاحات: لقاحات الأطفال
+Aşı Takvimi: لقاحات الأطفال
 ```
 
 **Alt başlık** — 26/30 karakter
@@ -175,7 +177,7 @@ Version 2.1
 **Açıklama** — 2045/4000 karakter
 
 ```
-«تقويم اللقاحات» (Aşı Takvimi) تطبيق يساعد الأهالي في تركيا على متابعة لقاحات أطفالهم وفق جدول وزارة الصحة. هو مجاني وبلا إعلانات ولا يتطلب حسابًا. تبقى معلوماتكم على هاتفكم.
+Aşı Takvimi تطبيق يساعد الأهالي في تركيا على متابعة لقاحات أطفالهم وفق جدول وزارة الصحة. هو مجاني وبلا إعلانات ولا يتطلب حسابًا. تبقى معلوماتكم على هاتفكم.
 
 ماذا يفعل التطبيق
 
@@ -202,7 +204,7 @@ Version 2.1
 
 مهم
 
-«تقويم اللقاحات» أداة مستقلة للتذكير وحفظ السجلات مبنية على جدول اللقاحات الصادر عن وزارة الصحة التركية. ليس تطبيقًا رسميًا ولم تعتمده وزارة الصحة، ولا يقدّم نصيحة طبية. استشيروا طبيب الأسرة بشأن لقاحات طفلكم؛ والسجل الرسمي في e-Nabız.
+Aşı Takvimi أداة مستقلة للتذكير وحفظ السجلات مبنية على جدول اللقاحات الصادر عن وزارة الصحة التركية. ليس تطبيقًا رسميًا ولم تعتمده وزارة الصحة. وهو ليس جهازًا طبيًا ولا يهدف إلى التشخيص أو العلاج، ولا يقدّم نصيحة طبية. مصدر الجدول: بوابة اللقاحات التابعة لوزارة الصحة التركية، https://asi.saglik.gov.tr استشيروا طبيب الأسرة بشأن لقاحات طفلكم؛ والسجل الرسمي في e-Nabız.
 
 الناشر: Zafer Software · hzkucuk@zaferbilgisayar.com
 ```
