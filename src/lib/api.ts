@@ -105,6 +105,26 @@ export type NotificationPermission = "granted" | "denied" | "prompt" | "unsuppor
 export type AlarmStatus = "unsupported" | "not_determined" | "authorized" | "denied";
 export interface ImportSummary { children: number; doses: number }
 
+/** e-Nabız aşı kartı önizlemesi (bkz. src-tauri/src/enabiz.rs). */
+export type ENabizAction = "mark" | "custom" | "same" | "differs" | "invalid";
+export interface ENabizItem {
+  name: string;
+  label: string;
+  date: string;
+  dose_id: number | null;
+  vaccine_code: string;
+  action: ENabizAction;
+  existing_date: string | null;
+}
+export interface ENabizPreview {
+  person: string | null;
+  birth_date: string | null;
+  birth_matches: boolean;
+  items: ENabizItem[];
+  pending: { name: string; label: string; date: string | null }[];
+}
+export interface ENabizImportItem { dose_id: number | null; name: string; label: string; date: string }
+
 export type ContactRole = "aile_hekimi" | "cocuk_doktoru" | "diger";
 export interface Contact { uid: string; updated_at: string; id: number; name: string; role: ContactRole; phone: string | null; email: string | null; note: string | null; created_at: string }
 export interface ContactInput { name: string; role: ContactRole; phone: string | null; email: string | null; note: string | null }
@@ -185,6 +205,10 @@ export const api = {
   updateDose: (id: number, update: DoseUpdate) => invoke<Dose>("update_dose", { id, update }),
   bulkMarkDoses: (ids: number[], status: DoseStatus, doneDate?: string | null) =>
     invoke<number>("bulk_mark_doses", { ids, status, doneDate: doneDate ?? null }),
+  /** PDF seçtirir ve okur; hiçbir şey yazmaz. İptalde `null`. */
+  enabizPick: (childId: number) => invoke<ENabizPreview | null>("enabiz_pick", { childId }),
+  enabizApply: (childId: number, items: ENabizImportItem[], note: string) =>
+    invoke<number>("enabiz_apply", { childId, items, note }),
   addCustomDose: (childId: number, input: CustomDoseInput) =>
     invoke<Dose>("add_custom_dose", { childId, input }),
   getSummary: (days: number) => invoke<Summary>("get_summary", { days }),

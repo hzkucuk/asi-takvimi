@@ -846,3 +846,47 @@ pub async fn load_backup_file<R: Runtime>(
     .map_err(AppError::internal)?;
     res
 }
+
+/// e-Nabız aşı kartı: sistem "aç" penceresiyle PDF seçtirir, cihazda okur, çocuğun dozlarıyla eşler.
+/// Hiçbir şey yazmaz; iptalde `None`. Dosya okuma Rust tarafında (Android content://, iOS URL).
+#[tauri::command]
+pub async fn enabiz_pick<R: Runtime>(app: AppHandle<R>, child_id: i64) -> Result<Option<crate::enabiz::Preview>, AppError> {
+    use tauri_plugin_dialog::DialogExt;
+    use tauri_plugin_fs::{FsExt, OpenOptions};
+    let res = tauri::async_runtime::spawn_blocking(move || -> AppResult<Option<crate::enabiz::Preview>> {
+        let Some(path) = app.dialog().file().add_filter("PDF", &["pdf"]).blocking_pick_file() else {
+            return Ok(None);
+        };
+        let mut opts = OpenOptions::new();
+        opts.read(true);
+        let f = app.fs().open(path, opts).map_err(AppError::internal)?;
+        let mut buf = Vec::new();
+        f.take(crate::enabiz::MAX_PDF_BYTES as u64 + 1)
+            .read_to_end(&mut buf)
+            .map_err(AppError::internal)?;
+        let card = crate::enabiz::parse_text(&crate::enabiz::pdf_text(&buf)?);
+        let db = app.state::<Db>();
+        let conn = db.conn()?;
+        let child = store::get_child(&conn, child_id)?;
+        let birth = crate::validate::parse_date(&child.birth_date, "Doğum tarihi")?;
+        let doses = store::list_doses(&conn, child_id)?;
+        Ok(Some(crate::enabiz::preview(&card, birth, &doses, store::today())?))
+    })
+    .await
+    .map_err(AppError::internal)?;
+    res
+}
+
+/// Önizlemede seçilen satırları yazar (`note`: boş not alanlarına, kullanıcının dilinde).
+#[tauri::command]
+pub async fn enabiz_apply<R: Runtime>(
+    app: AppHandle<R>,
+    db: State<'_, Db>,
+    child_id: i64,
+    items: Vec<crate::enabiz::ImportItem>,
+    note: Option<String>,
+) -> Result<usize, AppError> {
+    let n = crate::enabiz::apply(&mut *db.conn()?, child_id, &items, note.as_deref(), store::today())?;
+    resync(&app);
+    Ok(n)
+}

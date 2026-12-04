@@ -826,6 +826,54 @@ pub fn add_custom_dose(conn: &mut Connection, child_id: i64, i: &CustomDoseInput
     Ok(d)
 }
 
+/// e-Nabız kartından aktarma (bkz. `enabiz::apply`): tek işlemde, eşitleme kancalarından geçerek yazar.
+pub(crate) fn import_done(
+    conn: &mut Connection,
+    child_id: i64,
+    items: &[crate::enabiz::ImportItem],
+    note: Option<&str>,
+    today: NaiveDate,
+) -> AppResult<usize> {
+    let tx = conn.transaction()?;
+    let child = get_child(&tx, child_id)?;
+    let birth = v::parse_date(&child.birth_date, "Doğum tarihi")?;
+    let mut custom: i64 = tx.query_row(
+        "SELECT count(*) FROM doses WHERE child_id=?1 AND is_custom=1",
+        [child_id],
+        |r| r.get(0),
+    )?;
+    let mut n = 0usize;
+    for it in items {
+        let date = v::iso(check_done_date(&it.date, birth, today)?);
+        match it.dose_id {
+            Some(id) => {
+                let d = get_dose(&tx, id)?;
+                if d.child_id != child_id {
+                    return Err(AppError::NotFound);
+                }
+                let keep = d.note.as_deref().filter(|s| !s.trim().is_empty());
+                write_dose_fields(&tx, id, "done", Some(&date), &d.due_date, d.place.as_deref(), d.lot_no.as_deref(), keep.or(note))?;
+            }
+            None => {
+                let name = v::required_text(&it.name, "Aşı adı", v::NAME_MAX)?;
+                let label = v::required_text(&it.label, "Doz etiketi", v::LABEL_MAX)?;
+                if custom >= 200 {
+                    return Err(AppError::validation("Bir çocuğa en fazla 200 özel aşı eklenebilir."));
+                }
+                custom += 1;
+                insert_dose_row(&tx, child_id, &NewDose {
+                    code: CUSTOM_CODE, custom_name: Some(&name), label: &label, due: &date, status: "done",
+                    done_date: Some(&date), place: None, lot_no: None, note, schedule_version: SCHEDULE_VERSION, uid: None,
+                })?;
+            }
+        }
+        n += 1;
+    }
+    recalc_child(&tx, child_id)?;
+    tx.commit()?;
+    Ok(n)
+}
+
 pub fn summary(conn: &Connection, days: i64, today: NaiveDate) -> AppResult<Summary> {
     if !(0..=3650).contains(&days) {
         return Err(AppError::validation("Gün sayısı 0-3650 arasında olmalı."));
@@ -1599,6 +1647,45 @@ mod tests {
         bad.gender = Some("x".into());
         assert!(add_child(&mut c, &bad, false, t).is_err());
         assert!(list_children(&c).unwrap().is_empty());
+    }
+
+    #[test]
+    fn enabiz_import_old_schedule_child() {
+        use crate::enabiz::{self, ImportItem};
+        let mut c = open_memory();
+        let t = d(2026, 12, 4);
+        let ch = add_child(&mut c, &input("Emir", "2012-11-28"), false, t).unwrap();
+        let card = enabiz::parse_text(
+            "Adı Soyadı: X Y Doğum Tarihi: 28.11.2012 Yaş Hep-B ✓ 1.Doz 28.11.2012 ✓ 2.Doz 28.12.2012 \
+             KPA ✓ 1.Doz 27.01.2013 ✓ 6.Rapel 03.12.2013 DaBT-İPA-HİB ✓ 1.Doz 27.01.2013 Td ! 6.Rapel 25.11.2025",
+        );
+        let p = enabiz::preview(&card, d(2012, 11, 28), &list_doses(&c, ch.id).unwrap(), t).unwrap();
+        assert!(p.birth_matches);
+        assert_eq!(p.pending.len(), 1);
+        let acts: Vec<(&str, &str, &str)> = p.items.iter().map(|i| (i.vaccine_code.as_str(), i.label.as_str(), i.action.as_str())).collect();
+        assert_eq!(acts, vec![
+            ("HEPB", "1. doz", "mark"), (CUSTOM_CODE, "2. doz", "custom"),
+            ("KPA", "1. doz", "mark"), ("KPA", "Rapel", "mark"), ("ALTILI", "1. doz", "mark"),
+        ]);
+        let items: Vec<ImportItem> = p.items.iter().map(|i| ImportItem {
+            dose_id: i.dose_id, name: i.name.clone(), label: i.label.clone(), date: i.date.clone(),
+        }).collect();
+        assert_eq!(enabiz::apply(&mut c, ch.id, &items, Some("e-Nabız"), t).unwrap(), 5);
+        let doses = list_doses(&c, ch.id).unwrap();
+        let hb2 = doses.iter().find(|x| x.is_custom && x.dose_label == "2. doz").unwrap();
+        assert_eq!((hb2.status.as_str(), hb2.done_date.as_deref(), hb2.note.as_deref()), ("done", Some("2012-12-28"), Some("e-Nabız")));
+        let kpa = doses.iter().find(|x| x.vaccine_code == "KPA" && x.dose_label == "Rapel").unwrap();
+        assert_eq!(kpa.done_date.as_deref(), Some("2013-12-03"));
+        // yeniden aktarma: hepsi "same", yeni doz eklenmez
+        let p2 = enabiz::preview(&card, d(2012, 11, 28), &doses, t).unwrap();
+        assert!(p2.items.iter().all(|i| i.action == "same"), "{:?}", p2.items);
+        // başka çocuğun dozu reddedilir
+        let other = add_child(&mut c, &input("Ece", "2019-01-01"), false, t).unwrap();
+        let bad = vec![ImportItem { dose_id: Some(kpa.id), name: "KPA".into(), label: "Rapel".into(), date: "2020-01-01".into() }];
+        assert!(enabiz::apply(&mut c, other.id, &bad, None, t).is_err());
+        // gelecek tarih reddedilir
+        let fut = vec![ImportItem { dose_id: None, name: "X".into(), label: "1. doz".into(), date: "2027-01-01".into() }];
+        assert!(enabiz::apply(&mut c, ch.id, &fut, None, t).is_err());
     }
 
     #[test]

@@ -180,6 +180,39 @@ const en: HelpPack<TopicId, HintId> = {
       ],
     },
 
+    "enabiz-aktar": {
+      title: "Importing the e-Nabız vaccination card",
+      summary: "Choose the card PDF you downloaded from e-Nabız; given vaccines are saved without typing them one by one.",
+      steps: [
+        "In e-Nabız, open your child's Vaccination Schedule page and download the Electronic Vaccination Card as a PDF.",
+        "In the app, go to **Children** › the child's name › **Vaccines** and tap **Import from e-Nabız vaccination card** at the end of the list. If you have just added the child, the same option is on the **Have the vaccines so far been given?** screen.",
+        "Tap **Choose PDF** and pick the file you downloaded. The file is read only on your phone and is not sent anywhere.",
+        "The preview groups the vaccines: **Will be marked as given**, **Will be added as other vaccines**, **Saved with a different date** and **Already saved**. Untick any row you do not want.",
+        "If the birth date on the card differs from your child's, you see a warning: you may have picked another child's card.",
+        "Tap **Import**. The vaccines are saved with the dates on the card, with the note “Imported from the e-Nabız vaccination card.”",
+      ],
+      scenarios: [
+        {
+          title: "An older child vaccinated on the old schedule",
+          text: [
+            "Emir was born in 2013. The schedule was different then: a five-in-one vaccine, three hepatitis B doses, four pneumococcal doses. His father downloads the card from e-Nabız and gives it to the app.",
+            "In the preview the five-in-one doses are matched to the combined-vaccine rows of today's schedule. The 2nd and 3rd hepatitis B doses have no place in today's schedule, so they appear under **Will be added as other vaccines**. His father accepts everything; Emir's history is complete in seconds.",
+            "On the card the Td vaccine is shown as due with a “!”. The app does not import it: it is already in the schedule and will be reminded when the time comes.",
+          ],
+        },
+        {
+          title: "One date was saved differently",
+          text: [
+            "Zeynep saved her daughter's MMR vaccine with the next day's date. When she imports the card, this row comes under **Saved with a different date**, unticked. She trusts the e-Nabız date and ticks the row to correct the record.",
+          ],
+        },
+      ],
+      tips: [
+        "Importing the same card twice does not duplicate records; what was imported before appears as **Already saved**.",
+        "The app does not verify the document; it only reads the text in the PDF. A photo or screenshot of the card cannot be read; choose the PDF downloaded from e-Nabız.",
+      ],
+    },
+
     "takvim-guncelleme": {
       title: "If the Ministry changes the schedule",
       summary: "An app update adapts existing children; vaccines already given are never touched.",

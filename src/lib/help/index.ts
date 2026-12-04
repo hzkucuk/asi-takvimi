@@ -25,6 +25,7 @@ export const TOPIC_SECTION: Record<TopicId, SectionId> = {
   "asi-kaydet": "asilar",
   telafi: "asilar",
   "ozel-asi": "asilar",
+  "enabiz-aktar": "asilar",
   "takvim-guncelleme": "asilar",
   bildirimler: "hatirlatmalar",
   kisayollar: "hatirlatmalar",

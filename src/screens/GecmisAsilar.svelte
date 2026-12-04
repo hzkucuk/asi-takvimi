@@ -7,6 +7,7 @@
   import { groupDoses, isPending } from "../lib/schedule";
   import { replace } from "../lib/router.svelte";
   import BackButton from "../components/BackButton.svelte";
+  import Icon from "../components/Icon.svelte";
 
   interface Props { childId: number }
   let { childId }: Props = $props();
@@ -54,6 +55,7 @@
   </header>
 
   <div class="list">
+    <a class="enabiz" href="#/cocuk/{childId}/enabiz?ilk"><Icon name="download" size={18} stroke={2.2} />{t("past.enabiz")}</a>
     {#if groups.length === 0}
       <p class="note">{t("past.none")}</p>
     {/if}
@@ -102,5 +104,6 @@
   .t span { font-size: 13px; color: var(--text-2); }
   .note { font-size: 13px; line-height: 1.45; color: var(--text-2); }
   .foot { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; padding-left: calc(24px + env(safe-area-inset-left, 0px)); padding-right: calc(24px + env(safe-area-inset-right, 0px)); }
+  .enabiz { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; border-radius: 14px; border: 1.5px dashed var(--dash); color: var(--primary); text-decoration: none; font-weight: 600; font-size: 15px; padding: 0 12px; text-align: center; }
   .sum { font-size: 14px; color: var(--text-2); text-align: center; }
 </style>

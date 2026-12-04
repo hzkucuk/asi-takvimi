@@ -35,12 +35,13 @@
   import EsitlemeGelen from "./screens/EsitlemeGelen.svelte";
   import TakvimGuncelleme from "./screens/TakvimGuncelleme.svelte";
   import Yardim from "./screens/Yardim.svelte";
+  import ENabizAktar from "./screens/ENabizAktar.svelte";
   import { isTopicId } from "./lib/help";
 
   type Screen =
     | "karsilama" | "gizlilik" | "cocukEkle" | "cocukDuzenle" | "gecmis" | "izin" | "bugun" | "cocuklar"
     | "cocukDetay" | "cocukOzel" | "ozel" | "rehber" | "asi" | "ayarlar" | "bildirimAyar" | "yedek" | "uyari"
-    | "doktorlar" | "doktorEkle" | "doktorDuzenle" | "rapor" | "aile" | "aileDavet" | "aileKatil" | "esitleme" | "takvimGuncelleme" | "yardim";
+    | "doktorlar" | "doktorEkle" | "doktorDuzenle" | "rapor" | "aile" | "aileDavet" | "aileKatil" | "esitleme" | "takvimGuncelleme" | "yardim" | "enabiz";
 
   const seg = $derived(router.route.segs);
   const query = $derived(router.route.query);
@@ -62,6 +63,7 @@
       if (seg.length === 3 && c === "duzenle") return "cocukDuzenle";
       if (seg.length === 3 && c === "ozel") return "cocukOzel";
       if (seg.length === 3 && c === "rapor") return "rapor";
+      if (seg.length === 3 && c === "enabiz") return "enabiz";
     }
     if (a === "esitleme" && seg.length === 1) return "esitleme";
     if (a === "takvim-guncellemesi" && seg.length === 1) return "takvimGuncelleme";
@@ -99,7 +101,7 @@
     // Çocuğu olan kullanıcı karşılama ekranlarına dönmez (Gizlilik, Ayarlar'dan ?bilgi ile açılır).
     if (hasChildren && (screen === "karsilama" || (screen === "gizlilik" && !query.has("bilgi")))) return replace("/bugun");
     // Var olmayan çocuğa işaret eden rotalar.
-    if ((screen === "cocukDetay" || screen === "cocukDuzenle" || screen === "cocukOzel" || screen === "rapor" || screen === "gecmis" || screen === "izin") && !childById(id)) {
+    if ((screen === "cocukDetay" || screen === "cocukDuzenle" || screen === "cocukOzel" || screen === "rapor" || screen === "enabiz" || screen === "gecmis" || screen === "izin") && !childById(id)) {
       return replace("/bugun");
     }
     // Gelen eşitleme dosyası yoksa (uygulandı/silindi ya da elle yazılmış adres) önizleme ekranı açılmaz.
@@ -204,6 +206,7 @@
   {:else if screen === "cocukEkle"}<CocukEkle />
   {:else if screen === "cocukDuzenle" && id !== null}<CocukEkle editId={id} />
   {:else if screen === "gecmis" && id !== null}<GecmisAsilar childId={id} />
+  {:else if screen === "enabiz" && id !== null}<ENabizAktar childId={id} onboarding={query.has("ilk")} />
   {:else if screen === "izin" && id !== null}<BildirimIzni childId={id} />
   {:else if screen === "bugun"}<Bugun />
   {:else if screen === "cocuklar"}<Cocuklar />

@@ -180,6 +180,39 @@ const tr = {
       ],
     },
 
+    "enabiz-aktar": {
+      title: "e-Nabız aşı kartından aktarma",
+      summary: "e-Nabız'dan indirdiğiniz aşı kartı PDF'ini seçin; yapılmış aşılar tek tek yazmadan kaydedilir.",
+      steps: [
+        "e-Nabız'da çocuğunuzun Aşı Takvimi sayfasını açın ve Elektronik Aşı Kartı'nı PDF olarak indirin.",
+        "Uygulamada **Çocuklar** › çocuğun adı › **Aşılar** listesinin sonundaki **e-Nabız aşı kartından aktar**'a dokunun. Çocuğu yeni eklediyseniz aynı seçenek **Bugüne kadarki aşılar yapıldı mı?** ekranında da var.",
+        "**PDF seç**'e dokunup indirdiğiniz dosyayı seçin. Dosya yalnızca telefonunuzda okunur, hiçbir yere gönderilmez.",
+        "Önizlemede aşılar gruplanır: **Yapıldı olarak işaretlenecek**, **Özel aşı olarak eklenecek**, **Başka bir tarihle kayıtlı** ve **Zaten kayıtlı**. İstemediğiniz satırın işaretini kaldırın.",
+        "Karttaki doğum tarihi çocuğunuzunkiyle aynı değilse uyarı çıkar: başka bir çocuğun kartını seçmiş olabilirsiniz.",
+        "**Aktar**'a dokunun. Aşılar karttaki tarihlerle kaydedilir, notlarına “e-Nabız aşı kartından aktarıldı.” yazılır.",
+      ],
+      scenarios: [
+        {
+          title: "Eski takvimle aşılanmış büyük çocuk",
+          text: [
+            "Emir 2013 doğumlu. O yıllarda takvim farklıydı: beşli karma aşı, üç doz Hepatit B, dört doz zatürre aşısı. Babası e-Nabız'dan kartı indirip uygulamaya veriyor.",
+            "Önizlemede beşli karma dozları bugünkü takvimdeki karma aşı satırlarına eşleniyor. 2. ve 3. Hepatit B dozunun bugünkü takvimde karşılığı olmadığı için **Özel aşı olarak eklenecek** başlığında görünüyor. Babası hepsini onaylıyor; Emir'in geçmişi saniyeler içinde tamamlanıyor.",
+            "Kartta Td aşısı “!” işaretiyle bekliyor görünüyor. Uygulama onu aktarmıyor, çünkü takvimde zaten var ve zamanı gelince hatırlatacak.",
+          ],
+        },
+        {
+          title: "Bir tarih farklı kaydedilmiş",
+          text: [
+            "Zeynep, kızının KKK aşısını aşı günü uygulamaya bir gün sonrasının tarihiyle kaydetmiş. Kartı aktarırken bu satır **Başka bir tarihle kayıtlı** başlığında, işaretsiz olarak geliyor. Zeynep e-Nabız'daki tarihin doğru olduğunu düşünüyor ve satırı işaretleyerek kaydı düzeltiyor.",
+          ],
+        },
+      ],
+      tips: [
+        "Aynı kartı ikinci kez aktarmak kayıtları çoğaltmaz; daha önce aktarılanlar **Zaten kayıtlı** görünür.",
+        "Uygulama belgeyi doğrulamaz, yalnızca PDF'teki yazıyı okur. Kartın fotoğrafı ya da ekran görüntüsü okunmaz; e-Nabız'dan indirilen PDF'i seçin.",
+      ],
+    },
+
     "takvim-guncelleme": {
       title: "Bakanlık takvimi değişirse",
       summary: "Takvim değiştiğinde uygulama güncellemesi mevcut çocukları uyarlar; yapılmış dozlara hiç dokunmaz.",

@@ -155,6 +155,10 @@
       <Icon name="plus" size={18} stroke={2.2} />
       {t("detail.addCustom")}
     </a>
+    <a class="custom" href="#/cocuk/{childId}/enabiz">
+      <Icon name="download" size={18} stroke={2.2} />
+      {t("enabiz.link")}
+    </a>
   </div>
   {/if}
 </main>
