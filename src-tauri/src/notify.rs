@@ -436,6 +436,7 @@ pub fn apply<R: tauri::Runtime>(
     planned: &[PlannedNotification],
 ) -> AppResult<RescheduleReport> {
     use crate::error::AppError;
+    use tauri::Manager;
     use tauri_plugin_notification::{NotificationExt, PermissionState, Schedule};
 
     let n = app.notification();
@@ -443,7 +444,18 @@ pub fn apply<R: tauri::Runtime>(
     if !granted {
         return Ok(RescheduleReport { supported: true, permission_granted: false, scheduled: 0 });
     }
-    n.cancel_all().map_err(AppError::internal)?;
+    // `cancel_all()` kullanılmaz: eklenti (2.8.1) iOS'a argüman olarak null gönderiyor, Swift tarafı
+    // çözemeyip hata veriyor ve hiçbir hatırlatma kurulmuyordu. `pending()` da iOS yanıtını
+    // çözemiyor ("missing field schedule"). Bu yüzden kurulan kimlikler bir dosyada tutulur ve
+    // sonraki yenilemede kimlikleriyle silinir; okunabilirse bekleyenler de eklenir.
+    let ids_file = app.path().app_data_dir().ok().map(|d| d.join(SCHEDULED_IDS_FILE));
+    let mut old: HashSet<i32> = ids_file.as_deref().map(read_ids).unwrap_or_default();
+    if let Ok(list) = n.pending() {
+        old.extend(list.iter().map(|p| p.id()));
+    }
+    if !old.is_empty() {
+        n.cancel(old.into_iter().collect()).map_err(AppError::internal)?;
+    }
     let mut scheduled = 0;
     for p in planned {
         let Ok(date) = time::OffsetDateTime::from_unix_timestamp(p.at.timestamp()) else { continue };
@@ -459,7 +471,27 @@ pub fn apply<R: tauri::Runtime>(
             Err(e) => eprintln!("[asi-takvimi] bildirim kurulamadı: {e}"),
         }
     }
+    if let Some(f) = ids_file.as_deref() {
+        let ids: Vec<i32> = planned.iter().map(|p| p.id).collect();
+        if let Err(e) = write_ids(f, &ids) {
+            eprintln!("[asi-takvimi] bildirim kimlikleri yazılamadı: {e}");
+        }
+    }
     Ok(RescheduleReport { supported: true, permission_granted: true, scheduled })
+}
+
+/// Kurulan bildirim kimlikleri (uygulama veri klasöründe). `cancel_all` yerine bunlar silinir.
+#[cfg(mobile)]
+const SCHEDULED_IDS_FILE: &str = "scheduled_notifications.json";
+
+#[cfg(mobile)]
+fn read_ids(path: &std::path::Path) -> HashSet<i32> {
+    std::fs::read(path).ok().and_then(|b| serde_json::from_slice::<Vec<i32>>(&b).ok()).unwrap_or_default().into_iter().collect()
+}
+
+#[cfg(mobile)]
+fn write_ids(path: &std::path::Path, ids: &[i32]) -> std::io::Result<()> {
+    std::fs::write(path, serde_json::to_vec(ids).unwrap_or_default())
 }
 
 #[cfg(not(mobile))]
