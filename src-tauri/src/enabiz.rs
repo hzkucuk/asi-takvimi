@@ -384,6 +384,44 @@ mod tests {
 
     /// Gerçek bir kartla deneme (dosya depoda yok, kişisel veri): `ENABIZ_PDF=/yol/kart.pdf cargo test enabiz`.
     #[test]
+    fn preview_apply_and_reimport_end_to_end() {
+        let mut conn = crate::db::open_memory();
+        let today = d("2026-12-04");
+        let child = crate::store::add_child(
+            &mut conn,
+            &crate::store::ChildInput { name: "Örnek".into(), birth_date: "2012-11-28".into(), gender: Some("e".into()), color: 0, photo_path: None },
+            false,
+            today,
+        )
+        .unwrap();
+        let card = parse_text(SAMPLE);
+        let doses = crate::store::list_doses(&conn, child.id).unwrap();
+        let p = preview(&card, d("2012-11-28"), &doses, today).unwrap();
+        assert!(p.birth_matches);
+        assert_eq!(p.pending.len(), 1, "Td rapeli bekliyor");
+        assert!(p.items.iter().all(|i| i.action == "mark" || i.action == "custom"), "{:?}", p.items);
+        // Yuvası olmayanlar (Hep-B 2-3, KPA 3) özel doz olur.
+        let custom: Vec<_> = p.items.iter().filter(|i| i.action == "custom").map(|i| (i.name.as_str(), i.label.as_str())).collect();
+        assert_eq!(custom, vec![("Hep-B", "2. doz"), ("Hep-B", "3. doz"), ("KPA", "3. doz")]);
+
+        let items: Vec<ImportItem> = p
+            .items
+            .iter()
+            .map(|i| ImportItem { dose_id: i.dose_id, name: i.name.clone(), label: i.label.clone(), date: i.date.clone() })
+            .collect();
+        let n = apply(&mut conn, child.id, &items, Some("e-Nabız"), today).unwrap();
+        assert_eq!(n, items.len());
+
+        // İkinci aktarma: hepsi aynı tarihle kayıtlı, yeni özel doz eklenmez.
+        let doses = crate::store::list_doses(&conn, child.id).unwrap();
+        let again = preview(&card, d("2012-11-28"), &doses, today).unwrap();
+        assert!(again.items.iter().all(|i| i.action == "same"), "{:?}", again.items);
+        assert_eq!(doses.iter().filter(|x| x.is_custom).count(), 3);
+        let kkk2 = doses.iter().find(|x| x.vaccine_code == "KKK" && x.dose_label == "2. doz").unwrap();
+        assert_eq!((kkk2.status.as_str(), kkk2.done_date.as_deref()), ("done", Some("2020-01-20")));
+    }
+
+    #[test]
     fn real_pdf_from_env() {
         let Ok(path) = std::env::var("ENABIZ_PDF") else { return };
         let card = parse_text(&pdf_text(&std::fs::read(path).unwrap()).unwrap());
