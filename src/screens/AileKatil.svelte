@@ -25,14 +25,16 @@
   const back = firstRun ? "/karsilama" : "/ayarlar/aile";
   const after = firstRun ? "/bugun" : "/ayarlar/aile";
 
-  onMount(() => {
-    // Derin bağlantıdan gelen kod yalnızca forma yazılır; katılmak için kullanıcı iki kez onaylar.
-    if (family.joinCode) {
+  // Derin bağlantıdan gelen kod yalnızca forma yazılır; katılmak için kullanıcı iki kez onaylar.
+  // Ekran açıkken gelen bağlantı da (QR okutuldu) forma düşsün diye etki olarak izlenir.
+  $effect(() => {
+    if (family.joinCode && step === "form") {
       code = family.joinCode;
       family.joinCode = "";
     }
-    void refreshFamily();
   });
+
+  onMount(() => void refreshFamily());
 
   async function check() {
     if (busy) return;

@@ -129,7 +129,9 @@
     // Bilinmeyen yardım konusu: konu listesine.
     if (screen === "yardim" && seg.length === 2 && !isTopicId(seg[1])) return replace("/yardim");
     // Çocuğu olan kullanıcı karşılama ekranlarına dönmez (Gizlilik, Ayarlar'dan ?bilgi ile açılır).
-    if (hasChildren && (screen === "karsilama" || (screen === "gizlilik" && !query.has("bilgi")))) return replace("/bugun");
+    // Çocuğu olmadan kurulumu bitiren (karşılamadan aileye katılan) de geri tuşuyla karşılamaya düşmez.
+    if ((hasChildren || app.onboardingDone) && screen === "karsilama") return replace("/bugun");
+    if (hasChildren && screen === "gizlilik" && !query.has("bilgi")) return replace("/bugun");
     // Var olmayan çocuğa işaret eden rotalar.
     if ((screen === "cocukDetay" || screen === "cocukDuzenle" || screen === "cocukOzel" || screen === "rapor" || screen === "enabiz" || screen === "gecmis" || screen === "izin") && !childById(id)) {
       return replace("/bugun");
@@ -158,7 +160,10 @@
       const r = voiceRoute(target);
       // Aile bağlantısı: kod yalnızca katılma formuna konur; kullanıcı onaylamadan ASLA katılınmaz.
       if (r.familyCode) family.joinCode = r.familyCode;
-      navigate(r.to);
+      // Katılma ekranı zaten açıksa (ör. karşılamadan gelinip QR okutuldu) geçmişe yeni kayıt eklenmez;
+      // yoksa katıldıktan sonra geri tuşu yeniden katılma formunu açardı.
+      if (router.route.path === r.to) { const q = router.route.query.toString(); replace(q ? `${r.to}?${q}` : r.to); }
+      else navigate(r.to);
       if (r.toast) showToast(r.toast);
     } catch {
       // Sesli bağlantı hatası uygulamayı bozmaz.
