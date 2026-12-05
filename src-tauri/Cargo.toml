@@ -1,6 +1,6 @@
 [package]
 name = "asi-takvimi"
-version = "2.1.0"
+version = "2.1.1"
 description = "Cocuklar icin yerel, cevrimdisi asi takip uygulamasi"
 authors = ["Zafer Software"]
 edition = "2021"
