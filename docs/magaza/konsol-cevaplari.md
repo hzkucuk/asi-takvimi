@@ -306,7 +306,7 @@ Ekran görüntüleri çocuğa hitap eden öğeler içermemeli (1.5) ve Bakanlık
 ## 5. Sahibinin karar vereceği / açık sorular
 
 1. "Zafer Software" Play hesabı 13 Kasım 2023'ten önce mi sonra mı açıldı? (12 test kullanıcısı / 14 gün)
-2. Sağlık beyanı (Medical kategorisi) bireysel hesapla kabul edilir mi? Gerekirse kuruluş hesabı + D-U-N-S?
+2. Sağlık beyanı (Medical kategorisi) bireysel hesapla kabul edilir mi? Gerekirse kuruluş hesabı + D-U-N-S? **Yanıtlandı (8 Aralık 2026):** bireysel hesap yetiyor; 2.1 sağlık beyanıyla onaylandı, 2.1.1 yayında.
 3. İhracat: `true` (önerilen) mi `false` mı? Fransa'da dağıtım var mı (beyan mı, çıkarmak mı)?
 4. iPad ekran görüntüsü üretmek mi yoksa iPad desteğini kapatmak mı?
 5. Apple yaş anketinde "tıbbi bilgi" için "Seyrek (13+)" mi "Yok (9+)" mı?
@@ -323,8 +323,8 @@ Ekran görüntüleri çocuğa hitap eden öğeler içermemeli (1.5) ve Bakanlık
 - **Arapça ad:** "Aşı Takvimi".
 - **Fransa:** Dağıtılmayacak. App Store'da ülke listesinden Fransa çıkarılır; Fransa şifreleme beyanı gerekmez.
 - **Play kapalı test:** Gerekmez. Hesap 13 Kasım 2023'ten önce açıldı ve bu, var olan uygulamanın güncellemesi.
-- **Kurumsal hesap / D-U-N-S:** Yok. Var olan uygulama bireysel hesapla güncellenecek; durum Play desteğine sorulacak.
+- **Kurumsal hesap / D-U-N-S:** Yok. Var olan uygulama bireysel hesapla güncellendi; 2.1 sağlık beyanıyla onaylandı, 2.1.1 8 Aralık 2026'da yayına çıktı. Play desteğine soru gönderilmesine gerek kalmadı.
 
-### Play desteğine gönderilecek soru (taslak)
+### Play desteğine gönderilecek soru (taslak, gönderilmedi: gerek kalmadı, 8 Aralık 2026)
 
 > Merhaba. "Aşı Takvimi" (com.zafersoftware.asitakvimi) uygulamam bireysel geliştirici hesabımda yıllardır yayında. 2.1 sürümüyle güncelliyorum. Uygulama, ebeveynlerin çocuklarının aşı tarihlerini Sağlık Bakanlığı takvimine göre telefonda takip ettiği ücretsiz, reklamsız ve çevrimdışı bir hatırlatma aracı. Tıbbi cihaz değil, teşhis ya da tedavi sunmuyor, veri toplamıyor ve resmî bir kurumla bağlantısı yok. Sağlık uygulamaları beyanında "Medical > Disease Prevention and Public Health" kategorisini seçeceğim. Bu güncelleme için kuruluş hesabı ya da D-U-N-S numarası gerekiyor mu, yoksa bireysel hesabımla yayınlamaya devam edebilir miyim? Teşekkürler.
