@@ -209,24 +209,27 @@ Aşı Takvimi is a free child vaccination reminder and record-keeping app for pa
 
 NO LOGIN: there is no account, server, ads, analytics, tracking or in-app purchase. Nothing needs to be signed in. The app does not use the network (no remote content); all data stays on the device.
 
-HOW TO SEE THE FEATURES WITH SAMPLE DATA:
-1. Open the app and tap "Add child" (Çocuk ekle). Enter any name and a birth date, for example 6 months ago. The schedule, upcoming and overdue doses and reminders appear automatically.
-2. Open a dose and mark it as given to see the record, the vaccine card photo option (document scanner via VisionKit; the camera permission is only used for this) and the post-vaccination note screen (fixed safety message: contact a doctor for high fever).
-3. Growth: add a weight/height entry to see the WHO growth chart. Reports: create a PDF vaccine card.
-4. Language can be switched to English in Settings.
+HOW TO SEE THE FEATURES WITH SAMPLE DATA (English menu names; language: Settings > App language):
+1. On first launch tap "Let's start", then "Got it, continue" on the privacy screen. The "Add child" form opens. Enter any name, choose Girl or Boy and a birth date, for example 6 months ago.
+2. The next screen, "Have the vaccines so far been given?", counts past doses as given. Untick one or two to see overdue doses. The schedule, upcoming and overdue doses and reminders then appear on Today and on the child's page.
+3. Tap a dose and save it as given. After saving you can "Add an after-vaccine note" (fixed safety message: contact a doctor or call 112 for high fever) and "Add a label photo".
+4. On the child's page, tabs: "Growth" > "Add measurement" shows the WHO growth chart; "After vaccine" lists the notes; "Vaccine card" > "Scan" opens the document scanner (VisionKit; the camera permission is only used for this).
+5. "Report and share" on the child's page > "Vaccine card (PDF)" creates a PDF vaccine card.
 
-FAMILY SYNC (optional, no server): Settings > Family sync. Device A creates a family and shows a 24-character family code. Device B enters the code, then device A exports an encrypted sync file (XChaCha20-Poly1305, key derived from the family code) and shares it through the system share sheet (AirDrop, Messages, WhatsApp, Files). Device B imports that file and the records are merged. The app itself performs no networking; the user moves the file. To test on a single device, export the file to Files and import it again, or skip this optional feature.
+IMPORT FROM e-NABIZ (optional): on a child's page, "Import from e-Nabız vaccination card" lets the parent pick the Electronic Vaccine Card PDF they downloaded from Türkiye's e-Nabız health portal. The PDF is read on the device only; a preview is shown and only the rows the parent approves are saved. A PDF with no vaccine records shows a message asking for the e-Nabız card. This feature can be skipped during review.
 
-ENCRYPTED BACKUP: Settings > Backup creates a password-protected file (Argon2id + XChaCha20-Poly1305, standard algorithms from open-source Rust libraries). Source code: https://github.com/hzkucuk/asi-takvimi
+FAMILY SYNC (optional, no server): Settings > Family sync. Device A taps "Create a family" and shows a 24-character family code (also as a QR code). Device B taps "Join a family" and enters the code. Each device then uses "Send changes" to share an encrypted sync file (XChaCha20-Poly1305, key derived from the family code) through the system share sheet (AirDrop, Messages, WhatsApp, Files); the other device opens the file and the records are merged. It needs two devices (opening your own file only reports that nothing is new) and can be skipped.
 
-ALARMKIT (iOS 26+): the app uses AlarmKit only for an optional "alarm on vaccination day" reminder that the user turns on in notification settings. The system asks for permission (NSAlarmKitUsageDescription). Alarms are created locally only for vaccination dates entered by the user; the feature is off by default. On earlier iOS versions the app uses standard local notifications.
+ENCRYPTED BACKUP: Settings > Back up and restore creates a password-protected file (Argon2id + XChaCha20-Poly1305, standard algorithms from open-source Rust libraries). Source code: https://github.com/hzkucuk/asi-takvimi
 
-OTHER: Calendar events are added only through the system event editor (write-only access, user-initiated). The home screen widget shows upcoming/overdue vaccines and can hide child names. Export compliance: only standard algorithms for user-initiated backup/sync files.
+ALARMKIT (iOS 26+): the app uses AlarmKit only for an optional "Vaccine day alarm" that the user turns on under Settings > Notifications. The system asks for permission (NSAlarmKitUsageDescription). Alarms are created locally only for vaccination dates entered by the user; the feature is off by default. On earlier iOS versions the app uses standard local notifications.
+
+OTHER: Calendar events are added only through the system event editor (write-only access, user-initiated). The home screen widget shows upcoming/overdue vaccines; when Settings > "Hide content in notifications" is on, it hides child names. Export compliance: only standard algorithms that protect the user's own backup/sync files; the app's primary function is not information security.
 
 MEDICAL (Guideline 1.4.1): the app makes no measurement or accuracy claims, does not diagnose or treat, and reminds users to consult a doctor. Official records remain in e-Nabız and with the family doctor.
 ```
 
-**Doğrulayın:** nottaki menü adlarını (Ayarlar > Aile eşitlemesi, Yedek, AlarmKit "varsayılan kapalı" iddiası ve örnek-veri adımları) uygulamadan **kendiniz** kontrol edin; ben ekran akışını çalıştırmadım. Yanlış söylersek 2.1 (tamlık) ve 2.3.1 (doğru bilgi) riski doğar. Uygulama içinde "örnek veri yükle" yoksa 1. adımı olduğu gibi bırakın.
+**Doğrulandı (2026-12-08):** menü adları ve akış koddan (src/lib/locales/en.ts, ekranlar) kontrol edildi. App Store Connect'teki eski nottan farklar: ilk açılışta "Add child" yok (Let's start > Got it, continue); geçmiş dozlar varsayılan yapıldı sayıldığı için gecikmiş doz ancak işaret kaldırılınca görünür; tarayıcı (VisionKit) doz ekranında değil, çocuk sayfası "Vaccine card" sekmesinde; menü "Backup" değil "Back up and restore"; alarm Settings > Notifications altında; tek cihazda eşitleme denenemez. Karakter: 3828/4000.
 
 ### 2.6 Yönerge 1.4.1 ve 5.1.1 riskleri
 
