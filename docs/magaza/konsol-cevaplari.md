@@ -290,7 +290,7 @@ Kaynak: [App Review Guidelines](https://developer.apple.com/app-store/review/gui
 | **iPad ekran görüntüsü** | **Gerekli.** Uygulama iPad'i destekliyor: derlenmiş Info.plist `UIDeviceFamily = [1, 2]` ve iPad yönelimleri var (`project.yml`'deki `TARGETED_DEVICE_FAMILY: "1,2"` widget hedefinde; ana hedef varsayılanı Xcode'da 1,2). 13" iPad: **2064×2752** ya da 2048×2732 (en az 1 adet) | Yok | **Eksik**. Kaçınmak isterseniz iPad desteğini kapatmak kod değişikliğidir (burada yapılmadı) |
 | App Store simgesi 1024×1024 | Alfa kanalı olmamalı | `app-icon.png` 1024×1024, **alfa yok**, 450 KB | Tamam |
 | Play uygulama simgesi 512×512 | 32 bit PNG, alfalı olabilir, ≤1024 KB | `src-tauri/icons/icon.png` 512×512, alfalı, 124 KB | Tamam |
-| **Play feature graphic 1024×500** | JPEG ya da 24 bit PNG, alfa yok | Yok | **Eksik** |
+| **Play feature graphic 1024×500** | JPEG ya da 24 bit PNG, alfa yok | tr, en-US, ar için ayrı görsel (8 Ara 2026 incelemeye gönderildi) | **Tamam** |
 | Play tablet ekran görüntüleri | İsteğe bağlı (en az 4 önerilir); kenar 1080-7680 | Yok | İsteğe bağlı |
 
 Kaynaklar: [Play preview assets](https://support.google.com/googleplay/android-developer/answer/9866151), [ASC screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications).
