@@ -229,7 +229,7 @@ OTHER: Calendar events are added only through the system event editor (write-onl
 MEDICAL (Guideline 1.4.1): the app makes no measurement or accuracy claims, does not diagnose or treat, and reminds users to consult a doctor. Official records remain in e-Nabız and with the family doctor.
 ```
 
-**Doğrulandı (2026-12-08):** menü adları ve akış koddan (src/lib/locales/en.ts, ekranlar) kontrol edildi. App Store Connect'teki eski nottan farklar: ilk açılışta "Add child" yok (Let's start > Got it, continue); geçmiş dozlar varsayılan yapıldı sayıldığı için gecikmiş doz ancak işaret kaldırılınca görünür; tarayıcı (VisionKit) doz ekranında değil, çocuk sayfası "Vaccine card" sekmesinde; menü "Backup" değil "Back up and restore"; alarm Settings > Notifications altında; tek cihazda eşitleme denenemez. Karakter: 3828/4000.
+**Doğrulandı (2026-12-08):** menü adları ve akış koddan (src/lib/locales/en.ts, ekranlar) kontrol edildi ve 8 Aralık'ta App Store Connect'e girildi (2.1.1, Waiting for Review). Eski nottan farklar: ilk açılışta "Add child" yok (Let's start > Got it, continue); geçmiş dozlar varsayılan yapıldı sayıldığı için gecikmiş doz ancak işaret kaldırılınca görünür; tarayıcı (VisionKit) doz ekranında değil, çocuk sayfası "Vaccine card" sekmesinde; menü "Backup" değil "Back up and restore"; alarm Settings > Notifications altında; tek cihazda eşitleme denenemez. Karakter: 3828/4000.
 
 ### 2.6 Yönerge 1.4.1 ve 5.1.1 riskleri
 
