@@ -105,6 +105,15 @@
       await refresh();
       await refreshContacts();
       if (b.route) replace(b.route);
+      // Ekran görüntüsü için sayfanın sonunu göster (ör. ASI_ROUTE=/ayarlar?kaydir=son).
+      if (b.route?.includes("kaydir=son")) {
+        setTimeout(() => {
+          for (const el of document.querySelectorAll<HTMLElement>("main, main *")) {
+            if (el.scrollHeight > el.clientHeight + 4) el.scrollTop = el.scrollHeight;
+          }
+          window.scrollTo(0, document.documentElement.scrollHeight);
+        }, 800);
+      }
     }).catch(() => {});
   });
 
@@ -207,6 +216,17 @@
       // dosya açma hatası uygulamayı bozmaz
     }
   }
+
+  // Açılış ekranı (index.html #splash): ilk ekran ya da yükleme hatası hazır olunca solarak kalkar.
+  $effect(() => {
+    if (!app.ready && !app.loadError) return;
+    const splash = document.getElementById("splash");
+    if (!splash) return;
+    requestAnimationFrame(() => {
+      splash.classList.add("out");
+      setTimeout(() => splash.remove(), 300);
+    });
+  });
 
   onMount(() => {
     void init();

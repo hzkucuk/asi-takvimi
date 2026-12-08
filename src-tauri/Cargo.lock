@@ -91,7 +91,7 @@ dependencies = [
 
 [[package]]
 name = "asi-takvimi"
-version = "2.1.1"
+version = "2.1.2"
 dependencies = [
  "argon2",
  "base64 0.22.1",
