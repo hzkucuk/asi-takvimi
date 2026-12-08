@@ -6,6 +6,7 @@
   import { isOverdue, isPending } from "../lib/schedule";
   import { intParam, router, withQuery } from "../lib/router.svelte";
   import BackButton from "../components/BackButton.svelte";
+  import SourceLinks from "../components/SourceLinks.svelte";
   import Icon from "../components/Icon.svelte";
 
   interface Props { kod: string }
@@ -88,6 +89,7 @@
       </section>
 
       <p class="src">{t("vaccine.source", { source: sourceSummary(app.catalog) })}</p>
+      <SourceLinks links={["schedule", "card"]} />
     {/if}
   </div>
 

@@ -216,17 +216,19 @@ HOW TO SEE THE FEATURES WITH SAMPLE DATA (English menu names; language: Settings
 4. On the child's page, tabs: "Growth" > "Add measurement" shows the WHO growth chart; "After vaccine" lists the notes; "Vaccine card" > "Scan" opens the document scanner (VisionKit; the camera permission is only used for this).
 5. "Report and share" on the child's page > "Vaccine card (PDF)" creates a PDF vaccine card.
 
-IMPORT FROM e-NABIZ (optional): on a child's page, "Import from e-Nabız vaccination card" lets the parent pick the Electronic Vaccine Card PDF they downloaded from Türkiye's e-Nabız health portal. The PDF is read on the device only; a preview is shown and only the rows the parent approves are saved. A PDF with no vaccine records shows a message asking for the e-Nabız card. This feature can be skipped during review.
+IMPORT FROM e-NABIZ (optional): on a child's page, "Import from e-Nabız vaccination card" lets the parent pick the Electronic Vaccine Card PDF they downloaded from Türkiye's e-Nabız health portal. The PDF is read on the device only; a preview is shown and only the rows the parent approves are saved. This feature can be skipped during review.
 
-FAMILY SYNC (optional, no server): Settings > Family sync. Device A taps "Create a family" and shows a 24-character family code (also as a QR code). Device B taps "Join a family" and enters the code. Each device then uses "Send changes" to share an encrypted sync file (XChaCha20-Poly1305, key derived from the family code) through the system share sheet (AirDrop, Messages, WhatsApp, Files); the other device opens the file and the records are merged. It needs two devices (opening your own file only reports that nothing is new) and can be skipped.
+FAMILY SYNC (optional, no server): Settings > Family sync. Device A taps "Create a family" and shows a 24-character family code (also as a QR code). Device B taps "Join a family" and enters the code. Each device then uses "Send changes" to share an encrypted sync file (XChaCha20-Poly1305, key derived from the family code) through the system share sheet (AirDrop, Messages, WhatsApp, Files); the other device opens the file and the records are merged. It needs two devices and can be skipped.
 
 ENCRYPTED BACKUP: Settings > Back up and restore creates a password-protected file (Argon2id + XChaCha20-Poly1305, standard algorithms from open-source Rust libraries). Source code: https://github.com/hzkucuk/asi-takvimi
 
 ALARMKIT (iOS 26+): the app uses AlarmKit only for an optional "Vaccine day alarm" that the user turns on under Settings > Notifications. The system asks for permission (NSAlarmKitUsageDescription). Alarms are created locally only for vaccination dates entered by the user; the feature is off by default. On earlier iOS versions the app uses standard local notifications.
 
-OTHER: Calendar events are added only through the system event editor (write-only access, user-initiated). The home screen widget shows upcoming/overdue vaccines; when Settings > "Hide content in notifications" is on, it hides child names. Export compliance: only standard algorithms that protect the user's own backup/sync files; the app's primary function is not information security.
+OTHER: Calendar events are added only through the system event editor (write-only access, user-initiated). The home screen widget shows upcoming/overdue vaccines; when Settings > "Hide content in notifications" is on, it hides child names.
 
-MEDICAL (Guideline 1.4.1): the app makes no measurement or accuracy claims, does not diagnose or treat, and reminds users to consult a doctor. Official records remain in e-Nabız and with the family doctor.
+SOURCES (Guideline 1.4.1): Settings > Sources links to the official sources (Ministry of Health schedule and 2026 vaccine card, WHO Child Growth Standards). The same links appear on every vaccine page, in the Guide, in the health notice and under the growth chart.
+
+NO DOSAGE CALCULATION (Guideline 1.4.2): "dose" means one shot of a vaccine in the national schedule, shown on the date the schedule sets. The app calculates no medicine or dosage amount, does not diagnose or treat, and tells parents to follow their family doctor.
 ```
 
 **Doğrulandı (2026-12-08):** menü adları ve akış koddan (src/lib/locales/en.ts, ekranlar) kontrol edildi ve 8 Aralık'ta App Store Connect'e girildi (2.1.1, Waiting for Review). Eski nottan farklar: ilk açılışta "Add child" yok (Let's start > Got it, continue); geçmiş dozlar varsayılan yapıldı sayıldığı için gecikmiş doz ancak işaret kaldırılınca görünür; tarayıcı (VisionKit) doz ekranında değil, çocuk sayfası "Vaccine card" sekmesinde; menü "Backup" değil "Back up and restore"; alarm Settings > Notifications altında; tek cihazda eşitleme denenemez. Karakter: 3828/4000.

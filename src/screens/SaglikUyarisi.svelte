@@ -1,5 +1,6 @@
 <script lang="ts">
   import BackButton from "../components/BackButton.svelte";
+  import SourceLinks from "../components/SourceLinks.svelte";
   import Icon from "../components/Icon.svelte";
   import { app } from "../lib/state.svelte";
   import { sourceSummary } from "../lib/catalog-i18n";
@@ -23,6 +24,7 @@
       <p>{t("warning.p3")}</p>
       {#if app.catalog}
         <p class="src">{t("warning.source", { source: sourceSummary(app.catalog) })}</p>
+        <SourceLinks links={["schedule", "card"]} />
         <p class="src url" dir="ltr">{app.catalog.kaynak_url}</p>
       {/if}
     </section>

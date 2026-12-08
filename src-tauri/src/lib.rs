@@ -125,6 +125,7 @@ pub fn run() {
             commands::build_report,
             commands::share_report,
             commands::contact_action,
+            commands::open_source,
             voice::take_voice_link,
         ])
         .run(tauri::generate_context!())

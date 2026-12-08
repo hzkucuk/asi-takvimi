@@ -131,6 +131,8 @@ export interface ContactInput { name: string; role: ContactRole; phone: string |
 export interface ReportOptions { include_planned: boolean; include_details: boolean }
 export type ShareChannel = "system" | "whatsapp" | "email" | "sms";
 export type ContactAction = "call" | "whatsapp" | "email";
+/** Tıbbi bilginin resmî kaynakları; adresler Rust tarafında sabit (share.rs SourceLink). */
+export type SourceLink = "schedule" | "card" | "updates" | "adult" | "who_growth";
 
 // ---------- Büyüme (WHO persentil), tepki günlüğü, fotoğraflar ----------
 
@@ -244,6 +246,7 @@ export const api = {
     invoke<void>("share_report", { childId, options, channel, contactId }),
   contactAction: (contactId: number, action: ContactAction) =>
     invoke<void>("contact_action", { contactId, action }),
+  openSource: (link: SourceLink) => invoke<void>("open_source", { link }),
   listGrowth: (childId: number) => invoke<Growth[]>("list_growth", { childId }),
   addGrowth: (childId: number, input: GrowthInput) => invoke<Growth>("add_growth", { childId, input }),
   updateGrowth: (id: number, input: GrowthInput) => invoke<Growth>("update_growth", { id, input }),

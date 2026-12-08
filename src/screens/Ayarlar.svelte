@@ -11,6 +11,7 @@
   import { applyTheme, isTheme, type ThemeSetting } from "../lib/theme";
   import { showToast } from "../lib/toast.svelte";
   import BottomNav from "../components/BottomNav.svelte";
+  import SourceLinks from "../components/SourceLinks.svelte";
   import FamilyBanner from "../components/FamilyBanner.svelte";
   import Hint from "../components/Hint.svelte";
   import Icon from "../components/Icon.svelte";
@@ -155,6 +156,14 @@
       </div>
     </section>
 
+    <section aria-labelledby="s5">
+      <h2 id="s5">{t("settings.sources")}</h2>
+      <p class="note">{t("settings.sourcesNote")}</p>
+      <div class="card list">
+        <SourceLinks rows links={["schedule", "card", "updates", "adult", "who_growth"]} />
+      </div>
+    </section>
+
     <Hint id="hint.voice" />
   </div>
   <BottomNav active="ayarlar" />
@@ -176,6 +185,7 @@
   .v { font-size: 14px; color: var(--text-2); text-align: end; }
   .src .v { font-size: 12px; line-height: 1.4; max-width: 62%; }
   .src { padding: 8px 0; align-items: flex-start; }
+  .note { font-size: 13px; color: var(--text-2); margin: -4px 4px 8px; line-height: 1.4; }
   .themes, .langs { background: var(--card); border-radius: 14px; }
   .themes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .langs { grid-template-columns: repeat(2, minmax(0, 1fr)); }

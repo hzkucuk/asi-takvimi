@@ -33,7 +33,7 @@ Aşı Takvimi, Türkiye'deki ebeveynlerin çocuklarının aşılarını Sağlık
 
 NELER YAPAR
 
-• Takvim ve hatırlatma: Çocuğunuzu ekleyin, 2026 Ulusal Çocukluk Dönemi Aşılama Takvimi'ne göre doz tarihleri otomatik hesaplansın. Aşı günü yaklaşınca ve geciktiğinde hatırlatma alın.
+• Takvim ve hatırlatma: Çocuğunuzu ekleyin, 2026 Ulusal Çocukluk Dönemi Aşılama Takvimi'ndeki aşı tarihleri doğum tarihine göre listelensin. Aşı günü yaklaşınca ve geciktiğinde hatırlatma alın.
 • Telafi planı: Bir aşıyı kaçırdıysanız ya da ertelediyseniz kalan dozlar için yeniden bir plan görün.
 • Grip ve hamilelik aşıları: Mevsimlik grip aşısını ve hamilelikte önerilen aşıları da takip edin.
 • Aşı karnesi fotoğrafları: Belge tarayıcıyla karneyi ya da doz etiketini fotoğraflayın, galeriden seçin; isteğe bağlı çocuk fotoğrafı ekleyin. Fotoğraflar telefonda saklanır.
@@ -53,11 +53,11 @@ Hesap açmazsınız. Reklam, analitik ya da izleme yoktur. Geliştirici hiçbir 
 
 TAKVİM GÜNCELLEMELERİ
 
-Aşı takvimi uygulama güncellemeleriyle gelir. Takvim değişirse planlı dozlar yeniden hesaplanır; kaydettiğiniz dozlar değişmez.
+Aşı takvimi uygulama güncellemeleriyle gelir. Takvim değişirse planlı aşı tarihleri yeni takvime uyar; kaydettiğiniz aşılar değişmez.
 
 ÖNEMLİ
 
-Aşı Takvimi, T.C. Sağlık Bakanlığı aşı takvimine göre hazırlanmış bağımsız bir hatırlatma ve kayıt aracıdır. Resmi bir uygulama değildir ve Sağlık Bakanlığı tarafından onaylanmamıştır. Tıbbi cihaz değildir; teşhis ya da tedavi amacı taşımaz ve tıbbi tavsiye vermez. Takvimin kaynağı: T.C. Sağlık Bakanlığı Aşı Portalı, https://asi.saglik.gov.tr Çocuğunuzun aşıları için aile hekiminize danışın; resmi kayıt e-Nabız'dadır.
+Aşı Takvimi, T.C. Sağlık Bakanlığı aşı takvimine göre hazırlanmış bağımsız bir hatırlatma ve kayıt aracıdır. Resmi bir uygulama değildir ve Sağlık Bakanlığı tarafından onaylanmamıştır. Tıbbi cihaz değildir; teşhis ya da tedavi amacı taşımaz tıbbi tavsiye vermez; ilaç ya da doz miktarı hesaplamaz veya önermez. Takvimin kaynağı: T.C. Sağlık Bakanlığı Aşı Portalı, https://asi.saglik.gov.tr Çocuğunuzun aşıları için aile hekiminize danışın; resmi kayıt e-Nabız'dadır.
 
 Yayıncı: Zafer Software · hzkucuk@zaferbilgisayar.com
 ```
@@ -108,7 +108,7 @@ Aşı Takvimi (Vaccine Calendar) helps parents in Türkiye track their children'
 
 WHAT IT DOES
 
-• Schedule and reminders: add your child and the app calculates dose dates from the 2026 national childhood immunization schedule. Get reminders as a vaccine approaches and when it is overdue.
+• Schedule and reminders: add your child to see the vaccination dates of the 2026 national childhood immunization schedule, laid out from the date of birth. Get reminders as a vaccine approaches and when it is overdue.
 • Catch-up plan: if a vaccine was missed or postponed, see a new plan for the remaining doses.
 • Flu and pregnancy vaccines: track the seasonal flu shot and the vaccines recommended during pregnancy.
 • Vaccine card photos: scan the card or a dose label with the document scanner, or pick from your gallery; add an optional child photo. Photos are stored on your phone.
@@ -128,11 +128,11 @@ No account. No ads, analytics or tracking. The developer receives no data, and t
 
 SCHEDULE UPDATES
 
-The vaccination schedule ships with app updates. If it changes, planned doses are recalculated; doses you have recorded are never changed.
+The vaccination schedule ships with app updates. If it changes, planned vaccination dates follow the new schedule; vaccines you have recorded are never changed.
 
 IMPORTANT
 
-Aşı Takvimi is an independent reminder and record-keeping tool based on the Turkish Ministry of Health vaccination schedule. It is not an official app and is not approved by the Ministry of Health. It is not a medical device, is not intended to diagnose or treat any condition, and does not give medical advice. Schedule source: Turkish Ministry of Health Vaccine Portal, https://asi.saglik.gov.tr Ask your family doctor about your child's vaccines; the official record is in e-Nabız.
+Aşı Takvimi is an independent reminder and record-keeping tool based on the Turkish Ministry of Health vaccination schedule. It is not an official app and is not approved by the Ministry of Health. It is not a medical device, is not intended to diagnose or treat any condition, and does not give medical advice. It does not calculate or recommend any medicine or dosage amount. Schedule source: Turkish Ministry of Health Vaccine Portal, https://asi.saglik.gov.tr Ask your family doctor about your child's vaccines; the official record is in e-Nabız.
 
 Publisher: Zafer Software · hzkucuk@zaferbilgisayar.com
 ```
@@ -183,7 +183,7 @@ Aşı Takvimi تطبيق يساعد الأهالي في تركيا على متا
 
 ماذا يفعل التطبيق
 
-• الجدول والتذكيرات: أضيفوا طفلكم فيحسب التطبيق مواعيد الجرعات وفق جدول التطعيم الوطني للأطفال لعام 2026. ستصلكم تذكيرات عند اقتراب اللقاح وعند تأخره.
+• الجدول والتذكيرات: أضيفوا طفلكم لتظهر مواعيد اللقاحات في جدول التطعيم الوطني للأطفال لعام 2026 بدءًا من تاريخ الميلاد. ستصلكم تذكيرات عند اقتراب اللقاح وعند تأخره.
 • خطة التعويض: إذا فاتكم لقاح أو أُجّل، فسترون خطة جديدة للجرعات المتبقية.
 • لقاح الإنفلونزا ولقاحات الحمل: تابعوا لقاح الإنفلونزا الموسمي واللقاحات الموصى بها أثناء الحمل.
 • صور بطاقة اللقاحات: صوّروا البطاقة أو ملصق الجرعة بماسح المستندات، أو اختاروا صورة من المعرض، وأضيفوا صورة اختيارية للطفل. تُحفظ الصور على هاتفكم.
@@ -203,11 +203,11 @@ Aşı Takvimi تطبيق يساعد الأهالي في تركيا على متا
 
 تحديثات الجدول
 
-يصل جدول اللقاحات مع تحديثات التطبيق. إذا تغيّر الجدول أُعيد حساب الجرعات المخططة، أما الجرعات التي سجّلتموها فلا تتغير.
+يصل جدول اللقاحات مع تحديثات التطبيق. إذا تغيّر الجدول تتبع مواعيد اللقاحات المخططة الجدول الجديد، أما اللقاحات التي سجّلتموها فلا تتغير.
 
 مهم
 
-Aşı Takvimi أداة مستقلة للتذكير وحفظ السجلات مبنية على جدول اللقاحات الصادر عن وزارة الصحة التركية. ليس تطبيقًا رسميًا ولم تعتمده وزارة الصحة. وهو ليس جهازًا طبيًا ولا يهدف إلى التشخيص أو العلاج، ولا يقدّم نصيحة طبية. مصدر الجدول: بوابة اللقاحات التابعة لوزارة الصحة التركية، https://asi.saglik.gov.tr استشيروا طبيب الأسرة بشأن لقاحات طفلكم؛ والسجل الرسمي في e-Nabız.
+Aşı Takvimi أداة مستقلة للتذكير وحفظ السجلات مبنية على جدول اللقاحات الصادر عن وزارة الصحة التركية. ليس تطبيقًا رسميًا ولم تعتمده وزارة الصحة. وهو ليس جهازًا طبيًا ولا يهدف إلى التشخيص أو العلاج، ولا يقدّم نصيحة طبية، ولا يحسب أو يقترح أي دواء أو كمية جرعة. مصدر الجدول: بوابة اللقاحات التابعة لوزارة الصحة التركية، https://asi.saglik.gov.tr استشيروا طبيب الأسرة بشأن لقاحات طفلكم؛ والسجل الرسمي في e-Nabız.
 
 الناشر: Zafer Software · hzkucuk@zaferbilgisayar.com
 ```

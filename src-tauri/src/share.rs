@@ -31,6 +31,44 @@ pub enum ContactAction {
     Email,
 }
 
+/// Uygulamadaki tıbbi bilginin resmî kaynakları (App Store yönergesi 1.4.1: kaynak bağlantıları).
+/// Ön yüz yalnızca kimliği gönderir; adres burada sabittir, başka bir adres açılamaz.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SourceLink {
+    /// Sağlık Bakanlığı Aşı Portalı: Ulusal Çocukluk Dönemi Aşılama Takvimi.
+    Schedule,
+    /// HSGM 2026 aşı kartı (PDF): takvimin resmî kart hâli.
+    Card,
+    /// Aşı Portalı: takvimdeki son güncellemeler.
+    Updates,
+    /// Aşı Portalı: erişkin ve gebelikte aşılama.
+    Adult,
+    /// Dünya Sağlık Örgütü Çocuk Büyüme Standartları.
+    WhoGrowth,
+}
+
+impl SourceLink {
+    pub fn url(self) -> &'static str {
+        match self {
+            Self::Schedule => "https://asi.saglik.gov.tr/bagisiklama-programi-ve-asi-takvimi/asi-takvimi.html",
+            Self::Card => "https://hsgm.saglik.gov.tr/depo/birimler/asi-ile-onlenebilir-hastaliklar-db/dokumanlar/asi_karti_2026.pdf",
+            Self::Updates => "https://asi.saglik.gov.tr/bagisiklama-programi-ve-asi-takvimi/asi-takvimindeki-son-guencellemeler.html",
+            Self::Adult => "https://asi.saglik.gov.tr/kimlere-asi-yapilir/eriskin-asilama.html",
+            Self::WhoGrowth => "https://www.who.int/tools/child-growth-standards/standards",
+        }
+    }
+}
+
+/// Sabit kaynak adresini sistem tarayıcısında açar.
+pub fn open_source<R: tauri::Runtime>(app: &tauri::AppHandle<R>, link: SourceLink) -> AppResult<()> {
+    use tauri_plugin_opener::OpenerExt;
+    app.opener().open_url(link.url(), None::<&str>).map_err(|e| {
+        eprintln!("[asi-takvimi] kaynak açılamadı: {e}");
+        AppError::validation("Bağlantı açılamadı.")
+    })
+}
+
 fn enc(s: &str) -> String {
     utf8_percent_encode(s, COMPONENT).to_string()
 }

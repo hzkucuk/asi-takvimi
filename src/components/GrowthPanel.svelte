@@ -9,6 +9,7 @@
   import { app, childById } from "../lib/state.svelte";
   import { showToast } from "../lib/toast.svelte";
   import GrowthChart from "./GrowthChart.svelte";
+  import SourceLinks from "./SourceLinks.svelte";
   import Icon from "./Icon.svelte";
   import Hint from "./Hint.svelte";
   import Modal from "./Modal.svelte";
@@ -208,6 +209,7 @@
 
   <p class="hint">{t("growth.info")}</p>
   <p class="hint src">{t("growth.source")}</p>
+  <SourceLinks links={["who_growth"]} />
   {#if !child?.gender}<Hint id="hint.growthGender" />{/if}
 </section>
 

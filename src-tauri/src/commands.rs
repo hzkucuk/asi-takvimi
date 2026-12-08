@@ -8,7 +8,7 @@ use crate::db::Db;
 use crate::error::{AppError, AppResult};
 use crate::notify::{self, RescheduleReport};
 use crate::report::{self, ReportOptions};
-use crate::share::{self, ContactAction, ShareChannel};
+use crate::share::{self, ContactAction, ShareChannel, SourceLink};
 use crate::growth::{self, GrowthCurves, GrowthPercentiles};
 use crate::photos;
 use crate::store::{
@@ -609,6 +609,12 @@ pub async fn share_report<R: Runtime>(
         ShareChannel::Email => share::open(&app, &share::mailto_url(email, &subject, Some(&text))?),
         ShareChannel::Sms => share::open(&app, &share::sms_url(phone, &text, cfg!(target_os = "ios"))?),
     }
+}
+
+/// Tıbbi bilginin resmî kaynağını (sabit adres) sistem tarayıcısında açar.
+#[tauri::command]
+pub async fn open_source<R: Runtime>(app: AppHandle<R>, link: SourceLink) -> Result<(), AppError> {
+    share::open_source(&app, link)
 }
 
 /// Kayıtlı kişiyi arar / WhatsApp sohbeti açar / boş e-posta başlatır.

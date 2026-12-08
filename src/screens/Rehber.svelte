@@ -3,6 +3,7 @@
   import { localizeVaccine, sourceSummary } from "../lib/catalog-i18n";
   import { lowerLocale, t } from "../lib/i18n.svelte";
   import BottomNav from "../components/BottomNav.svelte";
+  import SourceLinks from "../components/SourceLinks.svelte";
 
   let q = $state("");
   const vaccines = $derived(app.catalog?.asilar ?? []);
@@ -71,11 +72,13 @@
         <span>{t("guide.preg.text")}</span>
         <span>{t("guide.preg.doctor")}</span>
         <span class="psrc">{t("guide.preg.source")}</span>
+        <SourceLinks links={["adult"]} />
       </div>
     {/if}
 
     {#if app.catalog}
       <p class="src">{t("guide.source", { source: sourceSummary(app.catalog) })}</p>
+      <SourceLinks links={["schedule", "card", "updates"]} />
     {/if}
   </div>
   <BottomNav active="rehber" />
