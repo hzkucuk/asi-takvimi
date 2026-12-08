@@ -57,7 +57,7 @@ Aşı takvimi uygulama güncellemeleriyle gelir. Takvim değişirse planlı aş�
 
 ÖNEMLİ
 
-Aşı Takvimi, T.C. Sağlık Bakanlığı aşı takvimine göre hazırlanmış bağımsız bir hatırlatma ve kayıt aracıdır. Resmi bir uygulama değildir ve Sağlık Bakanlığı tarafından onaylanmamıştır. Tıbbi cihaz değildir; teşhis ya da tedavi amacı taşımaz tıbbi tavsiye vermez; ilaç ya da doz miktarı hesaplamaz veya önermez. Takvimin kaynağı: T.C. Sağlık Bakanlığı Aşı Portalı, https://asi.saglik.gov.tr Çocuğunuzun aşıları için aile hekiminize danışın; resmi kayıt e-Nabız'dadır.
+Aşı Takvimi, T.C. Sağlık Bakanlığı aşı takvimine göre hazırlanmış bağımsız bir hatırlatma ve kayıt aracıdır. Resmi bir uygulama değildir ve Sağlık Bakanlığı tarafından onaylanmamıştır. Tıbbi cihaz değildir; teşhis ya da tedavi amacı taşımaz, tıbbi tavsiye vermez; ilaç ya da doz miktarı hesaplamaz veya önermez. Takvimin kaynağı: T.C. Sağlık Bakanlığı Aşı Portalı, https://asi.saglik.gov.tr Çocuğunuzun aşıları için aile hekiminize danışın; resmi kayıt e-Nabız'dadır.
 
 Yayıncı: Zafer Software · hzkucuk@zaferbilgisayar.com
 ```
