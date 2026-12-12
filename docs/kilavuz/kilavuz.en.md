@@ -376,14 +376,14 @@ Both parents should be in the same place.
 
 1. Open **Settings** › **Family sync**.
 2. Type **Name of this phone** (for example "Ayşe's phone"). Your partner sees this name when they receive changes.
-3. Tap **Create a family**, then **Show invite code**. A QR code and a **24-character** code appear.
+3. Tap **Create a family**, then **Show invite code**. A QR code and a **25-character** code appear.
 
 ![Invite code screen](gorseller/aile-davet.png)
 
 **Second phone**
 
 - **With the camera**: open the phone's own camera and point it at the QR code. Aşı Takvimi opens and asks "Do you want to join this family?"
-- **By hand**: open **Join a family**, type the 24-character code under **Family code** and tap **Check the code**.
+- **By hand**: open **Join a family**, type the 25-character code under **Family code** and tap **Check the code**.
 
 Then check that the **family fingerprint** on both screens is the same, and tap **Yes, join**.
 

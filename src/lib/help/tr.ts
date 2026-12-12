@@ -323,10 +323,10 @@ const tr = {
 
     "aile-eslesme": {
       title: "Eşinizle bir kez eşleşin",
-      summary: "İki telefonu yan yana koyun: biri QR kodu gösterir, öbürü okutur ya da 24 karakterlik kodu yazar.",
+      summary: "İki telefonu yan yana koyun: biri QR kodu gösterir, öbürü okutur ya da 25 karakterlik kodu yazar.",
       steps: [
         "İki ebeveyn aynı yerde olsun. İlk telefonda **Ayarlar** › **Aile eşitlemesi**'ni açın, **Bu telefonun adı**'nı yazın (örn. “Ayşe'nin telefonu”) ve **Aile kur**'a dokunun.",
-        "**Davet kodunu göster**'e dokunun. Ekranda bir QR kod ve 24 karakterlik kod görünür.",
+        "**Davet kodunu göster**'e dokunun. Ekranda bir QR kod ve 25 karakterlik kod görünür.",
         "İkinci telefonda sistem kamerasını açıp QR koda tutun; Aşı Takvimi açılır ve “Bu aileye katılmak istiyor musunuz?” diye sorar. Okutamazsanız **Aileye katıl**'a girin, kodu **Aile kodu** alanına yazın ve **Kodu kontrol et**'e dokunun.",
         "İki ekranda yazan **aile parmak izi**'nin aynı olduğunu kontrol edin, sonra **Evet, katıl**'a dokunun.",
         "**İlk dosyayı gönder**'e dokunup ilk dosyanızı gönderin; eşiniz de kendi dosyasını size gönderir. Dosyayı nasıl göndereceğiniz ve açacağınız bir sonraki konuda anlatılır.",

@@ -7,10 +7,12 @@ mod demo;
 mod enabiz;
 mod error;
 mod growth;
+mod gunluk;
 mod i18n;
 #[cfg_attr(not(mobile), allow(dead_code))]
 mod event;
 mod notify;
+mod oto_yedek;
 mod reconcile;
 mod photos;
 mod report;
@@ -42,17 +44,18 @@ pub fn run() {
             // Veritabanı her zaman uygulama veri dizininde (paket dizininde değil).
             let dir = app.path().app_data_dir()?;
             std::fs::create_dir_all(&dir)?;
+            gunluk::init(&dir);
             let conn = db::open(&dir.join("asi_takvimi.db"))
                 .map_err(|e| Box::<dyn std::error::Error>::from(e.to_string()))?;
             // Takvim sürümü yükseltmesi: yeni katalogdaki değişiklikleri mevcut çocuklara uygula.
             let mut conn = conn;
             if let Err(e) = reconcile::reconcile_schedule(&mut conn, store::today(), calendar::catalog(), calendar::SCHEDULE_VERSION) {
-                eprintln!("[asi-takvimi] takvim güncellemesi uygulanamadı: {e}");
+                gunluk::error(&format!("takvim güncellemesi uygulanamadı: {e}"));
             }
             // Eşitlemede reddedilen/bekleyen satırları (yeni katalog, geç gelen ebeveyn) yeniden dene.
             if sync::in_family(&conn) {
                 if let Err(e) = sync::apply::retry_pending(&mut conn, &dir.join(photos::PHOTO_DIR), store::today()) {
-                    eprintln!("[asi-takvimi] bekleyen eşitleme satırları işlenemedi: {e}");
+                    gunluk::error(&format!("bekleyen eşitleme satırları işlenemedi: {e}"));
                 }
             }
             i18n::set_current(i18n::from_db(&conn));
@@ -65,6 +68,12 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             commands::get_catalog,
+            commands::auto_backups,
+            commands::auto_backup_restore,
+            commands::error_log_read,
+            commands::error_log_clear,
+            commands::error_log_client,
+            commands::error_log_share,
             commands::list_children,
             commands::add_child,
             commands::update_child,

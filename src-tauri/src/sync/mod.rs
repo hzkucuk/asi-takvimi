@@ -470,25 +470,52 @@ pub fn ops_since(conn: &Connection, since: &Vv) -> AppResult<Vec<Op>> {
 
 const B32: &[u8; 32] = b"0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 
-/// 15 bayt -> 24 karakter (Crockford base32), 4'erli gruplar: `XXXX-XXXX-XXXX-XXXX-XXXX-XXXX`.
-pub fn encode_code(secret: &[u8; 15]) -> String {
-    let mut out = String::new();
+/// 15 bayt -> 24 karakter (Crockford base32).
+fn secret_symbols(secret: &[u8; 15]) -> Vec<u8> {
+    let mut out = Vec::with_capacity(24);
     let (mut acc, mut bits) = (0u32, 0u32);
     for b in secret {
         acc = (acc << 8) | *b as u32;
         bits += 8;
         while bits >= 5 {
             bits -= 5;
-            out.push(B32[((acc >> bits) & 31) as usize] as char);
+            out.push(((acc >> bits) & 31) as u8);
         }
     }
-    out.as_bytes().chunks(4).map(|c| std::str::from_utf8(c).unwrap_or("")).collect::<Vec<_>>().join("-")
+    out
+}
+
+/// Denetim harfi (Luhn mod 32): tek harf yanlış yazımını her zaman, yan yana iki harfin yer
+/// değiştirmesini hemen her zaman yakalar.
+fn check_symbol(vals: &[u8]) -> u8 {
+    let (mut sum, mut factor) = (0u32, 2u32);
+    for v in vals.iter().rev() {
+        let add = factor * *v as u32;
+        factor = if factor == 2 { 1 } else { 2 };
+        sum += add / 32 + add % 32;
+    }
+    ((32 - sum % 32) % 32) as u8
+}
+
+/// Elle yazılacak kod: 24 karakter + 1 denetim harfi, 5'erli gruplar: `XXXXX-XXXXX-XXXXX-XXXXX-XXXXX`.
+pub fn encode_code(secret: &[u8; 15]) -> String {
+    let mut v = secret_symbols(secret);
+    v.push(check_symbol(&v));
+    let s: String = v.iter().map(|x| B32[*x as usize] as char).collect();
+    s.as_bytes().chunks(5).map(|c| std::str::from_utf8(c).unwrap_or("")).collect::<Vec<_>>().join("-")
+}
+
+/// Davet bağlantısındaki (QR) kod: denetim harfi YOK. QR kendi hata düzeltmesini taşır ve eski
+/// sürümler (yalnız 24 karakter okuyan) bağlantıyı açabilsin diye biçim değişmedi.
+fn link_code(secret: &[u8; 15]) -> String {
+    secret_symbols(secret).iter().map(|x| B32[*x as usize] as char).collect()
 }
 
 /// Kod ya da `asitakvimi://aile#KOD` bağlantısı -> 15 bayt. Büyük/küçük harf, tire, boşluk ve
-/// O/I/L karışıklıkları hoşgörülür.
+/// O/I/L karışıklıkları hoşgörülür. 25 karakter: son harf denetim harfidir, tutmazsa yazım hatası.
+/// 24 karakter: eski sürümlerin gösterdiği kod ve davet bağlantısı (denetimsiz) kabul edilir.
 pub fn parse_code(input: &str) -> AppResult<[u8; 15]> {
-    let bad = || AppError::validation("Aile kodu geçersiz. 24 karakterlik kodu ya da davet bağlantısını girin.");
+    let bad = || AppError::validation("Aile kodu geçersiz. 25 karakterlik kodu ya da davet bağlantısını girin.");
     let t = input.trim();
     let t = match t.split_once('#') {
         Some((_, frag)) => frag,
@@ -504,8 +531,15 @@ pub fn parse_code(input: &str) -> AppResult<[u8; 15]> {
         let v = B32.iter().position(|b| *b as char == c).ok_or_else(bad)? as u8;
         bits.push(v);
     }
-    if bits.len() != 24 {
-        return Err(bad());
+    match bits.len() {
+        24 => {}
+        25 => {
+            let c = bits.pop().unwrap_or(0);
+            if check_symbol(&bits) != c {
+                return Err(AppError::validation("Aile kodunda yazım hatası var. Harfleri eşinizin ekranıyla karşılaştırıp yeniden yazın."));
+            }
+        }
+        _ => return Err(bad()),
     }
     let mut out = [0u8; 15];
     let (mut acc, mut nb, mut i) = (0u32, 0u32, 0usize);
@@ -593,7 +627,7 @@ pub struct FamilyInvite {
 
 fn invite_from_secret(secret: &[u8; 15]) -> FamilyInvite {
     let code = encode_code(secret);
-    let url = format!("asitakvimi://aile#{}", code.replace('-', ""));
+    let url = format!("asitakvimi://aile#{}", link_code(secret));
     let qr = qr::encode(&url).ok();
     FamilyInvite { code, deep_link_url: url, qr }
 }
@@ -979,3 +1013,5 @@ pub fn build_files(conn: &Connection, photos_dir: &Path, peer: Option<&str>) -> 
 
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod tests_senaryo;

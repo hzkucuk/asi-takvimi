@@ -105,6 +105,9 @@ export type NotificationPermission = "granted" | "denied" | "prompt" | "unsuppor
 export type AlarmStatus = "unsupported" | "not_determined" | "authorized" | "denied";
 export interface ImportSummary { children: number; doses: number }
 
+/** Eşitleme öncesi otomatik yedek (bkz. src-tauri/src/oto_yedek.rs). `created` yerel saat: YYYY-AA-GGTSS:DD:ss. */
+export interface AutoBackup { name: string; kind: "sync" | "restore"; created: string; bytes: number }
+
 /** e-Nabız aşı kartı önizlemesi (bkz. src-tauri/src/enabiz.rs). */
 export type ENabizAction = "mark" | "custom" | "same" | "differs" | "invalid";
 export interface ENabizItem {
@@ -234,6 +237,14 @@ export const api = {
   saveBackupFile: (password: string) => invoke<string | null>("save_backup_file", { password }),
   /** Sistem aç penceresi; iptalde null. Mevcut veriyi DEĞİŞTİRİR - önce kullanıcıdan onay alın. */
   loadBackupFile: (password: string) => invoke<ImportSummary | null>("load_backup_file", { password }),
+  /** Eşitleme öncesi otomatik yedekler (yeniden eskiye). */
+  autoBackups: () => invoke<AutoBackup[]>("auto_backups"),
+  /** Mevcut veriyi DEĞİŞTİRİR (önce şimdiki durum da yedeklenir) - önce kullanıcıdan onay alın. */
+  autoBackupRestore: (name: string) => invoke<ImportSummary>("auto_backup_restore", { name }),
+  errorLogRead: () => invoke<string>("error_log_read"),
+  errorLogClear: () => invoke<void>("error_log_clear"),
+  errorLogClient: (message: string) => invoke<void>("error_log_client", { message }),
+  errorLogShare: () => invoke<void>("error_log_share"),
   listContacts: () => invoke<Contact[]>("list_contacts"),
   addContact: (input: ContactInput) => invoke<Contact>("add_contact", { input }),
   updateContact: (id: number, input: ContactInput) => invoke<Contact>("update_contact", { id, input }),

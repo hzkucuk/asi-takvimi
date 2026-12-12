@@ -25,6 +25,7 @@
   import Ayarlar from "./screens/Ayarlar.svelte";
   import BildirimAyar from "./screens/BildirimAyar.svelte";
   import Yedek from "./screens/Yedek.svelte";
+  import HataKaydi from "./screens/HataKaydi.svelte";
   import SaglikUyarisi from "./screens/SaglikUyarisi.svelte";
   import Doktorlar from "./screens/Doktorlar.svelte";
   import DoktorForm from "./screens/DoktorForm.svelte";
@@ -43,7 +44,7 @@
 
   type Screen =
     | "karsilama" | "gizlilik" | "cocukEkle" | "cocukDuzenle" | "gecmis" | "izin" | "bugun" | "cocuklar"
-    | "cocukDetay" | "cocukOzel" | "ozel" | "rehber" | "asi" | "ayarlar" | "bildirimAyar" | "yedek" | "uyari"
+    | "cocukDetay" | "cocukOzel" | "ozel" | "rehber" | "asi" | "ayarlar" | "bildirimAyar" | "yedek" | "hataKaydi" | "uyari"
     | "doktorlar" | "doktorEkle" | "doktorDuzenle" | "rapor" | "aile" | "aileDavet" | "aileKatil" | "esitleme" | "takvimGuncelleme" | "yardim" | "enabiz" | "cinsiyet";
 
   const seg = $derived(router.route.segs);
@@ -79,6 +80,7 @@
       if (seg.length === 1) return "ayarlar";
       if (seg.length === 2 && b === "bildirim") return "bildirimAyar";
       if (seg.length === 2 && b === "yedek") return "yedek";
+      if (seg.length === 2 && b === "hata-kaydi") return "hataKaydi";
       if (seg.length === 2 && b === "uyari") return "uyari";
       if (b === "aile") {
         if (seg.length === 2) return "aile";
@@ -278,6 +280,7 @@
   {:else if screen === "ayarlar"}<Ayarlar />
   {:else if screen === "bildirimAyar"}<BildirimAyar />
   {:else if screen === "yedek"}<Yedek />
+  {:else if screen === "hataKaydi"}<HataKaydi />
   {:else if screen === "uyari"}<SaglikUyarisi />
   {:else if screen === "doktorlar"}<Doktorlar />
   {:else if screen === "doktorEkle"}<DoktorForm />

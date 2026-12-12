@@ -1,11 +1,11 @@
 // Aile eşitlemesi ve takvim güncelleme özeti için saf (durumsuz) yardımcılar. Testler family.test.ts'te.
 import type { ChildChanges, ScheduleUpdate } from "./api";
 
-/** Davet kodunu 4'er karakterlik gruplara böler ("ABCD EFGH ..."). Boşluk, tire ve diğer işaretler atılır, harf büyütülür. */
+/** Davet kodunu 5'er karakterlik gruplara böler ("ABCDE FGHJK ..."). Boşluk, tire ve diğer işaretler atılır, harf büyütülür. */
 export function inviteGroups(code: string): string[] {
   const clean = code.replace(/[^0-9A-Za-z]/g, "").toUpperCase();
   const out: string[] = [];
-  for (let i = 0; i < clean.length; i += 4) out.push(clean.slice(i, i + 4));
+  for (let i = 0; i < clean.length; i += 5) out.push(clean.slice(i, i + 5));
   return out;
 }
 

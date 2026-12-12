@@ -323,10 +323,10 @@ const en: HelpPack<TopicId, HintId> = {
 
     "aile-eslesme": {
       title: "Pair with your partner once",
-      summary: "Put the two phones side by side: one shows a QR code, the other scans it or types the 24-character code.",
+      summary: "Put the two phones side by side: one shows a QR code, the other scans it or types the 25-character code.",
       steps: [
         "Both parents should be in the same place. On the first phone open **Settings** › **Family sync**, type **Name of this phone** (e.g. “Ayşe's phone”) and tap **Create a family**.",
-        "Tap **Show invite code**. A QR code and a 24-character code appear.",
+        "Tap **Show invite code**. A QR code and a 25-character code appear.",
         "On the second phone open the system camera and point it at the QR code; Aşı Takvimi opens and asks “Do you want to join this family?” If you cannot scan, open **Join a family**, type the code under **Family code** and tap **Check the code**.",
         "Check that the **family fingerprint** on both screens is the same, then tap **Yes, join**.",
         "Tap **Send the first file** and send your first file; your partner sends theirs too. How to send and open files is in the next topic.",

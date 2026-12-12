@@ -85,6 +85,10 @@
         <button type="button" class="row rbtn" onclick={showHintsAgain}>
           <span class="t"><b>{t("settings.resetHints")}</b><span>{t("settings.resetHintsSub")}</span></span>
         </button>
+        <a class="row" href="#/ayarlar/hata-kaydi">
+          <span class="t"><b>{t("settings.errorLog")}</b><span>{t("settings.errorLogSub")}</span></span>
+          <Icon name="chevron" size={20} />
+        </a>
       </div>
     </section>
 

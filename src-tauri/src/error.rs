@@ -29,7 +29,7 @@ impl AppError {
     }
     pub fn internal(detail: impl std::fmt::Display) -> Self {
         let detail = detail.to_string();
-        eprintln!("[asi-takvimi] iç hata: {detail}");
+        crate::gunluk::error(&format!("iç hata: {detail}"));
         Self::Internal(detail)
     }
     fn code(&self) -> &'static str {

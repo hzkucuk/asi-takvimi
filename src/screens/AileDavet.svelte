@@ -80,10 +80,11 @@
   .qrbox { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
   .codebox { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
   .code {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; margin: 0;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; margin: 0;
     font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 22px; font-weight: 700; letter-spacing: 0.06em;
     user-select: text; -webkit-user-select: text; text-align: center;
   }
-  .code span { padding: 8px 0; background: var(--card-alt); border-radius: 10px; }
+  /* 5 grup: üstte 3, altta 2 (ortalı) */
+  .code span { flex: 0 0 calc((100% - 20px) / 3); padding: 8px 0; background: var(--card-alt); border-radius: 10px; }
   .fp { font-variant-numeric: tabular-nums; }
 </style>

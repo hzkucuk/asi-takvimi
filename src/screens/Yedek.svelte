@@ -1,5 +1,8 @@
 <script lang="ts">
-  import { api } from "../lib/api";
+  import { onMount } from "svelte";
+  import { api, type AutoBackup } from "../lib/api";
+  import { formatLong } from "../lib/date";
+  import { family, refreshFamily } from "../lib/family.svelte";
   import { errorText, t, type MessageKey } from "../lib/i18n.svelte";
   import { app, loadSettings, refresh, refreshContacts } from "../lib/state.svelte";
   import { replace } from "../lib/router.svelte";
@@ -62,6 +65,37 @@
       error = errorText(e);
     } finally {
       busy = false;
+    }
+  }
+
+  // Eşitleme öncesi otomatik yedekler.
+  let autos = $state<AutoBackup[]>([]);
+  let pick = $state<AutoBackup | null>(null);
+  let abusy = $state(false);
+  onMount(() => {
+    void api.autoBackups().then((l) => (autos = l)).catch(() => {});
+    void refreshFamily().catch(() => {});
+  });
+  function when(b: AutoBackup): string {
+    return `${formatLong(b.created.slice(0, 10))} ${b.created.slice(11, 16)}`;
+  }
+  function sizeText(n: number): string {
+    return n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;
+  }
+  async function restoreAuto() {
+    const b = pick;
+    if (!b || abusy) return;
+    abusy = true;
+    try {
+      const r = await api.autoBackupRestore(b.name);
+      pick = null;
+      await Promise.all([refresh(), loadSettings(), refreshContacts()]);
+      showToast(t("backup.restored", { children: r.children, doses: r.doses }));
+      replace("/bugun");
+    } catch (e) {
+      showToast(errorText(e), "error");
+    } finally {
+      abusy = false;
     }
   }
 
@@ -147,6 +181,22 @@
       <button type="button" class="btn outline" onclick={() => (step = "confirm")}>{t("backup.pickFile")}</button>
     </section>
 
+    {#if autos.length > 0}
+      <section class="card box" aria-labelledby="ab">
+        <h2 id="ab">{t("backup.auto.title")}</h2>
+        <p class="hint">{t("backup.auto.text")}</p>
+        {#each autos as b (b.name)}
+          <div class="auto">
+            <div class="at">
+              <b>{when(b)}</b>
+              <span>{t(b.kind === "sync" ? "backup.auto.kind.sync" : "backup.auto.kind.restore")}{" · "}{sizeText(b.bytes)}</span>
+            </div>
+            <button type="button" class="btn small outline" onclick={() => (pick = b)}>{t("backup.auto.restore")}</button>
+          </div>
+        {/each}
+      </section>
+    {/if}
+
     <p class="foot2">{t("backup.cloudNote")}</p>
 
     <Hint id="hint.backupReminder" />
@@ -177,7 +227,23 @@
   {/if}
 </Modal>
 
+<Modal open={pick !== null} title={t("backup.auto.confirmTitle")} onclose={() => (pick = null)}>
+  <div class="warncard"><Icon name="warning" size={22} />
+    <p>{t("backup.auto.confirmText", { when: pick ? when(pick) : "" })}</p>
+  </div>
+  {#if family.status?.in_family}<p class="hint gap">{t("backup.auto.familyNote")}</p>{/if}
+  <div class="mbtns">
+    <button type="button" class="btn outline" onclick={() => (pick = null)} disabled={abusy}>{t("common.cancel")}</button>
+    <button type="button" class="btn danger solid" onclick={restoreAuto} disabled={abusy}>{t("backup.auto.restore")}</button>
+  </div>
+</Modal>
+
 <style>
+  .auto { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line-soft); }
+  .at { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .at b { font-size: 15px; font-weight: 600; }
+  .at span { font-size: 13px; color: var(--text-2); }
+  .auto .btn { flex: 0 0 auto; width: auto; padding: 0 18px; }
   .body { gap: 18px; padding-bottom: calc(var(--inset-bottom) + 28px); }
   header { display: flex; align-items: center; gap: 12px; }
   h1 { font-weight: 800; font-size: 20px; }

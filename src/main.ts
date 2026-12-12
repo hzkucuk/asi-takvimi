@@ -15,6 +15,7 @@ import App from "./App.svelte";
 import { storage } from "./lib/storage";
 import { applyTheme } from "./lib/theme";
 import { initI18n } from "./lib/i18n.svelte";
+import { api } from "./lib/api";
 
 // İlk boyamada tema yanıp sönmesin diye son bilinen tema hemen uygulanır (asıl kaynak arka uç ayarıdır).
 applyTheme(storage.theme());
@@ -25,5 +26,21 @@ initI18n();
 // doğrudan yazar; bu yalnız sayfa yüklenmeden önce ölçülen değeri alır.
 const nativeInsets = (window as unknown as { AsiInsets?: { bottom(): number } }).AsiInsets;
 if (nativeInsets) document.documentElement.style.setProperty("--android-inset-bottom", `${nativeInsets.bottom()}px`);
+
+// Yakalanmamış arayüz hataları hata kaydına (Ayarlar › Hata kaydı) yazılır; oturum başına en fazla 20.
+let reported = 0;
+function reportError(msg: string): void {
+  if (reported++ >= 20) return;
+  void api.errorLogClient(msg).catch(() => {});
+}
+window.addEventListener("error", (e) => {
+  const file = (e.filename || "").split("/").pop() ?? "";
+  reportError(`${e.message}${file ? ` @ ${file}:${e.lineno}` : ""}`);
+});
+window.addEventListener("unhandledrejection", (e) => {
+  const r: unknown = e.reason;
+  const msg = r instanceof Error ? `${r.name}: ${r.message}` : typeof r === "string" ? r : (JSON.stringify(r) ?? String(r));
+  reportError(`söz verilen işlem: ${msg.slice(0, 300)}`);
+});
 
 export default mount(App, { target: document.getElementById("app")! });

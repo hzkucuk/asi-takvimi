@@ -35,6 +35,11 @@ fn photo_dir<R: Runtime>(app: &AppHandle<R>) -> AppResult<std::path::PathBuf> {
     Ok(app.path().app_data_dir().map_err(AppError::internal)?.join(photos::PHOTO_DIR))
 }
 
+/// Eşitleme öncesi otomatik yedeklerin dizini: uygulama veri dizini/oto-yedek.
+fn auto_dir<R: Runtime>(app: &AppHandle<R>) -> AppResult<std::path::PathBuf> {
+    Ok(app.path().app_data_dir().map_err(AppError::internal)?.join(crate::oto_yedek::DIR))
+}
+
 /// Veritabanında kaydı kalmayan fotoğraf dosyalarını temizler (yedek içe aktarma sonrası).
 fn sweep_photos<R: Runtime>(app: &AppHandle<R>) {
     let Ok(dir) = photo_dir(app) else { return };
@@ -320,6 +325,7 @@ pub async fn sync_export<R: Runtime>(app: AppHandle<R>, db: State<'_, Db>, peer:
         std::fs::write(&p, bytes)?;
         paths.push(p.to_string_lossy().to_string());
     }
+    crate::gunluk::info(&format!("eşitleme dosyası hazırlandı: {} dosya, {} işlem, {} fotoğraf", paths.len(), out.ops, out.photos));
     Ok(ExportResult { paths, op_count: out.ops, photo_count: out.photos })
 }
 
@@ -355,8 +361,23 @@ pub async fn sync_apply<R: Runtime>(app: AppHandle<R>, db: State<'_, Db>, path: 
     let bytes = std::fs::read(&real)?;
     let res = {
         let mut conn = db.conn()?;
-        let r = crate::sync::open_file(&conn, &bytes)
-            .and_then(|file| crate::sync::apply::apply(&mut conn, &file, &photo_dir(&app)?, store::today()));
+        let r = crate::sync::open_file(&conn, &bytes).and_then(|file| {
+            // Geçerli dosya: uygulamadan önce mevcut veriyi yedekle. Yedek alınamazsa eşitleme yine yapılır
+            // (ör. fotoğraflarla 64 MB sınırı aşıldı); durum hata kaydına düşer.
+            match crate::oto_yedek::save(&conn, &auto_dir(&app)?, &photo_dir(&app)?, crate::oto_yedek::Kind::Sync, chrono::Local::now().naive_local()) {
+                Ok(b) => crate::gunluk::info(&format!("eşitleme öncesi yedek alındı ({} KB)", b.bytes / 1024)),
+                Err(e) => crate::gunluk::warn(&format!("eşitleme öncesi yedek alınamadı: {e}")),
+            }
+            crate::sync::apply::apply(&mut conn, &file, &photo_dir(&app)?, store::today())
+        });
+        match &r {
+            Ok(x) => crate::gunluk::info(&format!(
+                "eşitleme uygulandı: {} değişiklik ({} işlem), {} zaten vardı, {} reddedildi, {} bekliyor, {} silme kazandı, {} fotoğraf",
+                x.applied_changes, x.applied_ops, x.duplicate_changes, x.rejected_rows, x.pending_rows, x.delete_wins, x.new_photos
+            )),
+            Err(AppError::Validation(m)) => crate::gunluk::info(&format!("eşitleme dosyası reddedildi: {m}")),
+            Err(e) => crate::gunluk::error(&format!("eşitleme uygulanamadı: {e:?}")),
+        }
         // başarıyla uygulanan ya da geçersiz/reddedilen dosya silinir (bir daha işlenmez)
         if r.is_ok() || matches!(r, Err(AppError::Validation(_))) {
             let _ = std::fs::remove_file(&real);
@@ -926,4 +947,72 @@ pub async fn debug_boot<R: Runtime>(app: AppHandle<R>, db: State<'_, Db>) -> Res
         resync(&app);
     }
     Ok(b)
+}
+
+// ---------- Eşitleme öncesi otomatik yedekler ----------
+
+#[tauri::command]
+pub async fn auto_backups<R: Runtime>(app: AppHandle<R>) -> Result<Vec<crate::oto_yedek::AutoBackup>, AppError> {
+    crate::oto_yedek::list(&auto_dir(&app)?)
+}
+
+#[tauri::command]
+pub async fn auto_backup_restore<R: Runtime>(app: AppHandle<R>, db: State<'_, Db>, name: String) -> Result<ImportSummary, AppError> {
+    let s = {
+        let mut conn = db.conn()?;
+        crate::oto_yedek::restore(&mut conn, &auto_dir(&app)?, &name, &photo_dir(&app)?, store::today(), chrono::Local::now().naive_local())
+    };
+    match &s {
+        Ok(x) => crate::gunluk::info(&format!("otomatik yedek geri yüklendi: {} çocuk, {} aşı", x.children, x.doses)),
+        Err(e) => crate::gunluk::warn(&format!("otomatik yedek geri yüklenemedi: {e}")),
+    }
+    let s = s?;
+    sweep_photos(&app);
+    resync(&app);
+    Ok(s)
+}
+
+// ---------- Hata kaydı ----------
+
+#[tauri::command]
+pub async fn error_log_read() -> Result<String, AppError> {
+    Ok(crate::gunluk::read())
+}
+
+#[tauri::command]
+pub async fn error_log_clear() -> Result<(), AppError> {
+    crate::gunluk::clear();
+    Ok(())
+}
+
+/// Ön yüzde yakalanmamış hata (JS). Metin kısaltılır ve tek satıra indirilir.
+#[tauri::command]
+pub async fn error_log_client(message: String) -> Result<(), AppError> {
+    crate::gunluk::error(&format!("arayüz: {}", message.chars().take(500).collect::<String>()));
+    Ok(())
+}
+
+/// Kaydı sistem paylaşım menüsüyle düz metin olarak paylaşır (geliştiriciye göndermek için).
+#[tauri::command]
+pub async fn error_log_share<R: Runtime>(app: AppHandle<R>) -> Result<(), AppError> {
+    let log = crate::gunluk::read();
+    if log.trim().is_empty() {
+        return Err(AppError::validation("Hata kaydı boş."));
+    }
+    let text = format!("Aşı Takvimi hata kaydı ({} {})\n\n{log}", std::env::consts::OS, env!("CARGO_PKG_VERSION"));
+    #[cfg(mobile)]
+    {
+        use tauri_plugin_asi_share::ShareExt;
+        app.share().share_text(&text).map_err(|e| {
+            crate::gunluk::warn(&format!("paylaşım menüsü açılamadı: {e}"));
+            AppError::validation("Paylaşım menüsü açılamadı.")
+        })
+    }
+    #[cfg(not(mobile))]
+    {
+        let _ = (app, text);
+        Err(AppError::validation(
+            "Bu cihazda sistem paylaşım menüsü yok. Raporu kopyalayıp istediğiniz uygulamaya yapıştırın.",
+        ))
+    }
 }

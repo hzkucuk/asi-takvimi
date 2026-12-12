@@ -4,14 +4,14 @@ import { changeCount, hasScheduleChanges, ineligibleReason, inviteGroups } from 
 import { setLangSetting, t } from "./i18n.svelte";
 
 describe("inviteGroups", () => {
-  it("24 karakteri 6 gruba böler", () => {
-    expect(inviteGroups("ABCDEFGHJKMNPQRSTVWXYZ01")).toEqual(["ABCD", "EFGH", "JKMN", "PQRS", "TVWX", "YZ01"]);
+  it("25 karakteri 5 gruba böler", () => {
+    expect(inviteGroups("ABCDEFGHJKMNPQRSTVWXYZ012")).toEqual(["ABCDE", "FGHJK", "MNPQR", "STVWX", "YZ012"]);
   });
   it("tire/boşluk/küçük harf ve işaretleri normalleştirir", () => {
-    expect(inviteGroups("abcd-efgh jkmn\n")).toEqual(["ABCD", "EFGH", "JKMN"]);
+    expect(inviteGroups("abcde-fghjk mnpqr\n")).toEqual(["ABCDE", "FGHJK", "MNPQR"]);
   });
   it("eksik uzunlukta son grup kısa kalır, boş girdi boş döner", () => {
-    expect(inviteGroups("ABCDEF")).toEqual(["ABCD", "EF"]);
+    expect(inviteGroups("ABCDEFG")).toEqual(["ABCDE", "FG"]);
     expect(inviteGroups("")).toEqual([]);
   });
 });

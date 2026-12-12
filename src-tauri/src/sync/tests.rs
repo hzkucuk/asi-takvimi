@@ -124,13 +124,47 @@ fn code_roundtrip_and_parsing() {
     let mut s = [0u8; 15];
     getrandom::fill(&mut s).unwrap();
     let code = encode_code(&s);
-    assert_eq!(code.len(), 29);
-    assert_eq!(code.matches('-').count(), 5);
+    assert_eq!(code.len(), 29); // 25 karakter + 4 tire
+    assert_eq!(code.matches('-').count(), 4);
     assert_eq!(parse_code(&code).unwrap(), s);
     assert_eq!(parse_code(&code.to_lowercase().replace('-', " ")).unwrap(), s);
     assert_eq!(parse_code(&format!("asitakvimi://aile#{}", code.replace('-', ""))).unwrap(), s);
     assert!(parse_code("ABCD").is_err());
     assert!(parse_code(&"U".repeat(24)).is_err()); // U alfabede yok
+    // eski biçim (24 karakter, denetimsiz) ve davet bağlantısı hâlâ okunur
+    let plain: String = code.replace('-', "")[..24].to_string();
+    assert_eq!(parse_code(&plain).unwrap(), s);
+    let inv = invite_from_secret(&s);
+    assert!(inv.deep_link_url.ends_with(&plain), "bağlantı 24 karakter kalmalı");
+    // tek harf yanlış yazımı her konumda ve her harf için yakalanır
+    let raw: Vec<char> = code.replace('-', "").chars().collect();
+    for i in 0..25 {
+        for c in "0123456789ABCDEFGHJKMNPQRSTVWXYZ".chars() {
+            if c == raw[i] {
+                continue;
+            }
+            let mut t = raw.clone();
+            t[i] = c;
+            let typed: String = t.into_iter().collect();
+            let e = parse_code(&typed).unwrap_err().to_string();
+            assert!(e.contains("yazım hatası"), "{i}:{c} -> {e}");
+        }
+    }
+    // yan yana iki harfin yer değiştirmesi (farklıysa) çoğunlukla yakalanır
+    let mut caught = 0;
+    let mut total = 0;
+    for i in 0..24 {
+        if raw[i] == raw[i + 1] {
+            continue;
+        }
+        let mut t = raw.clone();
+        t.swap(i, i + 1);
+        total += 1;
+        if parse_code(&t.into_iter().collect::<String>()).is_err() {
+            caught += 1;
+        }
+    }
+    assert!(caught * 10 >= total * 9, "yer değiştirme {caught}/{total}");
     let (a, k) = derive_family(&s).unwrap();
     assert_eq!(derive_family(&s).unwrap(), (a, k));
     let mut t = s;

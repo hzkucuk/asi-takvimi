@@ -374,14 +374,14 @@ Eşitleme otomatik değildir: dosya gönderilmediği ya da uygulanmadığı sür
 
 1. **Ayarlar** › **Aile eşitlemesi**'ni açın.
 2. **Bu telefonun adı**'nı yazın (örn. "Ayşe'nin telefonu"). Eşiniz değişiklikleri kimden aldığını bu adla görür.
-3. **Aile kur**'a, ardından **Davet kodunu göster**'e dokunun. Ekranda bir QR kod ve **24 karakterlik** bir kod görünür.
+3. **Aile kur**'a, ardından **Davet kodunu göster**'e dokunun. Ekranda bir QR kod ve **25 karakterlik** bir kod görünür.
 
 ![Davet kodu ekranı](gorseller/aile-davet.png)
 
 **İkinci telefon**
 
 - **Kamerayla**: telefonun kendi kamerasını açıp QR koda tutun. Aşı Takvimi açılır ve "Bu aileye katılmak istiyor musunuz?" diye sorar.
-- **Elle**: **Aileye katıl**'a girin, 24 karakterlik kodu **Aile kodu** alanına yazın ve **Kodu kontrol et**'e dokunun.
+- **Elle**: **Aileye katıl**'a girin, 25 karakterlik kodu **Aile kodu** alanına yazın ve **Kodu kontrol et**'e dokunun.
 
 Ardından iki ekranda yazan **aile parmak izi**'nin aynı olduğunu kontrol edin ve **Evet, katıl**'a dokunun.
 
@@ -619,7 +619,7 @@ Bu kılavuzdaki görseller `gorseller/` klasöründedir (web önizlemesinden al�
 | `gorseller/album.png` | Aşı kartı sekmesi | Tara ve Galeriden seç düğmeleri, birkaç fotoğraf |
 | `gorseller/buyume.png` | Büyüme | Persentil bantları üzerinde ölçümler |
 | `gorseller/asi-sonrasi.png` | Aşı sonrası | Takip listesi ve güvenlik kutusu |
-| `gorseller/aile-davet.png` | Aile eşitlemesi (davet) | QR kod, 24 karakterlik kod, parmak izi, uyarı metni |
+| `gorseller/aile-davet.png` | Aile eşitlemesi (davet) | QR kod, 25 karakterlik kod, parmak izi, uyarı metni |
 | `gorseller/aile-katil.png` | Aileye katıl | Kod alanı ve "Bu aileye katılmak istiyor musunuz?" onayı |
 | `gorseller/aile-gonder.png` | Değişiklikleri gönder | Paylaşım menüsünde .asitakvimi dosyası |
 | `gorseller/esitleme-onizleme.png` | Gelen eşitleme | Önizleme, Uygula ve Vazgeç düğmeleri |
