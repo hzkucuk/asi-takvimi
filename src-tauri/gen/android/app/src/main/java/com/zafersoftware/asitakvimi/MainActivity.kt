@@ -21,6 +21,8 @@ class MainActivity : TauriActivity() {
   // verdiği için alt sekme çubuğu 3 düğmeli gezinme çubuğunun altında kalıyordu. Düzen değiştirilmez
   // (WebView tam pencereyi kaplamazsa üst çentik boşluğu da kaybolur); yükseklik sayfaya
   // --android-inset-bottom olarak yazılır, CSS env() ile büyüğünü alır.
+  private var imeVisible = false
+
   override fun onWebViewCreate(webView: WebView) {
     webView.addJavascriptInterface(object {
       @JavascriptInterface fun bottom(): Float = insetBottom
@@ -35,6 +37,12 @@ class MainActivity : TauriActivity() {
         insetBottom = css
         webView.evaluateJavascript(
           "document.documentElement.style.setProperty('--android-inset-bottom','${css}px')", null)
+      }
+      // Klavye açıkken alt menü gizlenir (BottomNav): WebView küçülmediği için sayfa bunu kendisi göremez.
+      val ime = insets.isVisible(WindowInsetsCompat.Type.ime())
+      if (ime != imeVisible) {
+        imeVisible = ime
+        webView.evaluateJavascript("document.documentElement.dataset.ime='${if (ime) 1 else 0}'", null)
       }
       insets
     }

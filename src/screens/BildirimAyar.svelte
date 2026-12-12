@@ -6,7 +6,6 @@
   import { showToast } from "../lib/toast.svelte";
   import BackButton from "../components/BackButton.svelte";
   import Icon from "../components/Icon.svelte";
-  import Hint from "../components/Hint.svelte";
 
   interface Opt { v: number; label: () => string }
   const key = (k: MessageKey) => () => t(k);
@@ -200,12 +199,13 @@
       </section>
     {/if}
 
-    <div class="info card">
-      <Icon name="info" size={20} />
-      <p>{t("notif.battery")}</p>
-    </div>
-
-    {#if isAndroid}<Hint id="hint.notifBattery" />{/if}
+    <!-- Pil kısıtlaması yalnız Android'de var; kalıcı not yeter, aynı şeyi söyleyen ipucu kartı gösterilmez. -->
+    {#if isAndroid}
+      <div class="info card">
+        <Icon name="info" size={20} />
+        <p>{t("notif.battery")}</p>
+      </div>
+    {/if}
   </div>
 </main>
 
