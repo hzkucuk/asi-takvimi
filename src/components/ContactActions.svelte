@@ -46,6 +46,8 @@
     display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 12px; font-size: 14px; font-weight: 600;
   }
   .act:disabled { opacity: 0.6; }
+  /* Dar ekranda simge değil yazı kısalır (simge eziliyordu). */
+  .act span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .labels { flex-wrap: wrap; }
-  .labels .act { flex: 1; min-width: 0; }
+  .labels .act { flex: 1 1 auto; min-width: 0; padding: 0 10px; }
 </style>

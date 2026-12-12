@@ -60,6 +60,7 @@
   class:rtl-flip={DIRECTIONAL.has(name)}
   width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
   stroke-width={stroke} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"
+  style="flex-shrink: 0"
 >
   {#each shapes as s}
     {#if s.t === "p"}<path d={s.d} />

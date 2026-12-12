@@ -92,7 +92,7 @@
 {/if}
 
 <Modal open={confirmDel} title={t("photo.delTitle")} onclose={() => (confirmDel = false)}>
-  <p class="mtext">{t("photo.delText")}{#if family.status?.in_family} {t("family.deleteNote")}{/if}</p>
+  <p class="mtext">{t("photo.delText")}{#if family.status?.in_family}{" "}{t("family.deleteNote")}{/if}</p>
   <div class="mbtns">
     <button type="button" class="btn outline" onclick={() => (confirmDel = false)}>{t("common.cancel")}</button>
     <button type="button" class="btn danger solid" disabled={busy} onclick={remove}>{t("common.delete")}</button>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { phoneDisplay } from "../lib/phone";
   import { app, ROLE_LABELS } from "../lib/state.svelte";
   import { t } from "../lib/i18n.svelte";
   import BackButton from "../components/BackButton.svelte";
@@ -28,7 +29,7 @@
               <span class="tx">
                 <b>{c.name}</b>
                 <span class="role">{ROLE_LABELS[c.role]}</span>
-                {#if c.phone}<span class="sub"><bdi>{c.phone}</bdi></span>{/if}
+                {#if c.phone}<span class="sub"><bdi>{phoneDisplay(c.phone)}</bdi></span>{/if}
                 {#if c.email}<span class="sub"><bdi>{c.email}</bdi></span>{/if}
               </span>
               <Icon name="chevron" size={20} />

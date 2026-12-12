@@ -230,7 +230,7 @@
 <Modal open={confirmDelete} title={t("child.deleteTitle")} onclose={() => (confirmDelete = false)}>
   <p class="mtext">
     {t("child.deleteText", { name: editing?.name ?? "", count: dosesOf(editing?.id ?? -1).length })}
-    {#if family.status?.in_family} {t("family.deleteNote")}{/if}
+    {#if family.status?.in_family}{" "}{t("family.deleteNote")}{/if}
   </p>
   <div class="mbtns">
     <button type="button" class="btn outline" onclick={() => (confirmDelete = false)}>{t("common.cancel")}</button>

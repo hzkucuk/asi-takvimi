@@ -241,7 +241,7 @@
 </Modal>
 
 <Modal open={del !== null} title={t("growth.delTitle")} onclose={() => (del = null)}>
-  <p class="mtext">{t("growth.delText")}{#if family.status?.in_family} {t("family.deleteNote")}{/if}</p>
+  <p class="mtext">{t("growth.delText")}{#if family.status?.in_family}{" "}{t("family.deleteNote")}{/if}</p>
   <div class="mbtns">
     <button type="button" class="btn outline" onclick={() => (del = null)}>{t("common.cancel")}</button>
     <button type="button" class="btn danger solid" disabled={busy} onclick={remove}>{t("common.delete")}</button>

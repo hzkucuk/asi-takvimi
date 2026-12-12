@@ -139,7 +139,7 @@
 <Modal open={confirmDelete} title={t("contactForm.deleteTitle")} onclose={() => (confirmDelete = false)}>
   <p class="mtext">
     {linked > 0 ? t("contactForm.deleteTextLinked", { name: editing?.name ?? "", count: linked }) : t("contactForm.deleteText", { name: editing?.name ?? "" })}
-    {#if family.status?.in_family} {t("family.deleteNote")}{/if}
+    {#if family.status?.in_family}{" "}{t("family.deleteNote")}{/if}
   </p>
   <div class="mbtns">
     <button type="button" class="btn outline" onclick={() => (confirmDelete = false)}>{t("common.cancel")}</button>
