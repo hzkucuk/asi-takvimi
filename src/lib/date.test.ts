@@ -97,6 +97,10 @@ describe("biçimleme", () => {
     expect(relativeDays(0)).toBe("Bugün");
     expect(relativeDays(1)).toBe("Yarın");
     expect(relativeDays(11)).toBe("11 gün sonra");
+    expect(relativeDays(-59)).toBe("59 gün gecikti");
+    expect(relativeDays(-60)).toBe("1 ay gecikti");
+    expect(relativeDays(-4670)).toBe("12 yıl gecikti");
+    expect(relativeDays(400)).toBe("13 ay sonra");
     expect(agoText(42)).toBe("42 gün önce");
     expect(agoText(1)).toBe("Dün");
   });

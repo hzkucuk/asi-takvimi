@@ -187,10 +187,13 @@ export function formatMonthYear(ym: string): string {
 
 /** days_left değerinden kısa ifade: "3 gün gecikti", "Bugün", "Yarın", "11 gün sonra". */
 export function relativeDays(n: number): string {
-  if (n < 0) return t("rel.late", { count: -n });
   if (n === 0) return t("rel.today");
   if (n === 1) return t("rel.tomorrow");
-  return t("rel.in", { count: n });
+  const a = Math.abs(n), late = n < 0;
+  // Uzun süreler gün olarak okunmaz ("4670 gün"): 2 aydan sonra ay, 2 yıldan sonra yıl.
+  if (a >= 730) return t(late ? "rel.lateYears" : "rel.inYears", { count: Math.floor(a / 365.25) });
+  if (a >= 60) return t(late ? "rel.lateMonths" : "rel.inMonths", { count: Math.floor(a / 30.44) });
+  return t(late ? "rel.late" : "rel.in", { count: a });
 }
 
 /** Bir tarihten bu yana geçen gün için ifade ("42 gün önce", "Bugün", "Dün"). */
