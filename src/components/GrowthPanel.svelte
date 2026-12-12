@@ -1,4 +1,5 @@
 <script lang="ts">
+  import DatePick from "../components/DatePick.svelte";
   import { family } from "../lib/family.svelte";
   import { onMount } from "svelte";
   import { api, type Growth, type GrowthCurves, type GrowthPercentiles, type MeasureResult } from "../lib/api";
@@ -215,8 +216,8 @@
 
 <Modal open={open} title={editing ? t("growth.edit") : t("growth.add")} onclose={() => (open = false)}>
   <form class="gform" onsubmit={save} novalidate>
-    <div class="field"><label for="g-d">{t("growth.date")}</label>
-      <input id="g-d" class="input" type="date" bind:value={date} max={app.today} min={child?.birth_date} /></div>
+    <div class="field"><span class="lbl">{t("growth.date")}</span>
+      <DatePick bind:value={date} max={app.today} min={child?.birth_date} label={t("growth.date")} /></div>
     <div class="field"><label for="g-w">{t("growth.weight")}</label>
       <input id="g-w" class="input" type="text" inputmode="decimal" autocomplete="off" bind:value={weight} /></div>
     <div class="field"><label for="g-l">{t("growth.length")}</label>

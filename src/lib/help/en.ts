@@ -269,7 +269,7 @@ const en: HelpPack<TopicId, HintId> = {
       steps: [
         "Add the Aşı Takvimi widget to your home screen: press and hold an empty spot and pick Aşı Takvimi from the widget list. It shows the next vaccine or a late one; tapping it opens the Today screen.",
         "On iPhone, call the app by name to Siri. The phrases are in Turkish: “Aşı Takvimi sıradaki aşı” (next vaccine) or “Aşı Takvimi ile Defne için sıradaki aşı”. Siri tells you the child's name and the next vaccine.",
-        "On Android, press and hold the app icon; the shortcuts **Sıradaki aşı** (next vaccine) and **Aşı kaydet** (record a vaccine) appear.",
+        "On Android, press and hold the app icon; the shortcuts **Sıradaki aşı** (next vaccine) and **Aşı kaydet** (record a vaccine) appear. You can also open the app by telling your voice assistant (Gemini or Google Assistant) “Open Aşı Takvimi”. Which assistant answers is set in your phone’s settings, under **Default apps** › **Digital assistant**.",
         "A voice command never saves anything by itself: “Aşı kaydet” only opens the record page, and you tap **Save** yourself.",
         "To change the language, open **App language** in **Settings** and choose System, Türkçe, English or العربية. Arabic reads right to left.",
       ],
@@ -640,6 +640,7 @@ const en: HelpPack<TopicId, HintId> = {
     "hint.backupReminder": "A backup password is required, and if it is forgotten the backup cannot be opened. Write it somewhere safe; family sync is not a substitute for a backup.",
     "hint.notifBattery": "On Android, if reminders do not arrive, set Aşı Takvimi to “Unrestricted” in the battery settings.",
     "hint.voice": "You can tell Siri “Aşı Takvimi sıradaki aşı”. A voice command never saves anything by itself.",
+    "hint.voiceAndroid": "You can tell Gemini or Google Assistant “Open Aşı Takvimi”. You choose which assistant answers in your phone’s settings. A voice command never saves anything by itself.",
   },
 };
 

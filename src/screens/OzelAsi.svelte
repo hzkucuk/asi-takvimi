@@ -1,4 +1,5 @@
 <script lang="ts">
+  import DatePick from "../components/DatePick.svelte";
   import { untrack } from "svelte";
   import Hint from "../components/Hint.svelte";
   import { api } from "../lib/api";
@@ -133,8 +134,8 @@
       </div>
 
       <div class="field">
-        <label for="ft">{t("custom.first")}</label>
-        <input id="ft" class="input" type="date" bind:value={first} min="1900-01-01" max="2200-12-31" />
+        <span class="lbl">{t("custom.first")}</span>
+        <DatePick bind:value={first} min={addMonths(app.today, -600)} max={addMonths(app.today, 240)} label={t("custom.first")} />
       </div>
 
       <div class="prev card">

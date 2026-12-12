@@ -41,6 +41,9 @@ const ar: Record<Key, Msg> = {
   "common.sep": "، ",
   "common.addChild": "إضافة طفل",
   "common.dash": "-",
+  "date.day": "اليوم",
+  "date.month": "الشهر",
+  "date.year": "السنة",
 
   "lang.label": "لغة التطبيق",
   "lang.system": "النظام",

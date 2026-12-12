@@ -1,4 +1,5 @@
 <script lang="ts">
+  const isAndroid = typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent);
   import { version } from "../../package.json";
   import { api } from "../lib/api";
   import { sourceSummary } from "../lib/catalog-i18n";
@@ -164,7 +165,7 @@
       </div>
     </section>
 
-    <Hint id="hint.voice" />
+    <Hint id={isAndroid ? "hint.voiceAndroid" : "hint.voice"} />
   </div>
   <BottomNav active="ayarlar" />
 </main>

@@ -68,6 +68,7 @@ export const HINT_TOPIC: Record<HintId, TopicId> = {
   "hint.backupReminder": "yedek",
   "hint.notifBattery": "sorun-bildirim",
   "hint.voice": "kisayollar",
+  "hint.voiceAndroid": "kisayollar",
 };
 
 export interface SectionGroup {

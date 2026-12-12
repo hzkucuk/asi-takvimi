@@ -10,6 +10,7 @@
   import Avatar from "../components/Avatar.svelte";
   import BackButton from "../components/BackButton.svelte";
   import Icon from "../components/Icon.svelte";
+  import DatePick from "../components/DatePick.svelte";
   import Hint from "../components/Hint.svelte";
   import Modal from "../components/Modal.svelte";
   import { acquirePages, profileSrc, removeProfile, setProfileFromPage } from "../lib/photos.svelte";
@@ -179,8 +180,8 @@
     </div>
 
     <div class="field">
-      <label for="dt">{t("child.birth")}</label>
-      <input id="dt" class="input" type="date" bind:value={birth} max={app.today} min="1900-01-01" />
+      <span class="lbl" id="dt-l">{t("child.birth")}</span>
+      <DatePick bind:value={birth} max={app.today} min="1900-01-01" label={t("child.birth")} />
       {#if hint}<span class="hint" aria-live="polite">{hint}</span>{/if}
       {#if editing}<span class="hint">{t("child.birthChangeHint")}</span>{/if}
     </div>

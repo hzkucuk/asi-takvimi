@@ -20,6 +20,9 @@ const tr = {
   "common.sep": ", ",
   "common.addChild": "Çocuk ekle",
   "common.dash": "-",
+  "date.day": "Gün",
+  "date.month": "Ay",
+  "date.year": "Yıl",
 
   // Dil seçimi
   "lang.label": "Uygulama dili",

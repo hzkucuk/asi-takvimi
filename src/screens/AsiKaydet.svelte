@@ -1,4 +1,5 @@
 <script lang="ts">
+  import DatePick from "../components/DatePick.svelte";
   import { onMount, untrack } from "svelte";
   import { api, type Dose, type DoseStatus } from "../lib/api";
   import { doseLabel, doseVaccineName, ineligibleText, periodLabel } from "../lib/catalog-i18n";
@@ -272,8 +273,8 @@
             {/each}
           </div>
           {#if choice === "other"}
-            <input
-              class="input small" type="date" aria-label={status === "done" ? t("record.aria.doneDate") : t("record.aria.newDate")}
+            <DatePick
+              small label={status === "done" ? t("record.aria.doneDate") : t("record.aria.newDate")}
               bind:value={custom} max={status === "done" ? app.today : undefined}
               min={status === "done" ? child?.birth_date : app.today}
             />

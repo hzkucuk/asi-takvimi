@@ -269,7 +269,7 @@ const tr = {
       steps: [
         "Ana ekranınıza Aşı Takvimi widget'ını ekleyin: boş bir yere uzun basın, widget listesinden Aşı Takvimi'ni seçin. Widget sıradaki aşıyı ya da gecikmeyi gösterir; dokununca Bugün ekranı açılır.",
         "iPhone'da Siri'ye uygulamanın adıyla seslenin: “Aşı Takvimi sıradaki aşı” ya da “Aşı Takvimi ile Defne için sıradaki aşı”. Siri çocuğun adını ve sıradaki aşıyı söyler.",
-        "Android'de uygulama simgesine uzun basın; **Sıradaki aşı** ve **Aşı kaydet** kısayolları çıkar.",
+        "Android'de uygulama simgesine uzun basın; **Sıradaki aşı** ve **Aşı kaydet** kısayolları çıkar. Sesli asistanınıza (Gemini ya da Google Asistan) “Aşı Takvimi’ni aç” diyerek de uygulamayı açabilirsiniz. Hangi asistanın kullanılacağı telefonun ayarlarında, **Varsayılan uygulamalar** altında **Dijital asistan** bölümünden seçilir.",
         "Sesli komut hiçbir şeyi kendiliğinden kaydetmez: “Aşı kaydet” yalnızca kayıt sayfasını açar, kaydetmek için **Kaydet**'e siz dokunursunuz.",
         "Dili değiştirmek için **Ayarlar**'da **Uygulama dili**'ni açın ve Sistem, Türkçe, English ya da العربية'yi seçin. Arapçada ekran sağdan sola akar.",
       ],
@@ -640,6 +640,7 @@ const tr = {
     "hint.backupReminder": "Yedek parolası zorunludur ve unutulursa yedek açılamaz. Parolayı güvenli bir yere yazın; aile eşitlemesi yedeğin yerini tutmaz.",
     "hint.notifBattery": "Android'de hatırlatmalar gelmiyorsa pil ayarlarından Aşı Takvimi'ni “kısıtlama yok” yapın.",
     "hint.voice": "Siri'ye “Aşı Takvimi sıradaki aşı” diyebilirsiniz. Sesli komut hiçbir şeyi kendiliğinden kaydetmez.",
+    "hint.voiceAndroid": "Gemini’ye ya da Google Asistan’a “Aşı Takvimi’ni aç” diyebilirsiniz. Hangi asistanın açılacağını telefonun ayarlarından seçersiniz. Sesli komut hiçbir şeyi kendiliğinden kaydetmez.",
   },
 } satisfies HelpPack<string, string>;
 

@@ -20,6 +20,9 @@ const en: Record<Key, Msg> = {
   "common.sep": ", ",
   "common.addChild": "Add child",
   "common.dash": "-",
+  "date.day": "Day",
+  "date.month": "Month",
+  "date.year": "Year",
 
   "lang.label": "App language",
   "lang.system": "System",

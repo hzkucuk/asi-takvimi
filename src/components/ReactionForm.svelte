@@ -1,4 +1,5 @@
 <script lang="ts">
+  import DatePick from "../components/DatePick.svelte";
   import { untrack } from "svelte";
   import { api, type Reaction, type Symptom } from "../lib/api";
   import { doseLabel, doseVaccineName } from "../lib/catalog-i18n";
@@ -66,8 +67,8 @@
 </script>
 
 <form class="rform" onsubmit={save} novalidate>
-  <div class="field"><label for="r-d">{t("after.date")}</label>
-    <input id="r-d" class="input" type="date" bind:value={date} max={app.today} min={child?.birth_date} /></div>
+  <div class="field"><span class="lbl">{t("after.date")}</span>
+    <DatePick bind:value={date} max={app.today} min={child?.birth_date} label={t("after.date")} /></div>
   <div class="field"><label for="r-f">{t("after.fever")} <span class="mut">{t("common.optional")}</span></label>
     <input id="r-f" class="input" type="text" inputmode="decimal" autocomplete="off" placeholder={t("after.feverPh")} bind:value={fever} /></div>
   <fieldset>
