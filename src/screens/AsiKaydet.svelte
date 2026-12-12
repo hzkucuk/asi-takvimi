@@ -350,6 +350,8 @@
     border-radius: 28px 28px 0 0; padding: 10px calc(20px + env(safe-area-inset-right, 0px)) calc(var(--inset-bottom) + 24px) calc(20px + env(safe-area-inset-left, 0px));
     display: flex; flex-direction: column; gap: 16px; outline: none; animation: rise 0.22s ease-out;
   }
+  /* İçerik uzayınca öğeler sıkışmasın (düğmeler eziliyordu); pencere kaydırılır. */
+  .sheet > :global(*) { flex-shrink: 0; }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
   @keyframes rise { from { transform: translateY(24px); opacity: 0.4; } to { transform: none; opacity: 1; } }
   .grab { width: 40px; height: 5px; border-radius: 3px; background: var(--line-strong); align-self: center; flex-shrink: 0; }

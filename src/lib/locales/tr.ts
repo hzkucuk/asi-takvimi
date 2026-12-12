@@ -573,6 +573,7 @@ const tr = {
   "growth.pct.below": "3. persentilin altında",
   "growth.pct.above": "97. persentilin üzerinde",
   "growth.outside": "Bu ölçüm referans aralığının dışında; aile hekiminizle konuşun.",
+  "growth.over5": "DSÖ büyüme eğrileri 0-5 yaş içindir. 5 yaştan sonraki ölçümler aşağıdaki listede durur ama grafikte gösterilmez.",
   "growth.legend": "Bantlar: 3., 15., 50., 85. ve 97. persentil eğrileri arası.",
   "growth.noGender": "Persentil eğrileri için çocuğun cinsiyeti gerekir.",
   "growth.setGender": "Cinsiyeti düzenle",

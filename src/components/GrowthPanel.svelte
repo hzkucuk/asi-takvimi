@@ -45,6 +45,8 @@
   ];
 
   const pctById = $derived(new Map((pcts?.items ?? []).map((i) => [i.growth_id, i])));
+  // DSÖ eğrileri 0-60 ay: bütün ölçümler 5 yaştan sonraysa grafik boş kalır, yerine not gösterilir.
+  const allOver5 = $derived((pcts?.items ?? []).length > 0 && (pcts?.items ?? []).every((i) => i.age_months > 60));
   const points = $derived(
     (pcts?.items ?? []).flatMap((i) => {
       const r = i[measure];
@@ -166,7 +168,9 @@
     <p class="empty-note">{t("growth.empty")}</p>
   {/if}
 
-  {#if curves?.available && list.length > 0}
+  {#if allOver5}
+    <div class="warncard" role="note"><Icon name="info" size={22} /><p>{t("growth.over5")}</p></div>
+  {:else if curves?.available && list.length > 0}
     <div class="card chartcard">
       <div class="seg msel" role="group" aria-label={t("growth.measure")}>
         {#each MEASURES as m (m.id)}
@@ -196,7 +200,7 @@
         {@const p = pctById.get(g.id)}
         <li>
           <button type="button" class="row-b" onclick={() => startForm(g)}>
-            <span class="rd">{formatLong(g.measured_on)}{#if p} · <span class="mut">{t("growth.ageM", { count: Math.round(p.age_months) })}</span>{/if}</span>
+            <span class="rd">{formatLong(g.measured_on)}{#if p}{" · "}<span class="mut">{t("growth.ageM", { count: Math.round(p.age_months) })}</span>{/if}</span>
             <span class="rv">
               {#if g.weight_g != null}<span>{t("growth.kg", { v: dec1(gToKg(g.weight_g)) })}{#if p?.weight} <small>{pctText(p.weight)}</small>{/if}</span>{/if}
               {#if g.length_mm != null}<span>{t("growth.cm", { v: dec1(mmToCm(g.length_mm)) })}{#if p?.length} <small>{pctText(p.length)}</small>{/if}</span>{/if}

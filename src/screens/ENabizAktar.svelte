@@ -117,8 +117,8 @@
                   <b>{it.name} · {doseLabel(it.label)}</b>
                   <span>
                     {formatShort(it.date)}
-                    {#if appName(it)} · {t("enabiz.inApp", { name: appName(it) })}{/if}
-                    {#if it.action === "differs" && it.existing_date} · {t("enabiz.existing", { date: formatShort(it.existing_date) })}{/if}
+                    {#if appName(it)}{" · "}{t("enabiz.inApp", { name: appName(it) })}{/if}
+                    {#if it.action === "differs" && it.existing_date}{" · "}{t("enabiz.existing", { date: formatShort(it.existing_date) })}{/if}
                   </span>
                 </span>
               </label>

@@ -557,6 +557,7 @@ const en: Record<Key, Msg> = {
   "growth.pct.below": "Below the 3rd percentile",
   "growth.pct.above": "Above the 97th percentile",
   "growth.outside": "This measurement is outside the reference range; talk to your family doctor.",
+  "growth.over5": "The WHO growth curves cover ages 0 to 5. Measurements after age 5 stay in the list below but are not shown on the chart.",
   "growth.legend": "Bands lie between the 3rd, 15th, 50th, 85th and 97th percentile curves.",
   "growth.noGender": "The child's sex is needed to show percentile curves.",
   "growth.setGender": "Edit child to set sex",
