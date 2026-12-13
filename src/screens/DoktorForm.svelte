@@ -9,6 +9,7 @@
   import BackButton from "../components/BackButton.svelte";
   import Icon from "../components/Icon.svelte";
   import Modal from "../components/Modal.svelte";
+  import { emailValid, phoneValid } from "../lib/phone";
 
   interface Props { editId?: number | null }
   let { editId = null }: Props = $props();
@@ -28,27 +29,41 @@
   let email = $state(initial?.email ?? "");
   let note = $state(initial?.note ?? "");
   let error = $state("");
+  type Field = "name" | "phone" | "email" | "note";
+  let errs = $state<Partial<Record<Field, string>>>({});
+  const IDS: Record<Field, string> = { name: "dk-ad", phone: "dk-tel", email: "dk-mail", note: "dk-not" };
   let busy = $state(false);
   let confirmDelete = $state(false);
 
   const linked = $derived(editing ? app.children.filter((c) => c.doctor_id === editing.id).length : 0);
   const len = (s: string) => Array.from(s).length;
 
-  function validate(): string {
-    const n = name.trim();
-    if (n.length < 1) return t("contactForm.err.name");
-    if (len(n) > 80) return t("contactForm.err.nameLong", { max: 80 });
-    if (len(phone.trim()) > 30) return t("contactForm.err.phone");
-    if (len(email.trim()) > 120) return t("contactForm.err.email");
-    if (len(note.trim()) > 200) return t("contactForm.err.note", { max: 200 });
-    return "";
+  /** Her alanın hatası kendi altında; hepsi birden gösterilir. Son denetim yine arka uçta. */
+  function validate(): Partial<Record<Field, string>> {
+    const out: Partial<Record<Field, string>> = {};
+    const n = name.trim(), p = phone.trim(), m = email.trim();
+    if (n.length < 1) out.name = t("contactForm.err.name");
+    else if (len(n) > 80) out.name = t("contactForm.err.nameLong", { max: 80 });
+    if (len(p) > 30) out.phone = t("contactForm.err.phone");
+    else if (p && !phoneValid(p)) out.phone = t("contactForm.err.phoneBad");
+    if (len(m) > 120) out.email = t("contactForm.err.email");
+    else if (m && !emailValid(m)) out.email = t("contactForm.err.emailBad");
+    if (len(note.trim()) > 200) out.note = t("contactForm.err.note", { max: 200 });
+    return out;
+  }
+
+  /** Alan düzeltilince o alanın hatası hemen kalkar. */
+  function clear(f: Field) {
+    if (errs[f]) { const { [f]: _, ...rest } = errs; errs = rest; }
   }
 
   async function submit(ev: SubmitEvent) {
     ev.preventDefault();
     if (busy) return;
-    error = validate();
-    if (error) return;
+    error = "";
+    errs = validate();
+    const first = (Object.keys(IDS) as Field[]).find((f) => errs[f]);
+    if (first) { document.getElementById(IDS[first])?.focus(); return; }
     busy = true;
     try {
       const input = {
@@ -94,7 +109,8 @@
 
     <div class="field">
       <label for="dk-ad">{t("contactForm.name")}</label>
-      <input id="dk-ad" class="input" type="text" bind:value={name} placeholder={t("contactForm.namePh")} maxlength="80" autocomplete="off" enterkeyhint="next" />
+      <input id="dk-ad" class="input" type="text" bind:value={name} oninput={() => clear("name")} aria-invalid={errs.name ? "true" : undefined} aria-describedby={errs.name ? "dk-ad-e" : undefined} placeholder={t("contactForm.namePh")} maxlength="80" autocomplete="off" enterkeyhint="next" />
+      {#if errs.name}<span id="dk-ad-e" class="err">{errs.name}</span>{/if}
     </div>
 
     <fieldset>
@@ -108,19 +124,20 @@
 
     <div class="field">
       <label for="dk-tel">{t("contactForm.phone")} <span class="opt">{t("common.optional")}</span></label>
-      <input id="dk-tel" class="input" type="tel" dir="auto" inputmode="tel" autocomplete="tel" bind:value={phone} placeholder="0532 123 45 67" maxlength="30" enterkeyhint="next" />
-      <span class="hint">{t("contactForm.phoneHint")}</span>
+      <input id="dk-tel" class="input" type="tel" dir="auto" inputmode="tel" autocomplete="tel" bind:value={phone} oninput={() => clear("phone")} aria-invalid={errs.phone ? "true" : undefined} aria-describedby={errs.phone ? "dk-tel-e" : undefined} placeholder="0532 123 45 67" maxlength="30" enterkeyhint="next" />
+      {#if errs.phone}<span id="dk-tel-e" class="err">{errs.phone}</span>{:else}<span class="hint">{t("contactForm.phoneHint")}</span>{/if}
     </div>
 
     <div class="field">
       <label for="dk-mail">{t("contactForm.email")} <span class="opt">{t("common.optional")}</span></label>
-      <input id="dk-mail" class="input" type="email" dir="auto" inputmode="email" autocomplete="email" bind:value={email} placeholder={t("contactForm.emailPh")} maxlength="120" enterkeyhint="next" />
+      <input id="dk-mail" class="input" type="email" dir="auto" inputmode="email" autocomplete="email" bind:value={email} oninput={() => clear("email")} aria-invalid={errs.email ? "true" : undefined} aria-describedby={errs.email ? "dk-mail-e" : undefined} placeholder={t("contactForm.emailPh")} maxlength="120" enterkeyhint="next" />
+      {#if errs.email}<span id="dk-mail-e" class="err">{errs.email}</span>{/if}
     </div>
 
     <div class="field">
       <label for="dk-not">{t("contactForm.note")} <span class="opt">{t("common.optional")}</span></label>
-      <textarea id="dk-not" class="input" rows="3" bind:value={note} maxlength="200" placeholder={t("contactForm.notePh")}></textarea>
-      <span class="hint">{len(note)}/200</span>
+      <textarea id="dk-not" class="input" rows="3" bind:value={note} oninput={() => clear("note")} aria-invalid={errs.note ? "true" : undefined} maxlength="200" placeholder={t("contactForm.notePh")}></textarea>
+      {#if errs.note}<span class="err">{errs.note}</span>{:else}<span class="hint">{len(note)}/200</span>{/if}
     </div>
 
     {#if error}<p class="err" role="alert">{error}</p>{/if}

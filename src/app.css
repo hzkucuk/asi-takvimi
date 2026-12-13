@@ -263,6 +263,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offs
   padding: 0 16px; font-size: 16px; font-family: var(--font-body); color: var(--text); width: 100%;
 }
 .input::placeholder { color: var(--text-2); opacity: 0.8; }
+.input[aria-invalid="true"] { border-color: var(--warn); }
 textarea.input { height: auto; padding: 12px 14px; resize: none; }
 .hint { font-size: 13px; color: var(--text-2); line-height: 1.45; }
 .err { font-size: 14px; line-height: 1.4; color: var(--warn); font-weight: 600; }

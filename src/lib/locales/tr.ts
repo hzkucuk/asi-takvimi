@@ -420,6 +420,8 @@ const tr = {
   "contactForm.err.nameLong": "Ad en fazla {max} karakter olabilir.",
   "contactForm.err.phone": "Telefon numarası çok uzun.",
   "contactForm.err.email": "E-posta adresi çok uzun.",
+  "contactForm.err.phoneBad": "Geçerli bir telefon numarası girin (ör. 0532 123 45 67 ya da +49 151 2345678).",
+  "contactForm.err.emailBad": "Geçerli bir e-posta adresi girin.",
   "contactForm.err.note": "Not en fazla {max} karakter olabilir.",
   "contactForm.saved": "Değişiklikler kaydedildi.",
   "contactForm.added": "Kişi eklendi.",

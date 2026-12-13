@@ -408,6 +408,8 @@ const en: Record<Key, Msg> = {
   "contactForm.err.nameLong": "The name can be at most {max} characters.",
   "contactForm.err.phone": "The phone number is too long.",
   "contactForm.err.email": "The email address is too long.",
+  "contactForm.err.phoneBad": "Enter a valid phone number (e.g. 0532 123 45 67 or +49 151 2345678).",
+  "contactForm.err.emailBad": "Enter a valid email address.",
   "contactForm.err.note": "The note can be at most {max} characters.",
   "contactForm.saved": "Changes saved.",
   "contactForm.added": "Contact added.",

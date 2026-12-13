@@ -434,6 +434,8 @@ const ar: Record<Key, Msg> = {
   "contactForm.err.nameLong": "يجب ألا يزيد الاسم عن {max} حرفًا.",
   "contactForm.err.phone": "رقم الهاتف طويل جدًا.",
   "contactForm.err.email": "عنوان البريد الإلكتروني طويل جدًا.",
+  "contactForm.err.phoneBad": "أدخل رقم هاتف صالحًا (مثل 0532 123 45 67 أو ‎+49 151 2345678).",
+  "contactForm.err.emailBad": "أدخل عنوان بريد إلكتروني صالحًا.",
   "contactForm.err.note": "يجب ألا تزيد الملاحظة عن {max} حرفًا.",
   "contactForm.saved": "تم حفظ التغييرات.",
   "contactForm.added": "تمت إضافة جهة الاتصال.",
