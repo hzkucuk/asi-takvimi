@@ -16,6 +16,14 @@
    "ad": "Altılı karma (DaBT-İPA-Hib-HepB)",
    "kisa_ad": "Altılı karma",
    "tam_ad": "DaBT-İPA-Hib-HepB (Difteri, asellüler boğmaca, tetanos, inaktif polio, Hib, Hepatit B) altılı karma aşı",
+   "hastaliklar": [
+    "difteri",
+    "tetanos",
+    "bogmaca",
+    "polio",
+    "hib",
+    "hepb"
+   ],
    "aciklama": "Tek iğneyle difteri, boğmaca, tetanos, çocuk felci, Hib (menenjit/zatürre yapan bakteri) ve hepatit B'ye karşı korur.",
    "kaynak_not": "Doz zamanları 2, 4 ve 11. ay; zamanında yapılması özellikle vurgulanıyor. Hepatit B doğumda yalnızca HBsAg pozitif annelerin bebeklerine.",
    "ceviri": {
@@ -63,6 +71,9 @@
    "ad": "Zatürre (Pnömokok)",
    "kisa_ad": "KPA",
    "tam_ad": "Konjuge Pnömokok Aşısı (KPA)",
+   "hastaliklar": [
+    "pnomokok"
+   ],
    "aciklama": "Pnömokok bakterisinin yol açtığı zatürre, menenjit ve kulak enfeksiyonu gibi ağır hastalıklara karşı korur.",
    "kaynak_not": "Doz şeması aşı ruhsatına göre.",
    "ceviri": {
@@ -110,6 +121,9 @@
    "ad": "Rotavirüs",
    "kisa_ad": "Rotavirüs",
    "tam_ad": "Rotavirüs Aşısı (ağızdan)",
+   "hastaliklar": [
+    "rota"
+   ],
    "aciklama": "Ağızdan damla olarak verilir; bebeklerde ağır ishale yol açan rotavirüse karşı korur.",
    "ceviri": {
     "en": {
@@ -149,6 +163,9 @@
    "ad": "Menenjit B (Meningokok B)",
    "kisa_ad": "Men B",
    "tam_ad": "Meningokok B Aşısı (MenB)",
+   "hastaliklar": [
+    "menb"
+   ],
    "aciklama": "B grubu meningokok bakterisinin yol açtığı menenjit ve kan zehirlenmesine karşı korur.",
    "ceviri": {
     "en": {
@@ -193,6 +210,9 @@
    "ad": "Menenjit C (Meningokok C)",
    "kisa_ad": "Men C",
    "tam_ad": "Meningokok C Aşısı (MenC)",
+   "hastaliklar": [
+    "menc"
+   ],
    "aciklama": "C grubu meningokok bakterisinin yol açtığı menenjit ve kan zehirlenmesine karşı korur.",
    "ceviri": {
     "en": {
@@ -230,6 +250,9 @@
    "ad": "Menenjit ACWY (Meningokok ACWY)",
    "kisa_ad": "Men ACWY",
    "tam_ad": "Meningokok ACWY Aşısı (A, C, W, Y grupları)",
+   "hastaliklar": [
+    "menacwy"
+   ],
    "aciklama": "A, C, W ve Y grubu meningokok bakterilerinin yol açtığı menenjit ve kan zehirlenmesine karşı korur.",
    "ceviri": {
     "en": {
@@ -261,6 +284,11 @@
    "ad": "Kızamık-Kızamıkçık-Kabakulak (TV)",
    "kisa_ad": "TV",
    "tam_ad": "KKK (Kızamık, Kızamıkçık, Kabakulak) Aşısı",
+   "hastaliklar": [
+    "kizamik",
+    "kizamikcik",
+    "kabakulak"
+   ],
    "aciklama": "Kızamık, kızamıkçık ve kabakulak hastalıklarına karşı tek aşıyla korur.",
    "ceviri": {
     "en": {
@@ -300,6 +328,9 @@
    "ad": "Su çiçeği",
    "kisa_ad": "Su çiçeği",
    "tam_ad": "Suçiçeği (Varisella) Aşısı",
+   "hastaliklar": [
+    "sucicegi"
+   ],
    "aciklama": "Su çiçeği hastalığına karşı korur.",
    "ceviri": {
     "en": {
@@ -339,6 +370,12 @@
    "ad": "DaBT-İPA (4'lü rapel)",
    "kisa_ad": "4'lü rapel",
    "tam_ad": "DaBT-İPA (Difteri, asellüler boğmaca, tetanos, inaktif polio) Rapel",
+   "hastaliklar": [
+    "difteri",
+    "tetanos",
+    "bogmaca",
+    "polio"
+   ],
    "aciklama": "Pekiştirme dozu; difteri, boğmaca, tetanos ve çocuk felcine karşı korumayı tazeler.",
    "ceviri": {
     "en": {
@@ -370,6 +407,10 @@
    "ad": "Td (Tetanos-difteri)",
    "kisa_ad": "Td",
    "tam_ad": "Td (Erişkin tipi Tetanos-difteri) Aşısı Rapel",
+   "hastaliklar": [
+    "difteri",
+    "tetanos"
+   ],
    "aciklama": "Ergenlik döneminde tetanos ve difteriye karşı koruma tazelenir.",
    "ceviri": {
     "en": {
@@ -400,6 +441,9 @@
    "ad": "HPV (Human Papilloma Virüsü)",
    "kisa_ad": "HPV",
    "tam_ad": "HPV (Human Papilloma Virüsü) Aşısı",
+   "hastaliklar": [
+    "hpv"
+   ],
    "aciklama": "Rahim ağzı kanseri ve diğer bazı kanserlerle genital siğillere yol açan HPV virüsüne karşı korur.",
    "ceviri": {
     "en": {

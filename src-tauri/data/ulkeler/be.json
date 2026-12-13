@@ -16,6 +16,14 @@
    "ad": "Altılı karma (IPV-DTPa-Hib-HBV)",
    "kisa_ad": "Altılı karma",
    "tam_ad": "DaBT-İPA-Hib-HepB (Difteri, asellüler boğmaca, tetanos, inaktif polio, Hib, Hepatit B) altılı karma aşı",
+   "hastaliklar": [
+    "difteri",
+    "tetanos",
+    "bogmaca",
+    "polio",
+    "hib",
+    "hepb"
+   ],
    "aciklama": "Tek iğneyle difteri, boğmaca, tetanos, çocuk felci, Hib (menenjit/zatürre yapan bakteri) ve hepatit B'ye karşı korur.",
    "kaynak_not": "Çocuk felci aşısı Belçika'da yasal olarak zorunlu tek aşıdır (18 aydan önce 3 doz; kayıt belediyeye).",
    "ceviri": {
@@ -71,6 +79,9 @@
    "ad": "Zatürre (Pnömokok, PCV13)",
    "kisa_ad": "KPA",
    "tam_ad": "Konjuge Pnömokok Aşısı (KPA)",
+   "hastaliklar": [
+    "pnomokok"
+   ],
    "aciklama": "Pnömokok bakterisinin yol açtığı zatürre, menenjit ve kulak enfeksiyonu gibi ağır hastalıklara karşı korur.",
    "ceviri": {
     "en": {
@@ -117,6 +128,11 @@
    "ad": "Kızamık-Kızamıkçık-Kabakulak (MBR)",
    "kisa_ad": "MBR",
    "tam_ad": "KKK (Kızamık, Kızamıkçık, Kabakulak) Aşısı",
+   "hastaliklar": [
+    "kizamik",
+    "kizamikcik",
+    "kabakulak"
+   ],
    "aciklama": "Kızamık, kızamıkçık ve kabakulak hastalıklarına karşı tek aşıyla korur.",
    "ceviri": {
     "en": {
@@ -156,6 +172,9 @@
    "ad": "Menenjit ACWY (Meningokok ACWY)",
    "kisa_ad": "Men ACWY",
    "tam_ad": "Meningokok ACWY Aşısı (A, C, W, Y grupları)",
+   "hastaliklar": [
+    "menacwy"
+   ],
    "aciklama": "A, C, W ve Y grubu meningokok bakterilerinin yol açtığı menenjit ve kan zehirlenmesine karşı korur.",
    "ceviri": {
     "en": {
@@ -195,6 +214,12 @@
    "ad": "DaBT-İPA rapeli (IPV-dTpa)",
    "kisa_ad": "4'lü rapel",
    "tam_ad": "DaBT-İPA (Difteri, asellüler boğmaca, tetanos, inaktif polio) Rapel",
+   "hastaliklar": [
+    "difteri",
+    "tetanos",
+    "bogmaca",
+    "polio"
+   ],
    "aciklama": "Pekiştirme dozu; difteri, boğmaca, tetanos ve çocuk felcine karşı korumayı tazeler.",
    "ceviri": {
     "en": {
@@ -225,6 +250,9 @@
    "ad": "HPV (Human Papilloma Virüsü)",
    "kisa_ad": "HPV",
    "tam_ad": "HPV (Human Papilloma Virüsü) Aşısı",
+   "hastaliklar": [
+    "hpv"
+   ],
    "aciklama": "Rahim ağzı kanseri ve diğer bazı kanserlerle genital siğillere yol açan HPV virüsüne karşı korur.",
    "ceviri": {
     "en": {
@@ -265,6 +293,11 @@
    "ad": "dBT (ergen rapeli)",
    "kisa_ad": "dBT rapel",
    "tam_ad": "dBT (Difteri, boğmaca, tetanos; azaltılmış doz) Rapel",
+   "hastaliklar": [
+    "difteri",
+    "tetanos",
+    "bogmaca"
+   ],
    "aciklama": "Ergenlikte difteri, boğmaca ve tetanosa karşı korumayı tazeler.",
    "ceviri": {
     "en": {
@@ -296,6 +329,9 @@
    "ad": "Rotavirüs",
    "kisa_ad": "Rotavirüs",
    "tam_ad": "Rotavirüs Aşısı (ağızdan)",
+   "hastaliklar": [
+    "rota"
+   ],
    "aciklama": "Ağızdan damla olarak verilir; bebeklerde ağır ishale yol açan rotavirüse karşı korur.",
    "ceviri": {
     "en": {

@@ -2,6 +2,7 @@
   import { app } from "../lib/state.svelte";
   import { countryName, countryOf, localizeVaccine, sourceSummary } from "../lib/catalog-i18n";
   import CountrySource from "../components/CountrySource.svelte";
+  import TurkeyDiff from "../components/TurkeyDiff.svelte";
   import { lowerLocale, t } from "../lib/i18n.svelte";
   import BottomNav from "../components/BottomNav.svelte";
   import SourceLinks from "../components/SourceLinks.svelte";
@@ -63,6 +64,10 @@
     {:else}
       <p class="none">{t("guide.noResult", { q: q.trim() })}</p>
     {/each}
+
+    {#if !needle && country !== "TR"}
+      <TurkeyDiff {country} />
+    {/if}
 
     {#if !needle}
       <h2 class="subh sec">{t("guide.otherHeading")}</h2>

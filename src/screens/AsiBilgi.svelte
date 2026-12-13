@@ -1,6 +1,7 @@
 <script lang="ts">
   import { app, dosesOf } from "../lib/state.svelte";
-  import { countryName, countryOf, doseLabel, localizeVaccine, periodLabel, sourceSummary } from "../lib/catalog-i18n";
+  import { countryName, countryOf, diffSide, diseaseList, doseLabel, localizeVaccine, periodLabel, sourceSummary } from "../lib/catalog-i18n";
+  import { vaccineVsTurkey } from "../lib/country-diff";
   import CountrySource from "../components/CountrySource.svelte";
   import { t } from "../lib/i18n.svelte";
   import { diffDays, formatDayMonth, relativeDays } from "../lib/date";
@@ -32,6 +33,11 @@
   $effect(() => { if (childId !== null) app.activeChildId = childId; });
   const doses = $derived(childId === null ? [] : dosesOf(childId).filter((d) => d.vaccine_code === kod));
   const nextDose = $derived(doses.find(isPending));
+  // Ülke aşısıysa: koruduğu hastalıklar Türkiye takviminde var mı, kaç doz.
+  const vsTR = $derived.by(() => {
+    const v = app.index.vaccines.get(kod);
+    return v ? vaccineVsTurkey(app.catalog?.asilar ?? [], v) : [];
+  });
 </script>
 
 <main class="screen">
@@ -87,6 +93,15 @@
         {#if !child}<p class="hint">{t("vaccine.addChildHint")}</p>{/if}
       </section>
 
+      {#if vsTR.length}
+        <section class="card vs">
+          <h2>{t("diff.vsTitle")}</h2>
+          {#each vsTR as r (r.diseases.join())}
+            <p><b>{diseaseList(r.diseases)}:</b> {r.tr ? t("diff.inTR", { side: diffSide(r.tr) }) : t("diff.notInTR")}</p>
+          {/each}
+        </section>
+      {/if}
+
       <p class="mini">{t("vaccine.minInterval")}</p>
 
       <section class="warn">
@@ -136,6 +151,9 @@
   .warn { display: flex; gap: 12px; background: var(--warn-soft); border: 1px solid var(--warn-line); border-radius: 16px; padding: 14px; color: var(--warn); }
   .warn p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--warn-ink); }
   .warn :global(svg) { flex-shrink: 0; }
+  .vs { border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .vs p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+  .vs b { font-weight: 600; color: var(--text); }
   .mini { font-size: 14px; line-height: 1.5; color: var(--text-2); }
   .src { font-size: 12px; line-height: 1.5; color: var(--text-2); }
   .none { color: var(--text-2); }

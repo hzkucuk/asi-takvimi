@@ -3,7 +3,7 @@
   // Adres Rust'taki gömülü katalogdan açılır; burada yalnızca görünen alan adı durur.
   import { api, type CatalogCountry } from "../lib/api";
   import { countryName } from "../lib/catalog-i18n";
-  import { errorText, t } from "../lib/i18n.svelte";
+  import { errorText, i18n, t } from "../lib/i18n.svelte";
   import { showToast } from "../lib/toast.svelte";
   import Icon from "./Icon.svelte";
 
@@ -28,6 +28,9 @@
   }
 </script>
 
+{#if country.duyuru}
+  <p class="notice">{country.duyuru[i18n.lang as "tr" | "en" | "ar"] ?? country.duyuru.tr}</p>
+{/if}
 <p class="src">{t("country.source", { country: countryName(country), version: country.surum })}</p>
 {#if host}
   <button type="button" class="link" disabled={busy} aria-label={t("src.openAria", { name: t("country.sourceLink") })} onclick={open}>
@@ -41,6 +44,7 @@
 
 <style>
   .src { font-size: 12px; line-height: 1.5; color: var(--text-2); margin: 0; }
+  .notice { font-size: 13px; line-height: 1.5; color: var(--warn-ink); background: var(--warn-soft); border: 1px solid var(--warn-line); border-radius: 12px; padding: 10px 12px; margin: 0 0 8px; }
   .link {
     width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px;
     min-height: 44px; padding: 8px 12px; border-radius: 12px;

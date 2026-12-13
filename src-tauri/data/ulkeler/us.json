@@ -7,8 +7,13 @@
  },
  "bolge": "amerika",
  "surum": "2025",
- "kaynak_ozet": "CDC 'Child and Adolescent Immunization Schedule by Age' (Recommendations for Ages 18 Years or Younger, United States, 2025; ek 2 Temmuz 2025'te güncellendi) ve Notlar sayfası. DİKKAT: HHS/CDC 5 Ocak 2026'da takvimi değiştirdi (tüm çocuklar için önerilen liste 11 hastalığa indi; rotavirüs, hepatit A, hepatit B, meningokok, grip ve COVID-19 ortak karar/risk grubuna alındı, HPV tek doza düşürüldü). Bu dosya CDC sayfasında doğrulanabilen 2025 sürümüne göredir; 2026 değişikliğinin ayrıntılı metnine ulaşılamadı. Amerikan Pediatri Akademisi eski önerileri sürdürüyor.",
+ "kaynak_ozet": "CDC 'Child and Adolescent Immunization Schedule by Age' (Recommendations for Ages 18 Years or Younger, United States, 2025; ek 2 Temmuz 2025'te güncellendi) ve Notlar sayfası. Aralık 2026 itibarıyla yürürlükteki takvim budur: HHS/CDC'nin 5 Ocak 2026 değişikliği (tüm çocuklar için önerilen liste 11 hastalığa indi; grip, rotavirüs, hepatit A, hepatit B, meningokok ve RSV ortak karar ya da risk grubuna alındı; HPV tek doza düşürüldü) 16 Mart 2026'da ABD Massachusetts Federal Bölge Mahkemesi kararıyla durduruldu (AAP v. Kennedy, ihtiyati tedbir); hükümetin Birinci Daire Temyiz Mahkemesi'ne itirazı sürüyor. CDC sayfası 2025 takvimini göstermeye devam ediyor. Temyiz sonucu takvimi değiştirirse bu dosya güncellenir.",
  "kaynak_url": "https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-age.html",
+ "duyuru": {
+  "tr": "ABD'nin Ocak 2026'da yaptığı takvim değişikliği 16 Mart 2026'da bir federal mahkeme kararıyla durduruldu; itiraz süreci sürüyor. Bu yüzden yürürlükteki 2025 takvimi gösteriliyor.",
+  "en": "The US schedule change of January 2026 was stayed by a federal court on 16 March 2026, and the appeal is ongoing. The 2025 schedule, which remains in effect, is shown.",
+  "ar": "أوقفت محكمة اتحادية في 16 مارس 2026 تعديل جدول اللقاحات الأمريكي الصادر في يناير 2026، ولا يزال الاستئناف قائمًا. لذلك يُعرض جدول 2025 الساري."
+ },
  "min_ara_kaynak": "Minimum dozlar arasi sureler (gun): CDC 'Catch-up immunization schedule for children and adolescents' (https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-catch-up.html, 2 Temmuz 2025 tarihli surum). 1 hafta=7 gun, 6 ay=180 gun (takvimde 6 ay 181-184 gundur; 180 secildi ki zamaninda yapilan dozlar yanlislikla 'kaymis' sayilmasin; CDC de 4 gun tolerans taniyor), 3 ay=92 gun. Belirsiz yerlerde uzun olan secildi (KPA rapel: 8 hafta). Ulke takvimindeki aralik bu minimumdan kisaysa ulke takvimi esas alinmistir.",
  "asilar": [
   {
@@ -17,6 +22,9 @@
    "ad": "Hepatit B",
    "kisa_ad": "Hepatit B",
    "tam_ad": "Hepatit B Aşısı (Hep-B)",
+   "hastaliklar": [
+    "hepb"
+   ],
    "aciklama": "Karaciğeri etkileyen hepatit B virüsüne karşı korur.",
    "ceviri": {
     "en": {
@@ -66,6 +74,9 @@
    "ad": "Rotavirüs",
    "kisa_ad": "Rotavirüs",
    "tam_ad": "Rotavirüs Aşısı (ağızdan)",
+   "hastaliklar": [
+    "rota"
+   ],
    "aciklama": "Bebeklerde ağır ishale yol açan rotavirüse karşı korur. Ağızdan damla olarak verilir.",
    "ceviri": {
     "en": {
@@ -114,6 +125,11 @@
    "ad": "DaBT (Difteri-Boğmaca-Tetanos)",
    "kisa_ad": "DaBT",
    "tam_ad": "DaBT (Difteri, asellüler boğmaca, tetanos) Aşısı",
+   "hastaliklar": [
+    "difteri",
+    "tetanos",
+    "bogmaca"
+   ],
    "aciklama": "Difteri, boğmaca ve tetanosa karşı korur.",
    "ceviri": {
     "en": {
@@ -179,6 +195,9 @@
    "ad": "Hib (Menenjit/zatürre bakterisi)",
    "kisa_ad": "Hib",
    "tam_ad": "Hib (Haemophilus influenzae tip b) Aşısı",
+   "hastaliklar": [
+    "hib"
+   ],
    "aciklama": "Hib bakterisinin yol açtığı menenjit, zatürre ve kan enfeksiyonuna karşı korur.",
    "ceviri": {
     "en": {
@@ -236,6 +255,9 @@
    "ad": "Zatürre (Pnömokok)",
    "kisa_ad": "KPA",
    "tam_ad": "Konjuge Pnömokok Aşısı (KPA)",
+   "hastaliklar": [
+    "pnomokok"
+   ],
    "aciklama": "Pnömokok bakterisinin yol açtığı zatürre, menenjit ve kulak enfeksiyonu gibi ağır hastalıklara karşı korur.",
    "ceviri": {
     "en": {
@@ -292,6 +314,9 @@
    "ad": "Çocuk felci (İğneli)",
    "kisa_ad": "İPA",
    "tam_ad": "İnaktif Polio Aşısı (İPA)",
+   "hastaliklar": [
+    "polio"
+   ],
    "aciklama": "İğneyle yapılır; çocuk felcine (polio) karşı korur.",
    "ceviri": {
     "en": {
@@ -349,6 +374,11 @@
    "ad": "Kızamık-Kızamıkçık-Kabakulak",
    "kisa_ad": "KKK",
    "tam_ad": "KKK (Kızamık, Kızamıkçık, Kabakulak) Aşısı",
+   "hastaliklar": [
+    "kizamik",
+    "kizamikcik",
+    "kabakulak"
+   ],
    "aciklama": "Kızamık, kızamıkçık ve kabakulak hastalıklarına karşı tek aşıyla korur.",
    "ceviri": {
     "en": {
@@ -390,6 +420,9 @@
    "ad": "Su çiçeği",
    "kisa_ad": "Su çiçeği",
    "tam_ad": "Suçiçeği (Varisella) Aşısı",
+   "hastaliklar": [
+    "sucicegi"
+   ],
    "aciklama": "Su çiçeği hastalığına karşı korur.",
    "ceviri": {
     "en": {
@@ -431,6 +464,9 @@
    "ad": "Hepatit A",
    "kisa_ad": "Hepatit A",
    "tam_ad": "Hepatit A Aşısı (Hep-A)",
+   "hastaliklar": [
+    "hepa"
+   ],
    "aciklama": "Bulaşık su ve gıdayla geçen, karaciğeri etkileyen hepatit A virüsüne karşı korur.",
    "ceviri": {
     "en": {
@@ -472,6 +508,11 @@
    "ad": "Tdap (Tetanos-difteri-boğmaca)",
    "kisa_ad": "Tdap",
    "tam_ad": "Tdap (Tetanos, difteri, asellüler boğmaca - ergin tipi) Rapel",
+   "hastaliklar": [
+    "difteri",
+    "tetanos",
+    "bogmaca"
+   ],
    "aciklama": "Ergenlikte tetanos, difteri ve boğmacaya karşı korumayı tazeler.",
    "ceviri": {
     "en": {
@@ -504,6 +545,9 @@
    "ad": "Menenjit (Meningokok ACWY)",
    "kisa_ad": "MenACWY",
    "tam_ad": "Konjuge Meningokok ACWY Aşısı",
+   "hastaliklar": [
+    "menacwy"
+   ],
    "aciklama": "A, C, W ve Y tipi meningokok bakterilerinin yol açtığı menenjit ve kan enfeksiyonuna karşı korur.",
    "ceviri": {
     "en": {
@@ -545,6 +589,9 @@
    "ad": "HPV (Human Papilloma Virüsü)",
    "kisa_ad": "HPV",
    "tam_ad": "HPV (Human Papilloma Virüsü) Aşısı",
+   "hastaliklar": [
+    "hpv"
+   ],
    "aciklama": "HPV virüsünün yol açtığı rahim ağzı kanseri ve diğer HPV ilişkili kanserlere ve siğillere karşı korur.",
    "ceviri": {
     "en": {

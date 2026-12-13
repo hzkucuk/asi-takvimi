@@ -4,7 +4,7 @@
 // Türkçe saklanır, burada yalnızca gösterilirken çevrilir.
 import type { Catalog, CatalogCountry, CatalogVaccine, Dose } from "./api";
 import { ineligibleReason } from "./family";
-import { bidi, i18n, t } from "./i18n.svelte";
+import { bidi, i18n, t, tDynamic } from "./i18n.svelte";
 import catalogAr from "./locales/catalog.ar";
 import catalogEn from "./locales/catalog.en";
 import type { CatalogTexts, SuggestionText, VaccineText } from "./locales/catalog.types";
@@ -134,4 +134,19 @@ export function ineligibleText(d: { uygun_degil?: string | null }): string | nul
   const r = ineligibleReason(d);
   if (r === null) return null;
   return i18n.lang === "tr" ? r : t("dose.ineligible");
+}
+
+/** Hastalık adları, dile göre "A, B ve C" biçiminde. */
+export function diseaseList(diseases: string[]): string {
+  const names = diseases.map((d) => tDynamic(`disease.${d}`));
+  try {
+    return new Intl.ListFormat(i18n.lang, { type: "conjunction" }).format(names);
+  } catch {
+    return names.join(", ");
+  }
+}
+
+/** Karşılaştırmadaki bir takvimin özeti: "3 doz · ilk 2. ay sonu". */
+export function diffSide(s: { doses: number; firstText: string }): string {
+  return t("diff.side", { count: s.doses, age: periodLabel(s.firstText) });
 }

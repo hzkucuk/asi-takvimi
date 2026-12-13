@@ -8,6 +8,9 @@
    "kod": "HEPB",
    "ad": "Hepatit B",
    "tam_ad": "Hepatit B Aşısı (Hep-B)",
+   "hastaliklar": [
+    "hepb"
+   ],
    "aciklama": "Karaciğeri etkileyen hepatit B virüsüne karşı korur. Doğumda bir doz yapılır; sonraki dozlar altılı karma aşının içinde verilir.",
    "kisa_ad": "Hepatit B",
    "dozlar": [
@@ -24,6 +27,9 @@
    "kod": "BCG",
    "ad": "BCG (Verem)",
    "tam_ad": "BCG Aşısı (Verem Aşısı)",
+   "hastaliklar": [
+    "verem"
+   ],
    "aciklama": "Veremin (tüberkülozun) özellikle çocuklarda görülen ağır formlarına karşı korur.",
    "kisa_ad": "BCG",
    "dozlar": [
@@ -40,6 +46,9 @@
    "kod": "KPA",
    "ad": "Zatürre (Pnömokok)",
    "tam_ad": "Konjuge Pnömokok Aşısı (KPA)",
+   "hastaliklar": [
+    "pnomokok"
+   ],
    "aciklama": "Pnömokok bakterisinin yol açtığı zatürre, menenjit ve kulak enfeksiyonu gibi ağır hastalıklara karşı korur.",
    "kisa_ad": "KPA",
    "dozlar": [
@@ -72,6 +81,14 @@
    "kod": "ALTILI",
    "ad": "Altılı karma",
    "tam_ad": "DaBT-İPA-Hib-HepB (Difteri, asellüler boğmaca, tetanos, inaktif polio, Hib, Hepatit B) altılı karma aşı",
+   "hastaliklar": [
+    "difteri",
+    "tetanos",
+    "bogmaca",
+    "polio",
+    "hib",
+    "hepb"
+   ],
    "aciklama": "Tek iğneyle difteri, boğmaca, tetanos, çocuk felci, Hib (menenjit/zatürre yapan bakteri) ve hepatit B'ye karşı korur.",
    "kisa_ad": "Altılı karma",
    "dozlar": [
@@ -112,6 +129,9 @@
    "kod": "OPA",
    "ad": "Çocuk felci (Oral)",
    "tam_ad": "Oral Polio Aşısı (OPA)",
+   "hastaliklar": [
+    "polio"
+   ],
    "aciklama": "Ağızdan damla olarak verilir; çocuk felcine (polio) karşı korur. İğneli polio zaten altılı karma aşının içinde.",
    "kisa_ad": "OPA",
    "dozlar": [
@@ -136,6 +156,11 @@
    "kod": "KKK",
    "ad": "Kızamık-Kızamıkçık-Kabakulak",
    "tam_ad": "KKK (Kızamık, Kızamıkçık, Kabakulak) Aşısı",
+   "hastaliklar": [
+    "kizamik",
+    "kizamikcik",
+    "kabakulak"
+   ],
    "aciklama": "Kızamık, kızamıkçık ve kabakulak hastalıklarına karşı tek aşıyla korur.",
    "kisa_ad": "KKK",
    "dozlar": [
@@ -172,6 +197,9 @@
    "kod": "SUCICEGI",
    "ad": "Su çiçeği",
    "tam_ad": "Suçiçeği (Varisella) Aşısı",
+   "hastaliklar": [
+    "sucicegi"
+   ],
    "aciklama": "Su çiçeği hastalığına karşı korur.",
    "kisa_ad": "Su çiçeği",
    "dozlar": [
@@ -199,6 +227,9 @@
    "kod": "HEPA",
    "ad": "Hepatit A",
    "tam_ad": "Hepatit A Aşısı (Hep-A)",
+   "hastaliklar": [
+    "hepa"
+   ],
    "aciklama": "Kirli su ve gıdayla bulaşan, karaciğeri etkileyen sarılık (hepatit A) hastalığına karşı korur.",
    "kisa_ad": "Hepatit A",
    "dozlar": [
@@ -223,6 +254,12 @@
    "kod": "DABTIPA",
    "ad": "DaBT-İPA (4'lü rapel)",
    "tam_ad": "DaBT-İPA (Difteri, asellüler boğmaca, tetanos, inaktif polio) Rapel",
+   "hastaliklar": [
+    "difteri",
+    "tetanos",
+    "bogmaca",
+    "polio"
+   ],
    "aciklama": "Okul öncesi pekiştirme dozu; difteri, boğmaca, tetanos ve çocuk felcine karşı korumayı tazeler.",
    "kisa_ad": "DaBT-İPA",
    "dozlar": [
@@ -244,6 +281,10 @@
    "kod": "TD",
    "ad": "Td (Tetanos-difteri)",
    "tam_ad": "Td (Erişkin tipi Tetanos-difteri) Aşısı Rapel",
+   "hastaliklar": [
+    "difteri",
+    "tetanos"
+   ],
    "aciklama": "Ergenlik döneminde tetanos ve difteriye karşı koruma tazelenir.",
    "kisa_ad": "Td",
    "dozlar": [

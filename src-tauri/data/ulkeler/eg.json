@@ -17,6 +17,9 @@
    "ad": "BCG (Verem)",
    "kisa_ad": "BCG",
    "tam_ad": "BCG Aşısı (Verem Aşısı)",
+   "hastaliklar": [
+    "verem"
+   ],
    "aciklama": "Veremin (tüberkülozun) özellikle çocuklarda görülen ağır formlarına karşı korur.",
    "ceviri": {
     "en": {
@@ -48,6 +51,9 @@
    "ad": "Hepatit B",
    "kisa_ad": "Hepatit B",
    "tam_ad": "Hepatit B Aşısı (Hep-B)",
+   "hastaliklar": [
+    "hepb"
+   ],
    "aciklama": "Karaciğeri etkileyen hepatit B virüsüne karşı korur.",
    "ceviri": {
     "en": {
@@ -79,6 +85,9 @@
    "ad": "Çocuk felci (Oral)",
    "kisa_ad": "OPA",
    "tam_ad": "Oral Polio Aşısı (OPA)",
+   "hastaliklar": [
+    "polio"
+   ],
    "aciklama": "Ağızdan damla olarak verilir; çocuk felcine (polio) karşı korur.",
    "ceviri": {
     "en": {
@@ -158,6 +167,13 @@
    "ad": "Beşli karma (tam hücreli)",
    "kisa_ad": "Beşli karma",
    "tam_ad": "DBT-Hib-HepB (Difteri, tam hücreli boğmaca, tetanos, Hib, Hepatit B) beşli karma aşı",
+   "hastaliklar": [
+    "difteri",
+    "tetanos",
+    "bogmaca",
+    "hib",
+    "hepb"
+   ],
    "aciklama": "Tek iğneyle difteri, boğmaca, tetanos, Hib (menenjit/zatürre yapan bakteri) ve hepatit B'ye karşı korur.",
    "ceviri": {
     "en": {
@@ -205,6 +221,11 @@
    "ad": "DBT (tam hücreli)",
    "kisa_ad": "DBT",
    "tam_ad": "DBT (Difteri, tam hücreli boğmaca, tetanos) Aşısı",
+   "hastaliklar": [
+    "difteri",
+    "tetanos",
+    "bogmaca"
+   ],
    "aciklama": "Difteri, boğmaca ve tetanosa karşı korur.",
    "ceviri": {
     "en": {
@@ -241,6 +262,9 @@
    "ad": "Çocuk felci (İğneli)",
    "kisa_ad": "İPA",
    "tam_ad": "İnaktif Polio Aşısı (İPA)",
+   "hastaliklar": [
+    "polio"
+   ],
    "aciklama": "İğneyle yapılır; çocuk felcine (polio) karşı korur.",
    "ceviri": {
     "en": {
@@ -288,6 +312,11 @@
    "ad": "Kızamık-Kızamıkçık-Kabakulak",
    "kisa_ad": "KKK",
    "tam_ad": "KKK (Kızamık, Kızamıkçık, Kabakulak) Aşısı",
+   "hastaliklar": [
+    "kizamik",
+    "kizamikcik",
+    "kabakulak"
+   ],
    "aciklama": "Kızamık, kızamıkçık ve kabakulak hastalıklarına karşı tek aşıyla korur.",
    "ceviri": {
     "en": {
@@ -327,6 +356,9 @@
    "ad": "Menenjit (Meningokok A+C)",
    "kisa_ad": "MenAC",
    "tam_ad": "Meningokok A+C Polisakkarit Aşısı",
+   "hastaliklar": [
+    "menac"
+   ],
    "aciklama": "A ve C tipi meningokok bakterilerinin yol açtığı menenjite karşı korur.",
    "ceviri": {
     "en": {
@@ -380,6 +412,10 @@
    "ad": "Td (Tetanos-difteri)",
    "kisa_ad": "Td",
    "tam_ad": "Td (Erişkin tipi Tetanos-difteri) Aşısı Rapel",
+   "hastaliklar": [
+    "difteri",
+    "tetanos"
+   ],
    "aciklama": "Okul çağında ve ergenlikte tetanos ve difteriye karşı koruma tazelenir.",
    "ceviri": {
     "en": {

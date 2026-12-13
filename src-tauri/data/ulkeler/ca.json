@@ -17,6 +17,9 @@
       "ad": "Rotavirüs",
       "kisa_ad": "Rotavirüs",
       "tam_ad": "Rotavirüs Aşısı (ağızdan)",
+      "hastaliklar": [
+        "rota"
+      ],
       "aciklama": "Bebeklerde ağır ishale yol açan rotavirüse karşı korur. Ağızdan damla olarak verilir.",
       "ceviri": {
         "en": {
@@ -56,6 +59,9 @@
       "ad": "Zatürre (Pnömokok)",
       "kisa_ad": "KPA",
       "tam_ad": "Konjuge Pnömokok Aşısı (KPA)",
+      "hastaliklar": [
+        "pnomokok"
+      ],
       "aciklama": "Pnömokok bakterisinin yol açtığı zatürre, menenjit ve kulak enfeksiyonu gibi ağır hastalıklara karşı korur.",
       "ceviri": {
         "en": {
@@ -103,6 +109,13 @@
       "ad": "Beşli karma (DaBT-İPA-Hib)",
       "kisa_ad": "DaBT-İPA-Hib",
       "tam_ad": "DaBT-İPA-Hib (Difteri, asellüler boğmaca, tetanos, inaktif polio, Hib) beşli karma aşı",
+      "hastaliklar": [
+        "difteri",
+        "tetanos",
+        "bogmaca",
+        "polio",
+        "hib"
+      ],
       "aciklama": "Tek iğneyle difteri, boğmaca, tetanos, çocuk felci ve Hib'e (menenjit/zatürre yapan bakteri) karşı korur.",
       "ceviri": {
         "en": {
@@ -158,6 +171,11 @@
       "ad": "Kızamık-Kızamıkçık-Kabakulak",
       "kisa_ad": "KKK",
       "tam_ad": "KKK (Kızamık, Kızamıkçık, Kabakulak) Aşısı",
+      "hastaliklar": [
+        "kizamik",
+        "kizamikcik",
+        "kabakulak"
+      ],
       "aciklama": "Kızamık, kızamıkçık ve kabakulak hastalıklarına karşı tek aşıyla korur.",
       "ceviri": {
         "en": {
@@ -189,6 +207,9 @@
       "ad": "Su çiçeği",
       "kisa_ad": "Su çiçeği",
       "tam_ad": "Suçiçeği (Varisella) Aşısı",
+      "hastaliklar": [
+        "sucicegi"
+      ],
       "aciklama": "Su çiçeği hastalığına karşı korur.",
       "ceviri": {
         "en": {
@@ -220,6 +241,12 @@
       "ad": "Kızamık-Kızamıkçık-Kabakulak-Su çiçeği",
       "kisa_ad": "KKK-V",
       "tam_ad": "KKK-V (Kızamık, Kızamıkçık, Kabakulak, Su çiçeği) Aşısı",
+      "hastaliklar": [
+        "kizamik",
+        "kizamikcik",
+        "kabakulak",
+        "sucicegi"
+      ],
       "aciklama": "Kızamık, kızamıkçık, kabakulak ve su çiçeğine karşı tek aşıyla korur.",
       "ceviri": {
         "en": {
@@ -257,6 +284,12 @@
       "ad": "Tdap-İPA (okul öncesi rapel)",
       "kisa_ad": "Tdap-İPA",
       "tam_ad": "Tdap-İPA (Tetanos, difteri, asellüler boğmaca, inaktif polio) Rapel",
+      "hastaliklar": [
+        "difteri",
+        "tetanos",
+        "bogmaca",
+        "polio"
+      ],
       "aciklama": "Okul öncesi pekiştirme dozu; tetanos, difteri, boğmaca ve çocuk felcine karşı korumayı tazeler.",
       "ceviri": {
         "en": {
@@ -294,6 +327,9 @@
       "ad": "Menenjit (Meningokok ACWY)",
       "kisa_ad": "MenACWY",
       "tam_ad": "Konjuge Meningokok ACWY Aşısı",
+      "hastaliklar": [
+        "menacwy"
+      ],
       "aciklama": "A, C, W ve Y tipi meningokok bakterilerinin yol açtığı menenjit ve kan enfeksiyonuna karşı korur.",
       "ceviri": {
         "en": {
@@ -334,6 +370,9 @@
       "ad": "Hepatit B",
       "kisa_ad": "Hepatit B",
       "tam_ad": "Hepatit B Aşısı (Hep-B)",
+      "hastaliklar": [
+        "hepb"
+      ],
       "aciklama": "Karaciğeri etkileyen hepatit B virüsüne karşı korur.",
       "ceviri": {
         "en": {
@@ -375,6 +414,9 @@
       "ad": "HPV (Human Papilloma Virüsü)",
       "kisa_ad": "HPV",
       "tam_ad": "HPV (Human Papilloma Virüsü) Aşısı",
+      "hastaliklar": [
+        "hpv"
+      ],
       "aciklama": "HPV virüsünün yol açtığı rahim ağzı kanseri ve diğer HPV ilişkili kanserlere ve siğillere karşı korur.",
       "ceviri": {
         "en": {
@@ -416,6 +458,11 @@
       "ad": "Tdap (Tetanos-difteri-boğmaca)",
       "kisa_ad": "Tdap",
       "tam_ad": "Tdap (Tetanos, difteri, asellüler boğmaca - ergin tipi) Rapel",
+      "hastaliklar": [
+        "difteri",
+        "tetanos",
+        "bogmaca"
+      ],
       "aciklama": "Ergenlikte tetanos, difteri ve boğmacaya karşı korumayı tazeler.",
       "ceviri": {
         "en": {

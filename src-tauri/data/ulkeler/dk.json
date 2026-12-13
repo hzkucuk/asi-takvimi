@@ -16,6 +16,13 @@
    "ad": "Beşli karma (DaBT-İPA-Hib)",
    "kisa_ad": "Beşli karma",
    "tam_ad": "DaBT-İPA-Hib (Difteri, asellüler boğmaca, tetanos, inaktif polio, Hib) beşli karma aşı",
+   "hastaliklar": [
+    "difteri",
+    "tetanos",
+    "bogmaca",
+    "polio",
+    "hib"
+   ],
    "aciklama": "Tek iğneyle difteri, boğmaca, tetanos, çocuk felci ve Hib'e (menenjit/zatürre yapan bakteri) karşı korur. Hepatit B bu takvimde yok.",
    "kaynak_not": "Danimarka programında hepatit B ve rotavirüs yok.",
    "ceviri": {
@@ -63,6 +70,9 @@
    "ad": "Zatürre (Pnömokok)",
    "kisa_ad": "KPA",
    "tam_ad": "Konjuge Pnömokok Aşısı (KPA)",
+   "hastaliklar": [
+    "pnomokok"
+   ],
    "aciklama": "Pnömokok bakterisinin yol açtığı zatürre, menenjit ve kulak enfeksiyonu gibi ağır hastalıklara karşı korur.",
    "ceviri": {
     "en": {
@@ -109,6 +119,11 @@
    "ad": "Kızamık-Kızamıkçık-Kabakulak (MFR)",
    "kisa_ad": "MFR",
    "tam_ad": "KKK (Kızamık, Kızamıkçık, Kabakulak) Aşısı",
+   "hastaliklar": [
+    "kizamik",
+    "kizamikcik",
+    "kabakulak"
+   ],
    "aciklama": "Kızamık, kızamıkçık ve kabakulak hastalıklarına karşı tek aşıyla korur.",
    "ceviri": {
     "en": {
@@ -147,6 +162,12 @@
    "ad": "DaBT-İPA (4'lü rapel)",
    "kisa_ad": "4'lü rapel",
    "tam_ad": "DaBT-İPA (Difteri, asellüler boğmaca, tetanos, inaktif polio) Rapel",
+   "hastaliklar": [
+    "difteri",
+    "tetanos",
+    "bogmaca",
+    "polio"
+   ],
    "aciklama": "Pekiştirme dozu; difteri, boğmaca, tetanos ve çocuk felcine karşı korumayı tazeler.",
    "ceviri": {
     "en": {
@@ -178,6 +199,9 @@
    "ad": "HPV (Human Papilloma Virüsü)",
    "kisa_ad": "HPV",
    "tam_ad": "HPV (Human Papilloma Virüsü) Aşısı",
+   "hastaliklar": [
+    "hpv"
+   ],
    "aciklama": "Rahim ağzı kanseri ve diğer bazı kanserlerle genital siğillere yol açan HPV virüsüne karşı korur.",
    "ceviri": {
     "en": {

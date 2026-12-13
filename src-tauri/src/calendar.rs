@@ -107,6 +107,10 @@ pub struct Vaccine {
     pub ad: String,
     pub kisa_ad: String,
     pub tam_ad: String,
+    /// Aşının koruduğu hastalıklar (ör. "difteri", "polio", "hepb"); ülke takvimlerini Türkiye'ninkiyle
+    /// karşılaştırmak için. Karma aşılarda birden çok.
+    #[serde(default)]
+    pub hastaliklar: Vec<String>,
     pub aciklama: String,
     pub dozlar: Vec<DoseDef>,
     /// Ülke takvimlerinde metinlerin çevirisi ("en", "ar"); Türkiye kataloğunun çevirisi ön yüzdedir.
@@ -132,6 +136,9 @@ pub struct Country {
     pub surum: String,
     pub kaynak_ozet: String,
     pub kaynak_url: String,
+    /// Kaynak satırının üstünde gösterilecek kısa not ("tr", "en", "ar"); ör. takvim değişikliğinin durumu.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub duyuru: Option<std::collections::BTreeMap<String, String>>,
 }
 
 /// Bir ülke dosyasının biçimi (TR kataloğu + ülke alanları).
@@ -143,6 +150,8 @@ struct CountryFile {
     surum: String,
     kaynak_ozet: String,
     kaynak_url: String,
+    #[serde(default)]
+    duyuru: Option<std::collections::BTreeMap<String, String>>,
     asilar: Vec<Vaccine>,
     #[serde(default)]
     ozel_oneriler: Vec<Suggestion>,
@@ -186,6 +195,7 @@ pub fn build_catalog(tr: &str, countries: &[&str]) -> Result<Catalog, String> {
         surum: cat.surum.clone(),
         kaynak_ozet: cat.kaynak_ozet.clone(),
         kaynak_url: cat.kaynak_url.clone(),
+        duyuru: None,
     }];
     for raw in countries {
         let f: CountryFile = serde_json::from_str(raw).map_err(|e| format!("ülke dosyası: {e}"))?;
@@ -208,6 +218,7 @@ pub fn build_catalog(tr: &str, countries: &[&str]) -> Result<Catalog, String> {
         }
         cat.ulkeler.push(Country {
             ulke: f.ulke, ulke_ad: f.ulke_ad, bolge: f.bolge, surum: f.surum, kaynak_ozet: f.kaynak_ozet, kaynak_url: f.kaynak_url,
+            duyuru: f.duyuru,
         });
     }
     Ok(cat)
@@ -472,6 +483,15 @@ mod tests {
         let c = catalog();
         assert_eq!(c.of("TR").count(), 10);
         assert!(c.asilar.iter().all(|a| !a.dozlar.is_empty() && !a.kisa_ad.is_empty()));
+        // Türkiye'yle karşılaştırma için her aşının hastalıkları bilinen listeden (ön yüzde disease.* çevirisi var)
+        const HASTALIK: &[&str] = &[
+            "verem", "hepb", "hepa", "difteri", "tetanos", "bogmaca", "polio", "hib", "pnomokok", "rota",
+            "kizamik", "kizamikcik", "kabakulak", "sucicegi", "menacwy", "menb", "menc", "menac", "hpv",
+        ];
+        for a in &c.asilar {
+            assert!(!a.hastaliklar.is_empty(), "{} hastalık listesi boş", a.kod);
+            assert!(a.hastaliklar.iter().all(|h| HASTALIK.contains(&h.as_str())), "{} bilinmeyen hastalık", a.kod);
+        }
         assert!(short_name("KKK").is_some());
         // her aşının ilk dozunda aralık yok; sonrakilerde var ve makul (4 hafta - 6 ay)
         for a in c.of("TR") {
@@ -496,6 +516,11 @@ mod tests {
     fn country_catalogs_integrity() {
         let c = catalog();
         assert_eq!(c.ulkeler[0].ulke, "TR");
+        for u in &c.ulkeler {
+            if let Some(d) = &u.duyuru {
+                assert!(["tr", "en", "ar"].iter().all(|l| d.get(*l).is_some_and(|x| !x.trim().is_empty())), "{} duyuru", u.ulke);
+            }
+        }
         let label_ok = |l: &str| {
             l == "Rapel" || l == "Tek doz" || l == "Ek doz" || l == "Doğum dozu"
                 || l.strip_suffix(". doz").is_some_and(|n| n.parse::<u32>().is_ok())

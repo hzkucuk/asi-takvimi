@@ -17,6 +17,9 @@
    "ad": "BCG (Verem)",
    "kisa_ad": "BCG",
    "tam_ad": "BCG Aşısı (Verem Aşısı)",
+   "hastaliklar": [
+    "verem"
+   ],
    "aciklama": "Veremin (tüberkülozun) özellikle çocuklarda görülen ağır formlarına karşı korur.",
    "ceviri": {
     "en": {
@@ -48,6 +51,14 @@
    "ad": "Altılı karma",
    "kisa_ad": "Altılı karma",
    "tam_ad": "DaBT-İPA-Hib-HepB (Difteri, asellüler boğmaca, tetanos, inaktif polio, Hib, Hepatit B) altılı karma aşı",
+   "hastaliklar": [
+    "difteri",
+    "tetanos",
+    "bogmaca",
+    "polio",
+    "hib",
+    "hepb"
+   ],
    "aciklama": "Tek iğneyle difteri, boğmaca, tetanos, çocuk felci, Hib (menenjit/zatürre yapan bakteri) ve hepatit B'ye karşı korur.",
    "ceviri": {
     "en": {
@@ -95,6 +106,11 @@
    "ad": "DBT (tam hücreli)",
    "kisa_ad": "DBT",
    "tam_ad": "DBT (Difteri, tam hücreli boğmaca, tetanos) Aşısı",
+   "hastaliklar": [
+    "difteri",
+    "tetanos",
+    "bogmaca"
+   ],
    "aciklama": "Difteri, boğmaca ve tetanosa karşı korur.",
    "ceviri": {
     "en": {
@@ -131,6 +147,9 @@
    "ad": "Çocuk felci (Oral)",
    "kisa_ad": "OPA",
    "tam_ad": "Oral Polio Aşısı (OPA)",
+   "hastaliklar": [
+    "polio"
+   ],
    "aciklama": "Ağızdan damla olarak verilir; çocuk felcine (polio) karşı korur.",
    "ceviri": {
     "en": {
@@ -194,6 +213,9 @@
    "ad": "Zatürre (Pnömokok)",
    "kisa_ad": "KPA",
    "tam_ad": "Konjuge Pnömokok Aşısı (KPA)",
+   "hastaliklar": [
+    "pnomokok"
+   ],
    "aciklama": "Pnömokok bakterisinin yol açtığı zatürre, menenjit ve kulak enfeksiyonu gibi ağır hastalıklara karşı korur.",
    "ceviri": {
     "en": {
@@ -241,6 +263,9 @@
    "ad": "Rotavirüs",
    "kisa_ad": "Rotavirüs",
    "tam_ad": "Rotavirüs Aşısı (ağızdan)",
+   "hastaliklar": [
+    "rota"
+   ],
    "aciklama": "Bebeklerde ağır ishale yol açan rotavirüse karşı korur. Ağızdan damla olarak verilir.",
    "ceviri": {
     "en": {
@@ -288,6 +313,9 @@
    "ad": "Hepatit A",
    "kisa_ad": "Hepatit A",
    "tam_ad": "Hepatit A Aşısı (Hep-A)",
+   "hastaliklar": [
+    "hepa"
+   ],
    "aciklama": "Bulaşık su ve gıdayla geçen, karaciğeri etkileyen hepatit A virüsüne karşı korur.",
    "ceviri": {
     "en": {
@@ -327,6 +355,9 @@
    "ad": "Kızamık",
    "kisa_ad": "Kızamık",
    "tam_ad": "Kızamık Aşısı",
+   "hastaliklar": [
+    "kizamik"
+   ],
    "aciklama": "Kızamık hastalığına karşı korur.",
    "ceviri": {
     "en": {
@@ -358,6 +389,11 @@
    "ad": "Kızamık-Kızamıkçık-Kabakulak",
    "kisa_ad": "KKK",
    "tam_ad": "KKK (Kızamık, Kızamıkçık, Kabakulak) Aşısı",
+   "hastaliklar": [
+    "kizamik",
+    "kizamikcik",
+    "kabakulak"
+   ],
    "aciklama": "Kızamık, kızamıkçık ve kabakulak hastalıklarına karşı tek aşıyla korur.",
    "ceviri": {
     "en": {
@@ -397,6 +433,10 @@
    "ad": "Td (Tetanos-difteri)",
    "kisa_ad": "Td",
    "tam_ad": "Td (Erişkin tipi Tetanos-difteri) Aşısı Rapel",
+   "hastaliklar": [
+    "difteri",
+    "tetanos"
+   ],
    "aciklama": "Okul çağında ve ergenlikte tetanos ve difteriye karşı koruma tazelenir.",
    "ceviri": {
     "en": {

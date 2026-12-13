@@ -17,6 +17,9 @@
    "ad": "BCG (Verem)",
    "kisa_ad": "BCG",
    "tam_ad": "BCG Aşısı (Verem Aşısı)",
+   "hastaliklar": [
+    "verem"
+   ],
    "aciklama": "Veremin (tüberkülozun) özellikle çocuklarda görülen ağır formlarına karşı korur.",
    "ceviri": {
     "en": {
@@ -49,6 +52,9 @@
    "ad": "Hepatit B",
    "kisa_ad": "Hepatit B",
    "tam_ad": "Hepatit B Aşısı (Hep-B)",
+   "hastaliklar": [
+    "hepb"
+   ],
    "aciklama": "Karaciğeri etkileyen hepatit B virüsüne karşı korur.",
    "ceviri": {
     "en": {
@@ -107,6 +113,11 @@
    "ad": "DBT içeren aşı (DaBT/DBT)",
    "kisa_ad": "DBT",
    "tam_ad": "DBT içeren aşı (Difteri, boğmaca, tetanos; çoğunlukla Hib ve Hepatit B ile karma)",
+   "hastaliklar": [
+    "difteri",
+    "tetanos",
+    "bogmaca"
+   ],
    "aciklama": "Difteri, boğmaca ve tetanosa karşı korur. Çoğu ülkede Hib ve hepatit B ile birlikte tek karma aşı olarak verilir.",
    "ceviri": {
     "en": {
@@ -173,6 +184,10 @@
    "ad": "Td (Tetanos-difteri)",
    "kisa_ad": "Td",
    "tam_ad": "Td (Erişkin tipi Tetanos-difteri) Aşısı Rapel",
+   "hastaliklar": [
+    "difteri",
+    "tetanos"
+   ],
    "aciklama": "Okul çağında ve ergenlikte tetanos ve difteriye karşı koruma tazelenir.",
    "ceviri": {
     "en": {
@@ -209,6 +224,9 @@
    "ad": "Hib (Menenjit/zatürre bakterisi)",
    "kisa_ad": "Hib",
    "tam_ad": "Hib (Haemophilus influenzae tip b) Aşısı",
+   "hastaliklar": [
+    "hib"
+   ],
    "aciklama": "Hib bakterisinin yol açtığı menenjit, zatürre ve kan enfeksiyonuna karşı korur.",
    "ceviri": {
     "en": {
@@ -257,6 +275,9 @@
    "ad": "Zatürre (Pnömokok)",
    "kisa_ad": "KPA",
    "tam_ad": "Konjuge Pnömokok Aşısı (KPA)",
+   "hastaliklar": [
+    "pnomokok"
+   ],
    "aciklama": "Pnömokok bakterisinin yol açtığı zatürre, menenjit ve kulak enfeksiyonu gibi ağır hastalıklara karşı korur.",
    "ceviri": {
     "en": {
@@ -305,6 +326,9 @@
    "ad": "Rotavirüs",
    "kisa_ad": "Rotavirüs",
    "tam_ad": "Rotavirüs Aşısı (ağızdan)",
+   "hastaliklar": [
+    "rota"
+   ],
    "aciklama": "Bebeklerde ağır ishale yol açan rotavirüse karşı korur. Ağızdan damla olarak verilir.",
    "ceviri": {
     "en": {
@@ -354,6 +378,9 @@
    "ad": "Çocuk felci (Oral)",
    "kisa_ad": "OPA",
    "tam_ad": "Oral Polio Aşısı (OPA)",
+   "hastaliklar": [
+    "polio"
+   ],
    "aciklama": "Ağızdan damla olarak verilir; çocuk felcine (polio) karşı korur.",
    "ceviri": {
     "en": {
@@ -402,6 +429,9 @@
    "ad": "Çocuk felci (İğneli)",
    "kisa_ad": "İPA",
    "tam_ad": "İnaktif Polio Aşısı (İPA)",
+   "hastaliklar": [
+    "polio"
+   ],
    "aciklama": "İğneyle yapılır; çocuk felcine (polio) karşı korur.",
    "ceviri": {
     "en": {
@@ -443,6 +473,10 @@
    "ad": "Kızamık-Kızamıkçık (MR)",
    "kisa_ad": "KK",
    "tam_ad": "Kızamık-Kızamıkçık (MR) Aşısı",
+   "hastaliklar": [
+    "kizamik",
+    "kizamikcik"
+   ],
    "aciklama": "Kızamık ve kızamıkçık hastalıklarına karşı korur.",
    "ceviri": {
     "en": {
@@ -484,6 +518,9 @@
    "ad": "HPV (Human Papilloma Virüsü)",
    "kisa_ad": "HPV",
    "tam_ad": "HPV (Human Papilloma Virüsü) Aşısı",
+   "hastaliklar": [
+    "hpv"
+   ],
    "aciklama": "HPV virüsünün yol açtığı rahim ağzı kanseri ve diğer HPV ilişkili kanserlere ve siğillere karşı korur.",
    "ceviri": {
     "en": {

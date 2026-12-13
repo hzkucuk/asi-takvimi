@@ -94,6 +94,8 @@ export interface CatalogVaccine {
   /** Takvimin ülkesi ("TR", "DE", ... "WHO"). */
   ulke: string;
   kod: string; ad: string; kisa_ad: string; tam_ad: string; aciklama: string; dozlar: CatalogDose[];
+  /** Koruduğu hastalıklar ("difteri", "polio", "hepb"...); Türkiye ile karşılaştırma için. */
+  hastaliklar?: string[];
   /** Ülke takvimlerinde "en"/"ar" çevirisi (Türkiye'ninki catalog.en/ar.ts'de). */
   ceviri?: Partial<Record<"en" | "ar", CatalogVaccineText>>;
 }
@@ -103,6 +105,8 @@ export interface CatalogCountry {
   /** "turkiye", "avrupa", "amerika", "orta_dogu", "asya", "okyanusya", "afrika", "dunya" */
   bolge: string;
   surum: string; kaynak_ozet: string; kaynak_url: string;
+  /** Kaynak satırının üstündeki kısa not (dile göre). */
+  duyuru?: Partial<Record<"tr" | "en" | "ar", string>>;
 }
 export interface Catalog {
   surum: string; kaynak_ozet: string; kaynak_url: string;
