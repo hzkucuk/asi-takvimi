@@ -3,6 +3,7 @@
   import { untrack } from "svelte";
   import { api, type Gender } from "../lib/api";
   import { errorText, t, type MessageKey } from "../lib/i18n.svelte";
+  import { countryName, groupCountries } from "../lib/catalog-i18n";
   import { ageDetail, isValidISO } from "../lib/date";
   import { app, childById, dosesOf, refresh, ROLE_LABELS } from "../lib/state.svelte";
   import { goBack, replace } from "../lib/router.svelte";
@@ -33,6 +34,8 @@
   let gender = $state<Gender>(initial?.gender ?? null);
   let color = $state(initial ? ((initial.color % 4) + 4) % 4 : app.children.length % 4);
   let doctorId = $state<number | null>(initial?.doctor_id ?? null);
+  let country = $state(initial?.country ?? "TR");
+  const countryGroups = $derived(groupCountries(app.catalog?.ulkeler ?? []));
   let error = $state("");
   let busy = $state(false);
   let confirmDelete = $state(false);
@@ -89,7 +92,7 @@
     if (error) return;
     busy = true;
     try {
-      const input = { name: name.trim(), birth_date: birth, gender, color, photo_path: editing?.photo_path ?? null };
+      const input = { name: name.trim(), birth_date: birth, gender, color, photo_path: editing?.photo_path ?? null, country };
       if (editing) {
         await api.updateChild(editing.id, input);
         if (doctorId !== (editing.doctor_id ?? null)) await api.setChildDoctor(editing.id, doctorId);
@@ -194,6 +197,20 @@
         {/each}
       </div>
     </fieldset>
+
+    {#if countryGroups.length > 1 || country !== "TR"}
+      <div class="field">
+        <label for="ulke">{t("child.country")}</label>
+        <select id="ulke" class="input" bind:value={country}>
+          {#each countryGroups as g (g.region)}
+            <optgroup label={t(`region.${g.region}` as MessageKey)}>
+              {#each g.countries as c (c.ulke)}<option value={c.ulke}>{countryName(c)}</option>{/each}
+            </optgroup>
+          {/each}
+        </select>
+        <span class="hint">{editing && country !== editing.country ? t("child.countryChange") : t("child.countryHint")}</span>
+      </div>
+    {/if}
 
     <div class="field">
       <label for="dr">{t("child.doctor")} <span class="opt">{t("common.optional")}</span></label>

@@ -29,7 +29,7 @@ impl Dev {
         device_id(&self.conn).unwrap()
     }
     fn child(&mut self, name: &str, birth: &str) -> i64 {
-        let i = ChildInput { name: name.into(), birth_date: birth.into(), gender: Some("k".into()), color: 1, photo_path: None };
+        let i = ChildInput { name: name.into(), birth_date: birth.into(), gender: Some("k".into()), color: 1, photo_path: None, country: None };
         store::add_child(self.c(), &i, false, today()).unwrap().id
     }
     fn dose_id(&self, child: i64, code: &str, label: &str) -> i64 {
@@ -248,7 +248,7 @@ fn concurrent_same_field_converges_by_hlc_then_device() {
     join(&mut devs[1], &code, "Baba");
     send(&mut devs, 0, 1);
     let cid_b = devs[1].children()[0].id;
-    let mk = |name: &str| ChildInput { name: name.into(), birth_date: "2025-01-10".into(), gender: Some("k".into()), color: 1, photo_path: None };
+    let mk = |name: &str| ChildInput { name: name.into(), birth_date: "2025-01-10".into(), gender: Some("k".into()), color: 1, photo_path: None, country: None };
     store::update_child(devs[0].c(), ch, &mk("Defne A"), today()).unwrap();
     std::thread::sleep(std::time::Duration::from_millis(3));
     store::update_child(devs[1].c(), cid_b, &mk("Defne B"), today()).unwrap(); // sonra: B kazanır
@@ -666,7 +666,7 @@ fn random_action(d: &mut Dev, r: &mut Rng, tag: &mut u64) {
             }
         }
         8 => {
-            let mk = ChildInput { name: format!("Ad{}", r.below(4)), birth_date: kid.birth_date.clone(), gender: kid.gender.clone(), color: r.below(16) as i64, photo_path: None };
+            let mk = ChildInput { name: format!("Ad{}", r.below(4)), birth_date: kid.birth_date.clone(), gender: kid.gender.clone(), color: r.below(16) as i64, photo_path: None, country: None };
             let _ = store::update_child(d.c(), kid.id, &mk, today());
         }
         9 => {
@@ -1001,7 +1001,7 @@ fn rv4_hlc_max_poison_is_rejected() {
     assert_eq!(pv.invalid_ops, 1);
     // sonraki yerel yazma taşmaz/paniklemez
     let c = devs[0].children()[0].clone();
-    let inp = ChildInput { name: "Defne Son".into(), birth_date: c.birth_date.clone(), gender: c.gender.clone(), color: c.color, photo_path: None };
+    let inp = ChildInput { name: "Defne Son".into(), birth_date: c.birth_date.clone(), gender: c.gender.clone(), color: c.color, photo_path: None, country: None };
     assert_eq!(store::update_child(devs[0].c(), a, &inp, today()).unwrap().name, "Defne Son");
     // taşma korumalı HLC: saklı değer i64::MAX olsa bile artış taşmaz
     set_state(&devs[0].conn, "hlc", &i64::MAX.to_string()).unwrap();

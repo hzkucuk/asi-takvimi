@@ -46,6 +46,17 @@ export async function scanDocument(): Promise<NativePage[] | null> {
   return invoke<NativePage[] | null>(PLUGIN + "scan_document");
 }
 
+/** Yazı tanımanın bir satırı; konum görüntüye göre 0..1 (sol üst köken). */
+export interface OcrLine { text: string; x: number; y: number; w: number; h: number }
+
+/** Tarayıcı/seçici çıktısı bir fotoğraftaki yazıyı telefonda okur (Android ML Kit, iOS Vision; ağ yok).
+ *  Okumadan sonra `path` ve `remove` silinir: kart fotoğrafı saklanmaz. */
+export async function recognizeText(path: string, remove?: string): Promise<OcrLine[]> {
+  need("recognizeText");
+  const r = await invoke<{ lines: OcrLine[] }>(PLUGIN + "recognize_text", { path, remove });
+  return r?.lines ?? [];
+}
+
 /** Sistem fotoğraf seçicisi (izin gerekmez). Kullanıcı vazgeçtiyse `null`. */
 export async function pickImage(): Promise<NativePage | null> {
   need("pickImage");

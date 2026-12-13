@@ -20,6 +20,9 @@ pub struct Child {
     pub photo_path: Option<String>,
     pub doctor_id: Option<i64>,
     pub created_at: String,
+    /// Aşı takviminin ülkesi (ISO kodu, ör. "TR", "DE").
+    #[serde(default = "default_country")]
+    pub country: String,
     /// Kararlı global kimlik (eşitleme için).
     #[serde(default)]
     pub uid: String,
@@ -59,6 +62,13 @@ pub struct ChildInput {
     #[serde(default)]
     pub color: i64,
     pub photo_path: Option<String>,
+    /// Boşsa Türkiye.
+    #[serde(default)]
+    pub country: Option<String>,
+}
+
+fn default_country() -> String {
+    calendar::DEFAULT_COUNTRY.to_string()
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
@@ -148,9 +158,10 @@ fn child_from_row(r: &Row) -> rusqlite::Result<Child> {
         doctor_id: r.get(7)?,
         uid: r.get::<_, Option<String>>(8)?.unwrap_or_default(),
         updated_at: r.get::<_, Option<String>>(9)?.unwrap_or_default(),
+        country: r.get(10)?,
     })
 }
-const CHILD_COLS: &str = "id,name,birth_date,gender,color,photo_path,created_at,doctor_id,uid,updated_at";
+const CHILD_COLS: &str = "id,name,birth_date,gender,color,photo_path,created_at,doctor_id,uid,updated_at,country";
 
 fn contact_from_row(r: &Row) -> rusqlite::Result<Contact> {
     Ok(Contact {
@@ -347,6 +358,7 @@ pub(crate) struct CleanChild {
     pub gender: Option<String>,
     pub color: i64,
     pub photo: Option<String>,
+    pub country: String,
 }
 
 // Yazma noktası (eşitleme kancası): çocuk eklemenin tek yolu.
@@ -359,9 +371,9 @@ pub(crate) fn insert_child_row(
 ) -> AppResult<i64> {
     let uid = uid.map(String::from).unwrap_or_else(crate::db::new_uid);
     conn.execute(
-        "INSERT INTO children (name,birth_date,gender,color,photo_path,created_at,doctor_id,uid,updated_at)
-         VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9)",
-        params![c.name, v::iso(c.birth), c.gender, c.color, c.photo, created_at, doctor_id, uid, now_iso()],
+        "INSERT INTO children (name,birth_date,gender,color,photo_path,created_at,doctor_id,uid,updated_at,country)
+         VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)",
+        params![c.name, v::iso(c.birth), c.gender, c.color, c.photo, created_at, doctor_id, uid, now_iso(), c.country],
     )?;
     let id = conn.last_insert_rowid();
     crate::sync::after_write(conn, "children", id, None)?;
@@ -372,8 +384,8 @@ pub(crate) fn insert_child_row(
 pub(crate) fn write_child_fields(conn: &Connection, id: i64, c: &CleanChild) -> AppResult<usize> {
     let before = crate::sync::snap(conn, "children", id)?;
     let n = conn.execute(
-        "UPDATE children SET name=?1,birth_date=?2,gender=?3,color=?4,photo_path=?5,updated_at=?6 WHERE id=?7",
-        params![c.name, v::iso(c.birth), c.gender, c.color, c.photo, now_iso(), id],
+        "UPDATE children SET name=?1,birth_date=?2,gender=?3,color=?4,photo_path=?5,updated_at=?6,country=?8 WHERE id=?7",
+        params![c.name, v::iso(c.birth), c.gender, c.color, c.photo, now_iso(), id, c.country],
     )?;
     crate::sync::after_write(conn, "children", id, before)?;
     Ok(n)
@@ -387,6 +399,7 @@ fn clean_child(input: &ChildInput, today: NaiveDate) -> AppResult<CleanChild> {
         gender: Some(v::gender(&input.gender)?.ok_or_else(|| AppError::validation("Lütfen cinsiyeti seçin: Kız ya da Erkek."))?),
         color: v::color(input.color)?,
         photo: v::photo_path(&input.photo_path)?,
+        country: v::country(input.country.as_deref())?,
     })
 }
 
@@ -481,13 +494,16 @@ pub(crate) fn sync_eligibility(
     cat: &calendar::Catalog,
     version: &str,
 ) -> AppResult<(Vec<AddedRow>, Vec<Dose>)> {
-    let birth = v::parse_date(&get_child(conn, child_id)?.birth_date, "Doğum tarihi")?;
+    let child = get_child(conn, child_id)?;
+    let birth = v::parse_date(&child.birth_date, "Doğum tarihi")?;
     let existing: Vec<Dose> = list_doses(conn, child_id)?.into_iter().filter(|d| !d.is_custom).collect();
     let (mut added, mut removed) = (vec![], vec![]);
+    // Başka ülkenin takvimindeki dozlar uygun sayılmaz: ülke değişince boş planlılar kalkar,
+    // yapılmış/notlu olanlar geçmiş olarak kalır.
     for vac in &cat.asilar {
         for def in &vac.dozlar {
             let cur = existing.iter().find(|d| d.vaccine_code == vac.kod && d.dose_label == def.etiket);
-            match (calendar::eligibility(def, birth).is_ok(), cur) {
+            match (vac.ulke == child.country && calendar::eligibility(def, birth).is_ok(), cur) {
                 (true, None) => {
                     let due = v::iso(calendar::baseline_due(def, birth));
                     insert_dose_row(conn, child_id, &NewDose {
@@ -622,7 +638,7 @@ pub fn add_child(
         return Err(AppError::validation("En fazla 50 çocuk eklenebilir."));
     }
     let id = insert_child_row(&tx, &c, &now_iso(), None, None)?;
-    for d in calendar::generate_doses(c.birth) {
+    for d in calendar::generate_doses_for(&c.country, c.birth) {
         let done = mark_past_done && d.due_date <= today;
         let due = v::iso(d.due_date);
         insert_dose_row(&tx, id, &NewDose {
@@ -638,11 +654,15 @@ pub fn add_child(
 }
 
 pub fn update_child(conn: &mut Connection, id: i64, input: &ChildInput, today: NaiveDate) -> AppResult<Child> {
-    let c = clean_child(input, today)?;
+    let mut c = clean_child(input, today)?;
     let tx = conn.transaction()?;
     let old = get_child(&tx, id)?;
+    if input.country.is_none() {
+        // Ülke gönderilmediyse (eski ön yüz, sesli komut vb.) değişmez.
+        c.country = old.country.clone();
+    }
     write_child_fields(&tx, id, &c)?;
-    if old.birth_date != v::iso(c.birth) {
+    if old.birth_date != v::iso(c.birth) || old.country != c.country {
         // Doğum tarihi değişti: "planned" resmi takvim dozlarının vadesi yeniden hesaplanır
         // (telafi zinciri dahil); ertelenenler en fazla ileri itilir. Yapıldı/atlandı ve özel dozlara dokunulmaz.
         // Kohort kuralları da yeniden uygulanır: uygun hale gelen doz eklenir, uygunsuz kalan boş planlı doz silinir.
@@ -1571,7 +1591,7 @@ mod tests {
         NaiveDate::from_ymd_opt(y, m, day).unwrap()
     }
     fn input(name: &str, birth: &str) -> ChildInput {
-        ChildInput { name: name.into(), birth_date: birth.into(), gender: Some("k".into()), color: 3, photo_path: None }
+        ChildInput { name: name.into(), birth_date: birth.into(), gender: Some("k".into()), color: 3, photo_path: None, country: None }
     }
 
     #[test]

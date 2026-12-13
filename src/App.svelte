@@ -268,7 +268,7 @@
   {:else if screen === "cocukDuzenle" && id !== null}<CocukEkle editId={id} />
   {:else if screen === "gecmis" && id !== null}<GecmisAsilar childId={id} />
   {:else if screen === "cinsiyet"}<CinsiyetSec />
-  {:else if screen === "enabiz" && id !== null}<ENabizAktar childId={id} onboarding={query.has("ilk")} />
+  {:else if screen === "enabiz" && id !== null}<ENabizAktar childId={id} onboarding={query.has("ilk")} kart={query.has("kart")} />
   {:else if screen === "izin" && id !== null}<BildirimIzni childId={id} />
   {:else if screen === "bugun"}<Bugun />
   {:else if screen === "cocuklar"}<Cocuklar />

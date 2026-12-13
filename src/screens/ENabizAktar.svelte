@@ -11,9 +11,15 @@
   import { showToast } from "../lib/toast.svelte";
   import BackButton from "../components/BackButton.svelte";
   import Icon from "../components/Icon.svelte";
+  import { isScannerUnavailable, pickImage, recognizeText, scanDocument, type NativePage, type OcrLine } from "../lib/native";
 
-  interface Props { childId: number; onboarding?: boolean }
-  let { childId, onboarding = false }: Props = $props();
+  // `kart`: kâğıt aşı kartının fotoğrafı telefonda okunur; okuma kusurlu olabileceği için tarihler düzeltilebilir.
+  interface Props { childId: number; onboarding?: boolean; kart?: boolean }
+  let { childId, onboarding = false, kart = false }: Props = $props();
+  /** Kullanıcının düzelttiği tarihler (satır indeksine göre). */
+  let dates = $state<Record<number, string>>({});
+  const dateOf = (it: ENabizItem, i: number) => dates[i] || it.date;
+  const edited = (it: ENabizItem, i: number) => !!dates[i] && dates[i] !== it.date;
 
   const child = $derived(childById(childId));
   let preview = $state<ENabizPreview | null>(null);
@@ -24,9 +30,11 @@
   type Section = "mark" | "custom" | "differs" | "same" | "invalid";
   const SECTIONS: Section[] = ["mark", "custom", "differs", "same", "invalid"];
   const selectable = (s: string) => s === "mark" || s === "custom" || s === "differs";
+  // Kart kipinde tarihi düzeltilen "aktarılamaz" satır da seçilebilir (tarih yine Rust'ta denetlenir).
+  const canPick = (it: ENabizItem, i: number) => selectable(it.action) || (kart && it.action === "invalid" && edited(it, i));
 
   const rows = $derived((preview?.items ?? []).map((it, i) => ({ it, i })));
-  const chosen = $derived(rows.filter(({ it, i }) => selectable(it.action) && on[i]));
+  const chosen = $derived(rows.filter(({ it, i }) => canPick(it, i) && on[i]));
 
   function appName(it: ENabizItem): string {
     if (it.vaccine_code === "OZEL") return "";
@@ -38,14 +46,38 @@
     replace(onboarding && !app.onboardingDone ? `/izin/${childId}` : `/cocuk/${childId}`);
   }
 
-  async function pick() {
+  async function readCard(mode: "scan" | "pick") {
+    let pages: NativePage[] = [];
+    if (mode === "scan") {
+      try {
+        pages = (await scanDocument()) ?? [];
+      } catch (e) {
+        if (!isScannerUnavailable(e)) throw e;
+        const one = await pickImage();
+        pages = one ? [one] : [];
+      }
+    } else {
+      const one = await pickImage();
+      pages = one ? [one] : [];
+    }
+    if (pages.length === 0) return null;
+    // Sayfalar alt alta: bir sayfanın satırı başka sayfanın satırıyla aynı yükseklikte sayılmasın.
+    const lines: OcrLine[] = [];
+    for (const [k, p] of pages.entries()) {
+      for (const l of await recognizeText(p.mainPath, p.syncPath)) lines.push({ ...l, y: l.y + k * 2 });
+    }
+    return api.cardOcrPreview(childId, lines);
+  }
+
+  async function pick(mode: "scan" | "pick" = "scan") {
     if (busy) return;
     busy = true;
     error = "";
     try {
-      const p = await api.enabizPick(childId);
+      const p = kart ? await readCard(mode) : await api.enabizPick(childId);
       if (!p) return;
       preview = p;
+      dates = {};
       // Yeni olanlar seçili; tarihi farklı kayıtlılar seçili değil (kullanıcının kaydı öncelikli).
       on = Object.fromEntries(p.items.map((it, i) => [i, it.action === "mark" || it.action === "custom"]));
     } catch (e) {
@@ -60,8 +92,8 @@
     busy = true;
     error = "";
     try {
-      const items = chosen.map(({ it }) => ({ dose_id: it.dose_id, name: it.name, label: it.label, date: it.date }));
-      const n = await api.enabizApply(childId, items, t("enabiz.note"));
+      const items = chosen.map(({ it, i }) => ({ dose_id: it.dose_id, name: it.name, label: it.label, date: dateOf(it, i) }));
+      const n = await api.enabizApply(childId, items, t(kart ? "kart.ocr.note" : "enabiz.note"));
       await refresh();
       showToast(t("enabiz.done", { count: n }));
       finish();
@@ -76,9 +108,9 @@
 <main class="screen">
   <header>
     <div class="top"><BackButton fallback={`/cocuk/${childId}`} /></div>
-    <h1>{t("enabiz.title")}</h1>
+    <h1>{t(kart ? "kart.ocr.title" : "enabiz.title")}</h1>
     {#if !preview}
-      <p>{t("enabiz.intro")}</p>
+      <p>{t(kart ? "kart.ocr.intro" : "enabiz.intro")}</p>
     {/if}
   </header>
 
@@ -86,17 +118,18 @@
     {#if !preview}
       <section class="card how">
         <Icon name="file" size={22} />
-        <p>{t("enabiz.how")}</p>
+        <p>{t(kart ? "kart.ocr.how" : "enabiz.how")}</p>
       </section>
-      <p class="note">{t("enabiz.verifyNote")}</p>
+      <p class="note">{t(kart ? "kart.ocr.verifyNote" : "enabiz.verifyNote")}</p>
     {:else}
       {#if preview.person}<p class="note">{t("enabiz.person", { name: preview.person })}</p>{/if}
-      {#if !preview.birth_matches}
+      {#if kart}<div class="warncard"><Icon name="info" size={22} /><p>{t("kart.ocr.check")}</p></div>{/if}
+      {#if !preview.birth_matches && (!kart || preview.birth_date)}
         <div class="warncard" role="alert"><Icon name="warning" size={22} />
           <p>{t("enabiz.birthMismatch", { card: preview.birth_date ? formatShort(preview.birth_date) : t("common.dash"), child: child ? formatShort(child.birth_date) : "", name: child?.name ?? "" })}</p>
         </div>
       {/if}
-      {#if !rows.some(({ it }) => selectable(it.action))}
+      {#if !rows.some(({ it, i }) => canPick(it, i)) && !(kart && rows.some(({ it }) => it.action === "invalid"))}
         <p class="note strong">{t("enabiz.nothing")}</p>
       {/if}
       {#each SECTIONS as s (s)}
@@ -106,7 +139,7 @@
             <div class="gh"><h2>{t(`enabiz.sec.${s}` as MessageKey)}</h2></div>
             {#if s === "custom"}<p class="sub">{t("enabiz.customNote")}</p>{/if}
             {#each list as { it, i } (i)}
-              {@const sel = selectable(it.action)}
+              {@const sel = canPick(it, i)}
               <label class="item" class:dim={!sel}>
                 {#if sel}
                   <input type="checkbox" class="check" checked={!!on[i]} onchange={() => (on[i] = !on[i])} />
@@ -122,6 +155,13 @@
                   </span>
                 </span>
               </label>
+              {#if kart && it.action !== "same"}
+                <div class="fix">
+                  <label for="tarih-{i}">{t("kart.ocr.fixDate")}</label>
+                  <input id="tarih-{i}" class="input" type="date" max={app.today} value={dateOf(it, i)}
+                    onchange={(e) => { dates[i] = e.currentTarget.value; on[i] = true; }} />
+                </div>
+              {/if}
             {/each}
           </section>
         {/if}
@@ -138,18 +178,23 @@
           {/each}
         </section>
       {/if}
-      <p class="note">{t("enabiz.verifyNote")}</p>
+      <p class="note">{t(kart ? "kart.ocr.verifyNote" : "enabiz.verifyNote")}</p>
     {/if}
   </div>
 
   <div class="foot">
     {#if error}<p class="err" role="alert">{error}</p>{/if}
     {#if !preview}
-      <button type="button" class="btn" disabled={busy} onclick={pick}>{busy ? t("enabiz.reading") : t("enabiz.pick")}</button>
+      {#if kart}
+        <button type="button" class="btn" disabled={busy} onclick={() => pick("scan")}>{busy ? t("enabiz.reading") : t("kart.ocr.scan")}</button>
+        <button type="button" class="btn outline" disabled={busy} onclick={() => pick("pick")}>{t("kart.ocr.gallery")}</button>
+      {:else}
+        <button type="button" class="btn" disabled={busy} onclick={() => pick()}>{busy ? t("enabiz.reading") : t("enabiz.pick")}</button>
+      {/if}
     {:else}
       <span class="sum" aria-live="polite">{t("enabiz.sum", { count: chosen.length })}</span>
       <button type="button" class="btn" disabled={busy || chosen.length === 0} onclick={apply}>{t("enabiz.apply")}</button>
-      <button type="button" class="btn outline" disabled={busy} onclick={pick}>{t("enabiz.another")}</button>
+      <button type="button" class="btn outline" disabled={busy} onclick={() => pick()}>{t(kart ? "kart.ocr.again" : "enabiz.another")}</button>
     {/if}
   </div>
 </main>
@@ -178,4 +223,7 @@
   .note.strong { font-size: 15px; color: var(--text); }
   .foot { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; padding-bottom: calc(var(--inset-bottom) + 16px); padding-left: calc(24px + env(safe-area-inset-left, 0px)); padding-right: calc(24px + env(safe-area-inset-right, 0px)); }
   .sum { font-size: 14px; color: var(--text-2); text-align: center; }
+  .fix { display: flex; align-items: center; gap: 10px; padding: 0 0 10px 36px; }
+  .fix label { font-size: 13px; color: var(--text-2); white-space: nowrap; }
+  .fix .input { height: 44px; flex: 1; min-width: 0; }
 </style>

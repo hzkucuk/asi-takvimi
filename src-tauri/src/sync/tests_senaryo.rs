@@ -30,7 +30,7 @@ impl Dev {
         device_id(&self.conn).unwrap()
     }
     fn child(&mut self, name: &str, birth: &str) -> i64 {
-        let i = ChildInput { name: name.into(), birth_date: birth.into(), gender: Some("k".into()), color: 1, photo_path: None };
+        let i = ChildInput { name: name.into(), birth_date: birth.into(), gender: Some("k".into()), color: 1, photo_path: None, country: None };
         store::add_child(self.c(), &i, false, today()).unwrap().id
     }
     fn dose_id(&self, child: i64, code: &str, label: &str) -> i64 {
@@ -383,7 +383,7 @@ fn sen_buyuk_toplu_degisiklik_elli_cocuk_yuzlerce_doz() {
     send(&mut devs, 1, 0);
     assert_eq!(devs[0].dump(), devs[1].dump());
     // 51. çocuk sınırı: eşitleme dışı kural hâlâ geçerli
-    assert!(store::add_child(devs[1].c(), &ChildInput { name: "Fazla".into(), birth_date: "2025-01-01".into(), gender: None, color: 1, photo_path: None }, false, today()).is_err());
+    assert!(store::add_child(devs[1].c(), &ChildInput { name: "Fazla".into(), birth_date: "2025-01-01".into(), gender: None, color: 1, photo_path: None, country: None }, false, today()).is_err());
 }
 
 #[test]
@@ -559,4 +559,84 @@ fn sen_cok_ileri_saatli_telefonun_degisikligi_reddedilir_digerleri_bozulmaz() {
     devs[1].mark(db, "done", Some("2025-10-05"));
     let _ = send(&mut devs, 1, 0);
     assert_eq!(devs[0].children().len(), 1);
+}
+
+// ---------- Ülke takvimi ----------
+
+fn child_in(d: &mut Dev, name: &str, birth: &str, country: &str) -> i64 {
+    let i = ChildInput { name: name.into(), birth_date: birth.into(), gender: Some("k".into()), color: 1, photo_path: None, country: Some(country.into()) };
+    store::add_child(d.c(), &i, false, today()).unwrap().id
+}
+fn codes(d: &Dev, child: i64) -> Vec<String> {
+    store::list_doses(&d.conn, child).unwrap().into_iter().map(|x| x.vaccine_code).collect()
+}
+fn set_country(d: &mut Dev, child: i64, country: &str) {
+    let c = store::get_child(&d.conn, child).unwrap();
+    let i = ChildInput { name: c.name, birth_date: c.birth_date, gender: c.gender, color: c.color, photo_path: c.photo_path, country: Some(country.into()) };
+    store::update_child(d.c(), child, &i, today()).unwrap();
+}
+
+#[test]
+fn sen_ulke_takvimi_ekleme_degistirme_ve_gecersiz_ulke() {
+    let mut d = Dev::new("ulke", 0);
+    let us = child_in(&mut d, "Ada", "2026-01-10", "US");
+    assert!(codes(&d, us).iter().all(|c| c.starts_with("US_")), "yalnız ABD dozları");
+    assert_eq!(store::get_child(&d.conn, us).unwrap().country, "US");
+    // geçersiz ülke reddedilir
+    let bad = ChildInput { name: "X".into(), birth_date: "2026-01-10".into(), gender: Some("k".into()), color: 1, photo_path: None, country: Some("ZZ".into()) };
+    assert!(store::add_child(d.c(), &bad, false, today()).is_err());
+    // ülke gönderilmeden güncelleme ülkeyi korur
+    let c = store::get_child(&d.conn, us).unwrap();
+    let keep = ChildInput { name: "Ada K".into(), birth_date: c.birth_date.clone(), gender: c.gender.clone(), color: 2, photo_path: None, country: None };
+    store::update_child(d.c(), us, &keep, today()).unwrap();
+    assert_eq!(store::get_child(&d.conn, us).unwrap().country, "US");
+    // bir ABD dozu yapıldı, sonra Türkiye'ye taşındı: yapılan kalır, boş planlılar gider, TR takvimi gelir
+    let first = store::list_doses(&d.conn, us).unwrap().into_iter().find(|x| x.due_date <= "2026-12-04".to_string()).unwrap();
+    d.mark(first.id, "done", Some("2026-03-10"));
+    set_country(&mut d, us, "TR");
+    let after = store::list_doses(&d.conn, us).unwrap();
+    assert!(after.iter().any(|x| x.id == first.id && x.status == "done"), "yapılmış doz korunur");
+    assert!(after.iter().filter(|x| x.vaccine_code.starts_with("US_")).all(|x| x.status == "done"), "boş ABD dozları kalktı");
+    assert!(after.iter().any(|x| x.vaccine_code == "KKK"), "TR dozları geldi");
+}
+
+#[test]
+fn sen_ulke_yedekten_geri_yuklenir_ve_tr_yedegi_eski_bicimde_kalir() {
+    let mut d = Dev::new("ulke-yedek", 0);
+    let de = child_in(&mut d, "Elif", "2025-05-01", "WHO");
+    let tr = d.child("Defne", "2025-06-15");
+    let dir = d.dir.clone();
+    let b = crate::backup::build_backup(&d.conn, &dir).unwrap();
+    let json = serde_json::to_value(&b).unwrap();
+    let kids = json["children"].as_array().unwrap();
+    let k_tr = kids.iter().find(|k| k["name"] == "Defne").unwrap();
+    assert!(k_tr.get("country").is_none(), "Türkiye yazılmaz (eski sürümler okuyabilsin)");
+    let k_w = kids.iter().find(|k| k["name"] == "Elif").unwrap();
+    assert_eq!(k_w["country"], "WHO");
+    let _ = (de, tr);
+}
+
+#[test]
+fn sen_ulke_aile_esitlemesiyle_tasinir_ve_degisiklik_yansir() {
+    let (mut devs, code) = family(2, &[]);
+    let ch = child_in(&mut devs[0], "Ada", "2026-02-01", "CA");
+    join(&mut devs[1], &code, "Baba");
+    send(&mut devs, 0, 1);
+    send(&mut devs, 1, 0);
+    let on_b = devs[1].children();
+    assert_eq!(on_b.len(), 1);
+    assert_eq!(on_b[0].country, "CA");
+    let b_child = on_b[0].id;
+    assert!(codes(&devs[1], b_child).iter().all(|c| c.starts_with("CA_")));
+    // B ülkeyi Avustralya yapar, A'ya gider
+    set_country(&mut devs[1], b_child, "AU");
+    for _ in 0..2 {
+        send(&mut devs, 1, 0);
+        send(&mut devs, 0, 1);
+    }
+    assert_eq!(store::get_child(&devs[0].conn, ch).unwrap().country, "AU");
+    let a_codes = codes(&devs[0], ch);
+    assert!(a_codes.iter().all(|c| c.starts_with("AU_")), "{a_codes:?}");
+    assert_eq!(devs[0].dump(), devs[1].dump());
+    assert_eq!(bekleyen(&devs[0]) + bekleyen(&devs[1]), 0);
 }

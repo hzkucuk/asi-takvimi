@@ -1,0 +1,279 @@
+{
+ "ulke": "NO",
+ "ulke_ad": {
+  "tr": "Norveç",
+  "en": "Norway",
+  "ar": "النرويج"
+ },
+ "bolge": "avrupa",
+ "surum": "2026-06",
+ "kaynak_ozet": "Folkehelseinstituttet (FHI) Vaksinasjonshåndboka 'Barnevaksinasjonsprogrammet' (Çocuk Aşı Programı) Tablo 1; son değişiklik 16.06.2026",
+ "kaynak_url": "https://www.fhi.no/va/vaksinasjonshandboka/vaksinasjon/barnevaksinasjonsprogrammet/",
+ "min_ara_kaynak": "Minimum dozlar arasi sureler (gun): CDC 'Catch-up immunization schedule for children and adolescents' (https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-catch-up.html, 2 Temmuz 2025 tarihli surum). 1 hafta=7 gun, 6 ay=180 gun (takvimde 6 ay 181-184 gundur; 180 secildi ki zamaninda yapilan dozlar yanlislikla 'kaymis' sayilmasin; CDC de 4 gun tolerans taniyor), 3 ay=92 gun. Belirsiz yerlerde uzun olan secildi (KPA rapel: 8 hafta).",
+ "asilar": [
+  {
+   "kod": "NO_ROTA",
+   "ad": "Rotavirüs",
+   "kisa_ad": "Rotavirüs",
+   "tam_ad": "Rotavirüs Aşısı (ağızdan)",
+   "aciklama": "Ağızdan damla olarak verilir; bebeklerde ağır ishale yol açan rotavirüse karşı korur.",
+   "ceviri": {
+    "en": {
+     "ad": "Rotavirus",
+     "kisa_ad": "Rotavirus",
+     "tam_ad": "Rotavirus vaccine (oral)",
+     "aciklama": "Given as drops by mouth; protects against rotavirus, which causes severe diarrhoea in babies."
+    },
+    "ar": {
+     "ad": "فيروس الروتا",
+     "kisa_ad": "الروتا",
+     "tam_ad": "لقاح فيروس الروتا (عن طريق الفم)",
+     "aciklama": "يُعطى على شكل قطرات عن طريق الفم؛ يحمي الرضّع من فيروس الروتا الذي يسبب إسهالاً شديداً."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 1,
+     "yas_metin": "6. hafta",
+     "min_ara_gun": null
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 3,
+     "yas_metin": "3. ay",
+     "min_ara_gun": 28,
+     "min_ara_not": "Rotavirüs 1->2: 4 hafta"
+    }
+   ]
+  },
+  {
+   "kod": "NO_ALTILI",
+   "ad": "Altılı karma (DaBT-İPA-Hib-HepB)",
+   "kisa_ad": "Altılı karma",
+   "tam_ad": "DaBT-İPA-Hib-HepB (Difteri, asellüler boğmaca, tetanos, inaktif polio, Hib, Hepatit B) altılı karma aşı",
+   "aciklama": "Tek iğneyle difteri, boğmaca, tetanos, çocuk felci, Hib (menenjit/zatürre yapan bakteri) ve hepatit B'ye karşı korur.",
+   "kaynak_not": "Doğum haftası 32'den önce doğan prematürelere 6-8. haftada ek doz (doz 0).",
+   "ceviri": {
+    "en": {
+     "ad": "Hexavalent (DTaP-IPV-Hib-HepB)",
+     "kisa_ad": "6-in-1",
+     "tam_ad": "DTaP-IPV-Hib-HepB (diphtheria, tetanus, acellular pertussis, inactivated polio, Hib, hepatitis B) hexavalent combination vaccine",
+     "aciklama": "One injection protects against diphtheria, whooping cough, tetanus, polio, Hib (a bacterium that causes meningitis and pneumonia) and hepatitis B."
+    },
+    "ar": {
+     "ad": "اللقاح السداسي (DTaP-IPV-Hib-HepB)",
+     "kisa_ad": "اللقاح السداسي",
+     "tam_ad": "اللقاح السداسي المركّب (الدفتيريا والكزاز والسعال الديكي اللاخلوي وشلل الأطفال المعطّل والمستدمية النزلية من النوع ب والتهاب الكبد B)",
+     "aciklama": "حقنة واحدة تحمي من الدفتيريا (الخناق) والسعال الديكي والكزاز وشلل الأطفال والمستدمية النزلية من النوع ب (جرثومة تسبب التهاب السحايا والالتهاب الرئوي) والتهاب الكبد B."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 3,
+     "yas_metin": "3. ay",
+     "min_ara_gun": null
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 5,
+     "yas_metin": "5. ay",
+     "min_ara_gun": 28,
+     "min_ara_not": "DTaP 1->2: 4 hafta"
+    },
+    {
+     "doz": 3,
+     "etiket": "3. doz",
+     "yas_ay": 12,
+     "yas_metin": "12. ay",
+     "min_ara_gun": 28,
+     "min_ara_not": "DTaP 2->3: 4 hafta (CDC alt sınırı; ülke takvimi daha uzun aralık öneriyor olabilir)"
+    }
+   ]
+  },
+  {
+   "kod": "NO_KPA",
+   "ad": "Zatürre (Pnömokok)",
+   "kisa_ad": "KPA",
+   "tam_ad": "Konjuge Pnömokok Aşısı (KPA)",
+   "aciklama": "Pnömokok bakterisinin yol açtığı zatürre, menenjit ve kulak enfeksiyonu gibi ağır hastalıklara karşı korur.",
+   "ceviri": {
+    "en": {
+     "ad": "Pneumonia (Pneumococcal)",
+     "kisa_ad": "PCV",
+     "tam_ad": "Pneumococcal conjugate vaccine (PCV)",
+     "aciklama": "Protects against severe diseases caused by pneumococcal bacteria, such as pneumonia, meningitis and ear infections."
+    },
+    "ar": {
+     "ad": "الالتهاب الرئوي (المكورات الرئوية)",
+     "kisa_ad": "PCV",
+     "tam_ad": "لقاح المكورات الرئوية المقترن (PCV)",
+     "aciklama": "يحمي من الأمراض الخطيرة التي تسببها جرثومة المكورات الرئوية، مثل الالتهاب الرئوي والتهاب السحايا والتهاب الأذن."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 3,
+     "yas_metin": "3. ay",
+     "min_ara_gun": null
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 5,
+     "yas_metin": "5. ay",
+     "min_ara_gun": 28,
+     "min_ara_not": "PCV 1->2: 4 hafta (1. doz 1 yaştan önce)"
+    },
+    {
+     "doz": 3,
+     "etiket": "3. doz",
+     "yas_ay": 12,
+     "yas_metin": "12. ay",
+     "min_ara_gun": 56,
+     "min_ara_not": "PCV 2->3: koşula bağlı 4 ya da 8 hafta; temkinli olarak 8 hafta"
+    }
+   ]
+  },
+  {
+   "kod": "NO_KKK",
+   "ad": "Kızamık-Kızamıkçık-Kabakulak",
+   "kisa_ad": "KKK",
+   "tam_ad": "KKK (Kızamık, Kızamıkçık, Kabakulak) Aşısı",
+   "aciklama": "Kızamık, kızamıkçık ve kabakulak hastalıklarına karşı tek aşıyla korur.",
+   "ceviri": {
+    "en": {
+     "ad": "Measles-Mumps-Rubella",
+     "kisa_ad": "MMR",
+     "tam_ad": "MMR (measles, mumps, rubella) vaccine",
+     "aciklama": "One vaccine protects against measles, mumps and rubella."
+    },
+    "ar": {
+     "ad": "الحصبة والنكاف والحصبة الألمانية",
+     "kisa_ad": "MMR",
+     "tam_ad": "لقاح MMR (الحصبة والنكاف والحصبة الألمانية)",
+     "aciklama": "لقاح واحد يحمي من الحصبة والنكاف والحصبة الألمانية."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 15,
+     "yas_metin": "15. ay",
+     "min_ara_gun": null
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 132,
+     "yas_metin": "11 yaş",
+     "min_ara_gun": 28,
+     "min_ara_not": "MMR 1->2: en az 4 hafta",
+     "kaynak_not": "6. sınıf (yaklaşık 11 yaş)."
+    }
+   ]
+  },
+  {
+   "kod": "NO_DABTIPA",
+   "ad": "DaBT-İPA (4'lü rapel)",
+   "kisa_ad": "4'lü rapel",
+   "tam_ad": "DaBT-İPA (Difteri, asellüler boğmaca, tetanos, inaktif polio) Rapel",
+   "aciklama": "Pekiştirme dozu; difteri, boğmaca, tetanos ve çocuk felcine karşı korumayı tazeler.",
+   "ceviri": {
+    "en": {
+     "ad": "DTaP-IPV (4-in-1 booster)",
+     "kisa_ad": "4-in-1 booster",
+     "tam_ad": "DTaP-IPV (diphtheria, tetanus, acellular pertussis, inactivated polio) booster",
+     "aciklama": "Booster dose that renews protection against diphtheria, whooping cough, tetanus and polio."
+    },
+    "ar": {
+     "ad": "الجرعة المعززة الرباعية (DTaP-IPV)",
+     "kisa_ad": "المعززة الرباعية",
+     "tam_ad": "جرعة معززة رباعية (الدفتيريا والكزاز والسعال الديكي اللاخلوي وشلل الأطفال المعطّل)",
+     "aciklama": "جرعة معززة تجدد الحماية من الدفتيريا والسعال الديكي والكزاز وشلل الأطفال."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "Rapel",
+     "yas_ay": 84,
+     "yas_metin": "7 yaş",
+     "min_ara_gun": null,
+     "kaynak_not": "2. sınıf (yaklaşık 7 yaş), tam doz DBT-İPA."
+    },
+    {
+     "doz": 2,
+     "etiket": "Rapel 2",
+     "yas_ay": 180,
+     "yas_metin": "15 yaş",
+     "min_ara_gun": 180,
+     "min_ara_not": "Td/Tdap rapel: önceki dozdan en az 6 ay (CDC yetişkin tipi doz aralığı temkinli alındı)",
+     "kaynak_not": "10. sınıf (yaklaşık 15 yaş), azaltılmış doz dBT-İPA."
+    }
+   ]
+  },
+  {
+   "kod": "NO_HPV",
+   "ad": "HPV (Human Papilloma Virüsü)",
+   "kisa_ad": "HPV",
+   "tam_ad": "HPV (Human Papilloma Virüsü) Aşısı",
+   "aciklama": "Rahim ağzı kanseri ve diğer bazı kanserlerle genital siğillere yol açan HPV virüsüne karşı korur.",
+   "ceviri": {
+    "en": {
+     "ad": "HPV (Human papillomavirus)",
+     "kisa_ad": "HPV",
+     "tam_ad": "HPV (human papillomavirus) vaccine",
+     "aciklama": "Protects against the HPV virus, which causes cervical and some other cancers and genital warts."
+    },
+    "ar": {
+     "ad": "فيروس الورم الحليمي البشري (HPV)",
+     "kisa_ad": "HPV",
+     "tam_ad": "لقاح فيروس الورم الحليمي البشري (HPV)",
+     "aciklama": "يحمي من فيروس الورم الحليمي البشري المسبب لسرطان عنق الرحم وبعض السرطانات الأخرى وثآليل الأعضاء التناسلية."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 144,
+     "yas_metin": "12 yaş",
+     "min_ara_gun": null,
+     "kaynak_not": "7. sınıf (yaklaşık 12 yaş); kız ve erkek."
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 150,
+     "yas_metin": "12,5 yaş",
+     "min_ara_gun": 150,
+     "min_ara_not": "HPV 1->2: 5 ay (2 dozluk şema, 15 yaş öncesi başlayan)",
+     "kaynak_not": "Kaynak '2 doz' diyor, aralığı bu tabloda yazmıyor; ürün bilgisine göre en az 5-6 ay."
+    }
+   ]
+  }
+ ],
+ "ozel_oneriler": [
+  {
+   "ad": "BCG (verem)",
+   "not": "Yalnızca ebeveyni yüksek verem görülen ülkeden gelen çocuklara 6. haftada."
+  },
+  {
+   "ad": "Kuduz/seyahat, grip, COVID-19",
+   "not": "Risk gruplarına; ulusal programa dahil değil."
+  },
+  {
+   "ad": "Suçiçeği, RSV",
+   "not": "Norveç programında henüz yok (FHI suçiçeği, hükümet RSV önerisi karar aşamasında, doğrulanmadı)."
+  }
+ ]
+}

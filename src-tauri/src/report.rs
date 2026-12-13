@@ -283,6 +283,7 @@ mod tests {
             created_at: "x".into(),
             uid: String::new(),
             updated_at: String::new(),
+            country: "TR".into(),
         }
     }
 

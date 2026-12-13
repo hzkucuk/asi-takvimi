@@ -638,6 +638,12 @@ pub async fn open_source<R: Runtime>(app: AppHandle<R>, link: SourceLink) -> Res
     share::open_source(&app, link)
 }
 
+/// Ülke takviminin resmî kaynak sayfası.
+#[tauri::command]
+pub async fn open_country_source<R: Runtime>(app: AppHandle<R>, country: String) -> Result<(), AppError> {
+    share::open_country_source(&app, &country)
+}
+
 /// Kayıtlı kişiyi arar / WhatsApp sohbeti açar / boş e-posta başlatır.
 #[tauri::command]
 pub async fn contact_action<R: Runtime>(
@@ -923,6 +929,30 @@ pub async fn enabiz_pick<R: Runtime>(app: AppHandle<R>, child_id: i64) -> Result
     .await
     .map_err(AppError::internal)?;
     res
+}
+
+/// Kâğıt aşı kartı: telefonda okunmuş yazı satırlarından önizleme (yalnızca Türkiye takvimi).
+/// Hiçbir şey yazmaz; yazma `enabiz_apply` ile, kullanıcının düzelttiği tarihlerle yapılır.
+#[tauri::command]
+pub async fn card_ocr_preview(
+    db: State<'_, Db>,
+    child_id: i64,
+    lines: Vec<crate::kart_okuma::OcrLine>,
+) -> Result<crate::enabiz::Preview, AppError> {
+    let conn = db.conn()?;
+    let child = store::get_child(&conn, child_id)?;
+    if child.country != crate::calendar::DEFAULT_COUNTRY {
+        return Err(AppError::validation("Kart okuma yalnızca Türkiye aşı kartı için çalışır."));
+    }
+    let today = store::today();
+    let card = crate::kart_okuma::card_from_lines(&lines, today);
+    crate::gunluk::info(&format!("kart okuma: {} satır, {} doz bulundu", lines.len().min(crate::kart_okuma::MAX_LINES), card.entries.len()));
+    if card.entries.is_empty() {
+        return Err(AppError::validation("Fotoğrafta aşı adı ve tarih okunamadı. Kartı düz bir yüzeyde, iyi ışıkta ve tamamı görünecek şekilde yeniden çekin."));
+    }
+    let birth = crate::validate::parse_date(&child.birth_date, "Doğum tarihi")?;
+    let doses = store::list_doses(&conn, child_id)?;
+    crate::enabiz::preview(&card, birth, &doses, today)
 }
 
 /// Önizlemede seçilen satırları yazar (`note`: boş not alanlarına, kullanıcının dilinde).

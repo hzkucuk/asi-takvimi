@@ -163,7 +163,7 @@ fn fo(w: &W, k: &str) -> Option<String> {
 
 fn allowed_fields(tbl: &str) -> &'static [&'static str] {
     match tbl {
-        "children" => &["name", "birth_date", "gender", "color", "doctor_uid"],
+        "children" => &["name", "birth_date", "gender", "color", "doctor_uid", "country"],
         "contacts" => &["name", "role", "phone", "email", "note"],
         "doses" => &["child_uid", "vaccine_code", "custom_name", "dose_label", "due_date", "status", "done_date", "place", "lot_no", "note", "is_custom"],
         "growth" => &["child_uid", "measured_on", "weight_g", "length_mm", "head_mm", "note"],
@@ -441,6 +441,8 @@ fn do_child(cx: &mut Cx, c: &str, w: &W) -> AppResult<Outcome> {
             gender: v::gender(&fo(w, "gender"))?,
             color: v::color(fi(w, "color").unwrap_or(0))?,
             photo: None,
+            // Eski sürümden gelen çocukta alan yok: Türkiye.
+            country: v::country(fo(w, "country").as_deref())?,
         })
     })();
     let Ok(clean) = clean else { return Ok(Outcome::Rejected("dogrulama")) };
@@ -451,9 +453,15 @@ fn do_child(cx: &mut Cx, c: &str, w: &W) -> AppResult<Outcome> {
     let id = match local_id(conn, "children", c)? {
         Some(id) => {
             let old = store::get_child(conn, id)?;
+            let country_changed = old.country != clean.country;
             store::write_child_fields(conn, id, &store::CleanChild { photo: old.photo_path, ..clean })?;
             if old.doctor_id != doctor {
                 store::set_child_doctor(conn, id, doctor)?;
+            }
+            if country_changed {
+                // Eş de aynısını yaptı: yeni ülkenin eksik dozları eklenir, eski ülkenin boş planlıları
+                // yerelde kalkar (aileyken mezar taşı yazılmaz).
+                store::sync_eligibility(conn, id, calendar::catalog(), calendar::SCHEDULE_VERSION)?;
             }
             id
         }

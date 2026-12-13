@@ -17,6 +17,7 @@
   ];
   const REPEAT: Opt[] = [
     { v: 0, label: key("notif.repeat.0") },
+    { v: 1, label: key("notif.repeat.1") },
     { v: 3, label: key("notif.repeat.3") },
     { v: 7, label: key("notif.repeat.7") },
   ];

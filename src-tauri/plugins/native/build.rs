@@ -8,6 +8,7 @@
 // "secondary" düğme niyeti (App Intent) uygulama hedefinde durur (gen/apple/Sources/.../Intents/AlarmIntents.swift).
 const COMMANDS: &[&str] = &[
     "scan_document",
+    "recognize_text",
     "pick_image",
     "html_to_pdf",
     "share_file",

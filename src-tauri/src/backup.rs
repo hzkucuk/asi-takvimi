@@ -87,6 +87,9 @@ pub struct BChild {
     pub created_at: String,
     #[serde(default)]
     pub uid: Option<String>,
+    /// Takvim ülkesi; Türkiye ise yazılmaz (eski sürümler `deny_unknown_fields` ile okuyabilsin).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub country: Option<String>,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -267,6 +270,7 @@ pub fn build_backup(conn: &Connection, photos_dir: &Path) -> AppResult<BackupFil
             doctor_id: c.doctor_id,
             created_at: c.created_at,
             uid: opt_uid(&c.uid),
+            country: (c.country != crate::calendar::DEFAULT_COUNTRY).then_some(c.country),
         })
         .collect::<Vec<_>>();
     let contacts = store::list_contacts(conn)?
@@ -467,6 +471,7 @@ fn validate_file(f: &BackupFile, today: chrono::NaiveDate) -> AppResult<()> {
         births.insert(c.id, v::birth_date(&c.birth_date, today)?);
         v::gender(&c.gender)?;
         v::color(c.color)?;
+        v::country(c.country.as_deref())?;
         v::required_text(&c.created_at, "created_at", 40)?;
         check_uid(&c.uid, &mut uids)?;
     }
@@ -638,6 +643,7 @@ pub fn apply(conn: &mut Connection, f: &BackupFile, photos_dir: &Path) -> AppRes
                 color: c.color,
                 // Yedekteki fotoğraf yolu başka cihaza ait ve güvenilmez: her zaman NULL.
                 photo: None,
+                country: v::country(c.country.as_deref())?,
             };
             let doc = c.doctor_id.and_then(|d| kmap.get(&d).copied());
             map.insert(c.id, store::insert_child_row(&tx, &clean, &c.created_at, doc, c.uid.as_deref())?);
@@ -750,7 +756,7 @@ mod tests {
     }
     fn seeded() -> Connection {
         let mut c = open_memory();
-        let i = ChildInput { name: "Defne".into(), birth_date: "2025-06-15".into(), gender: Some("k".into()), color: 2, photo_path: None };
+        let i = ChildInput { name: "Defne".into(), birth_date: "2025-06-15".into(), gender: Some("k".into()), color: 2, photo_path: None, country: None };
         add_child(&mut c, &i, true, today()).unwrap();
         set_setting(&c, "theme", "dark").unwrap();
         c
@@ -788,7 +794,7 @@ mod tests {
         let bytes = export(&src, "guclu-parola", FAST, &pd()).unwrap();
         assert_eq!(&bytes[..4], b"ASIB");
         let mut dst = open_memory();
-        let i = ChildInput { name: "Eski".into(), birth_date: "2020-01-01".into(), gender: Some("e".into()), color: 0, photo_path: None };
+        let i = ChildInput { name: "Eski".into(), birth_date: "2020-01-01".into(), gender: Some("e".into()), color: 0, photo_path: None, country: None };
         add_child(&mut dst, &i, false, today()).unwrap();
         let s = import(&mut dst, &bytes, "guclu-parola", today(), &pd()).unwrap();
         assert_eq!(s, ImportSummary { children: 1, doses: 20 });

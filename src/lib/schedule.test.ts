@@ -3,13 +3,13 @@ import type { Catalog, Dose } from "./api";
 import { buildIndex, doseListText, groupDoses, isOverdue, progress, ringSegs, sameVisit, shortName, visitGroups } from "./schedule";
 
 const cat: Catalog = {
-  surum: "2026-09", kaynak_ozet: "", kaynak_url: "", ozel_oneriler: [],
+  surum: "2026-09", kaynak_ozet: "", kaynak_url: "", ozel_oneriler: [], ulkeler: [],
   asilar: [
-    { kod: "KKK", ad: "Kızamık", kisa_ad: "KKK", tam_ad: "", aciklama: "", dozlar: [
+    { ulke: "TR", kod: "KKK", ad: "Kızamık", kisa_ad: "KKK", tam_ad: "", aciklama: "", dozlar: [
       { doz: 0, etiket: "Ek doz", yas_ay: 9, yas_metin: "9. ay sonu", min_ara_gun: null, min_ara_not: null },
       { doz: 1, etiket: "1. doz", yas_ay: 12, yas_metin: "12. ay sonu", min_ara_gun: null, min_ara_not: null },
     ] },
-    { kod: "HEPB", ad: "Hepatit B", kisa_ad: "Hep-B", tam_ad: "", aciklama: "", dozlar: [
+    { ulke: "TR", kod: "HEPB", ad: "Hepatit B", kisa_ad: "Hep-B", tam_ad: "", aciklama: "", dozlar: [
       { doz: 1, etiket: "1. doz", yas_ay: 0, yas_metin: "Doğumda", min_ara_gun: null, min_ara_not: null },
     ] },
   ],

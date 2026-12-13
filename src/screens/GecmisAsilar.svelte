@@ -55,7 +55,10 @@
   </header>
 
   <div class="list">
-    <a class="enabiz" href="#/cocuk/{childId}/enabiz?ilk"><Icon name="download" size={18} stroke={2.2} />{t("past.enabiz")}</a>
+    {#if (child?.country ?? "TR") === "TR"}
+      <a class="enabiz" href="#/cocuk/{childId}/enabiz?ilk"><Icon name="download" size={18} stroke={2.2} />{t("past.enabiz")}</a>
+      <a class="enabiz" href="#/cocuk/{childId}/enabiz?ilk&kart=1"><Icon name="file" size={18} stroke={2.2} />{t("kart.ocr.link")}</a>
+    {/if}
     {#if groups.length === 0}
       <p class="note">{t("past.none")}</p>
     {/if}

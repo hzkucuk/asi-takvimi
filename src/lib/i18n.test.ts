@@ -171,7 +171,7 @@ describe("tarih ve yaş biçimleri dile göre", () => {
 
 describe("katalog bindirmesi", () => {
   const altili: CatalogVaccine = {
-    kod: "ALTILI", ad: "Altılı karma", kisa_ad: "Altılı karma", tam_ad: "x", aciklama: "y", dozlar: [],
+    ulke: "TR", kod: "ALTILI", ad: "Altılı karma", kisa_ad: "Altılı karma", tam_ad: "x", aciklama: "y", dozlar: [],
   };
   it("Türkçede olduğu gibi döner", () => {
     expect(localizeVaccine(altili)).toBe(altili);

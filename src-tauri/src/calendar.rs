@@ -15,6 +15,46 @@ pub const CUSTOM_CODE: &str = "OZEL";
 
 const RAW: &str = include_str!("../data/tr-takvim-2026-09.json");
 
+/// Varsayılan ülke (eski kayıtlar ve ülke seçilmemiş çocuklar).
+pub const DEFAULT_COUNTRY: &str = "TR";
+
+/// Diğer ülkelerin takvimleri (`data/ulkeler/*.json`). Aşı kodları ülke önekli ve tekildir
+/// (ör. `DE_MMR`), böylece birleşik katalogda kodla arama değişmeden çalışır.
+const COUNTRY_RAW: &[&str] = &[
+    // ULKELER-BASLA (betikle güncellenir)
+    include_str!("../data/ulkeler/ae.json"),
+    include_str!("../data/ulkeler/at.json"),
+    include_str!("../data/ulkeler/au.json"),
+    include_str!("../data/ulkeler/az.json"),
+    include_str!("../data/ulkeler/be.json"),
+    include_str!("../data/ulkeler/ca.json"),
+    include_str!("../data/ulkeler/ch.json"),
+    include_str!("../data/ulkeler/de.json"),
+    include_str!("../data/ulkeler/dk.json"),
+    include_str!("../data/ulkeler/eg.json"),
+    include_str!("../data/ulkeler/es.json"),
+    include_str!("../data/ulkeler/fr.json"),
+    include_str!("../data/ulkeler/gb.json"),
+    include_str!("../data/ulkeler/iq.json"),
+    include_str!("../data/ulkeler/it.json"),
+    include_str!("../data/ulkeler/jo.json"),
+    include_str!("../data/ulkeler/kw.json"),
+    include_str!("../data/ulkeler/kz.json"),
+    include_str!("../data/ulkeler/nl.json"),
+    include_str!("../data/ulkeler/no.json"),
+    include_str!("../data/ulkeler/qa.json"),
+    include_str!("../data/ulkeler/sa.json"),
+    include_str!("../data/ulkeler/se.json"),
+    include_str!("../data/ulkeler/us.json"),
+    include_str!("../data/ulkeler/uz.json"),
+    include_str!("../data/ulkeler/who.json"),
+    // ULKELER-BITIR
+];
+
+fn default_country() -> String {
+    DEFAULT_COUNTRY.to_string()
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DoseDef {
     pub doz: i64,
@@ -50,20 +90,62 @@ pub struct DoseRef {
     pub etiket: String,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct VaccineText {
+    pub ad: String,
+    pub kisa_ad: String,
+    pub tam_ad: String,
+    pub aciklama: String,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Vaccine {
+    /// Takvimin ülkesi (ISO 3166-1 alfa-2, büyük harf; DSÖ için "WHO").
+    #[serde(default = "default_country")]
+    pub ulke: String,
     pub kod: String,
     pub ad: String,
     pub kisa_ad: String,
     pub tam_ad: String,
     pub aciklama: String,
     pub dozlar: Vec<DoseDef>,
+    /// Ülke takvimlerinde metinlerin çevirisi ("en", "ar"); Türkiye kataloğunun çevirisi ön yüzdedir.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ceviri: Option<std::collections::BTreeMap<String, VaccineText>>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Suggestion {
+    #[serde(default = "default_country")]
+    pub ulke: String,
     pub ad: String,
     pub not: String,
+}
+
+/// Bir ülkenin takvim bilgisi (seçim listesi ve kaynak satırı).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Country {
+    pub ulke: String,
+    /// "tr", "en", "ar" adları.
+    pub ulke_ad: std::collections::BTreeMap<String, String>,
+    pub bolge: String,
+    pub surum: String,
+    pub kaynak_ozet: String,
+    pub kaynak_url: String,
+}
+
+/// Bir ülke dosyasının biçimi (TR kataloğu + ülke alanları).
+#[derive(Debug, Clone, Deserialize)]
+struct CountryFile {
+    ulke: String,
+    ulke_ad: std::collections::BTreeMap<String, String>,
+    bolge: String,
+    surum: String,
+    kaynak_ozet: String,
+    kaynak_url: String,
+    asilar: Vec<Vaccine>,
+    #[serde(default)]
+    ozel_oneriler: Vec<Suggestion>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -75,12 +157,71 @@ pub struct Catalog {
     pub min_ara_kaynak: String,
     pub asilar: Vec<Vaccine>,
     pub ozel_oneriler: Vec<Suggestion>,
+    /// Seçilebilir ülkeler; ilki Türkiye. `surum`/`kaynak_*` alanları Türkiye kataloğunundur.
+    #[serde(default)]
+    pub ulkeler: Vec<Country>,
+}
+
+impl Catalog {
+    /// Ülkenin aşıları (birleşik katalogdan süzülür).
+    pub fn of<'a>(&'a self, country: &'a str) -> impl Iterator<Item = &'a Vaccine> + 'a {
+        self.asilar.iter().filter(move |a| a.ulke == country)
+    }
+    pub fn country(&self, code: &str) -> Option<&Country> {
+        self.ulkeler.iter().find(|c| c.ulke == code)
+    }
+}
+
+/// Türkiye kataloğu + ülke dosyaları tek katalogda. Ülke kodu ve aşı kodları tekil olmalı.
+pub fn build_catalog(tr: &str, countries: &[&str]) -> Result<Catalog, String> {
+    let mut cat: Catalog = serde_json::from_str(tr).map_err(|e| format!("TR: {e}"))?;
+    let mut tr_name = std::collections::BTreeMap::new();
+    for (k, v) in [("tr", "Türkiye"), ("en", "Türkiye"), ("ar", "تركيا")] {
+        tr_name.insert(k.to_string(), v.to_string());
+    }
+    cat.ulkeler = vec![Country {
+        ulke: DEFAULT_COUNTRY.into(),
+        ulke_ad: tr_name,
+        bolge: "turkiye".into(),
+        surum: cat.surum.clone(),
+        kaynak_ozet: cat.kaynak_ozet.clone(),
+        kaynak_url: cat.kaynak_url.clone(),
+    }];
+    for raw in countries {
+        let f: CountryFile = serde_json::from_str(raw).map_err(|e| format!("ülke dosyası: {e}"))?;
+        if cat.ulkeler.iter().any(|c| c.ulke == f.ulke) {
+            return Err(format!("{}: ülke iki kez", f.ulke));
+        }
+        for mut a in f.asilar {
+            if !a.kod.starts_with(&format!("{}_", f.ulke)) {
+                return Err(format!("{}: kod öneksiz", a.kod));
+            }
+            if cat.asilar.iter().any(|x| x.kod == a.kod) {
+                return Err(format!("{}: kod iki kez", a.kod));
+            }
+            a.ulke = f.ulke.clone();
+            cat.asilar.push(a);
+        }
+        for mut s in f.ozel_oneriler {
+            s.ulke = f.ulke.clone();
+            cat.ozel_oneriler.push(s);
+        }
+        cat.ulkeler.push(Country {
+            ulke: f.ulke, ulke_ad: f.ulke_ad, bolge: f.bolge, surum: f.surum, kaynak_ozet: f.kaynak_ozet, kaynak_url: f.kaynak_url,
+        });
+    }
+    Ok(cat)
 }
 
 pub fn catalog() -> &'static Catalog {
     static CAT: OnceLock<Catalog> = OnceLock::new();
     // Gömülü veri derleme zamanında sabit; testlerde doğrulanır.
-    CAT.get_or_init(|| serde_json::from_str(RAW).expect("gömülü takvim verisi geçersiz"))
+    CAT.get_or_init(|| build_catalog(RAW, COUNTRY_RAW).expect("gömülü takvim verisi geçersiz"))
+}
+
+/// Geçerli ülke kodu mu (katalogda takvimi var mı)?
+pub fn is_country(code: &str) -> bool {
+    catalog().country(code).is_some()
 }
 
 fn parse_iso(s: &Option<String>) -> Option<NaiveDate> {
@@ -146,11 +287,16 @@ pub struct PlannedDose {
     pub due_date: NaiveDate,
 }
 
-/// Bir çocuk için katalogdaki uygun dozları (en çok 20; kohort kuralı dışında kalanlar üretilmez) vade tarihine göre sıralı üretir.
+/// Türkiye takvimine göre dozlar (`generate_doses_for` ile aynı, ülke TR).
+#[cfg(test)]
 pub fn generate_doses(birth: NaiveDate) -> Vec<PlannedDose> {
+    generate_doses_for(DEFAULT_COUNTRY, birth)
+}
+
+/// Bir çocuk için ülkesinin takvimindeki uygun dozları (kohort kuralı dışında kalanlar üretilmez) vade tarihine göre sıralı üretir.
+pub fn generate_doses_for(country: &str, birth: NaiveDate) -> Vec<PlannedDose> {
     let mut v: Vec<PlannedDose> = catalog()
-        .asilar
-        .iter()
+        .of(country)
         .flat_map(|a| {
             a.dozlar.iter().filter(move |d| eligibility(d, birth).is_ok()).map(move |d| PlannedDose {
                 vaccine_code: a.kod.clone(),
@@ -324,11 +470,11 @@ mod tests {
     #[test]
     fn catalog_integrity() {
         let c = catalog();
-        assert_eq!(c.asilar.len(), 10);
+        assert_eq!(c.of("TR").count(), 10);
         assert!(c.asilar.iter().all(|a| !a.dozlar.is_empty() && !a.kisa_ad.is_empty()));
         assert!(short_name("KKK").is_some());
         // her aşının ilk dozunda aralık yok; sonrakilerde var ve makul (4 hafta - 6 ay)
-        for a in &c.asilar {
+        for a in c.of("TR") {
             let mut ds: Vec<&DoseDef> = a.dozlar.iter().collect();
             ds.sort_by_key(|d| d.doz);
             assert!(ds[0].min_ara_gun.is_none() == ds[0].onceki.is_none(), "{}", a.kod);
@@ -343,6 +489,63 @@ mod tests {
             }
         }
         assert!(!c.min_ara_kaynak.is_empty());
+    }
+
+    /// Ülke takvimleri: biçim, çeviri, yaş/etiket metinleri (ön yüz bunları çevirir), bağlantılar.
+    #[test]
+    fn country_catalogs_integrity() {
+        let c = catalog();
+        assert_eq!(c.ulkeler[0].ulke, "TR");
+        let label_ok = |l: &str| {
+            l == "Rapel" || l == "Tek doz" || l == "Ek doz" || l == "Doğum dozu"
+                || l.strip_suffix(". doz").is_some_and(|n| n.parse::<u32>().is_ok())
+                || l.strip_prefix("Rapel ").is_some_and(|n| n.parse::<u32>().is_ok())
+        };
+        let period_ok = |p: &str| {
+            p == "Doğumda"
+                || p.strip_suffix(". ay").is_some_and(|n| n.parse::<u32>().is_ok())
+                || p.strip_suffix(". ay sonu").is_some_and(|n| n.parse::<u32>().is_ok())
+                || p.strip_suffix(". hafta").is_some_and(|n| n.parse::<u32>().is_ok())
+                || p.strip_suffix(". gün").is_some_and(|n| n.parse::<u32>().is_ok())
+                || p.strip_suffix(" yaş").is_some_and(|n| n.replacen(",5", "", 1).parse::<u32>().is_ok())
+                || p.strip_suffix(" ay").and_then(|x| x.split_once(" yaş + ")).is_some_and(|(y, m)| y.parse::<u32>().is_ok() && m.parse::<u32>().is_ok())
+        };
+        for k in c.ulkeler.iter().skip(1) {
+            assert!(k.kaynak_url.starts_with("https://"), "{}", k.ulke);
+            for l in ["tr", "en", "ar"] {
+                assert!(k.ulke_ad.get(l).is_some_and(|s| !s.is_empty()), "{} ad {l}", k.ulke);
+            }
+            let list: Vec<&Vaccine> = c.of(&k.ulke).collect();
+            assert!(!list.is_empty(), "{}", k.ulke);
+            for a in &list {
+                let tr = a.ceviri.as_ref().unwrap_or_else(|| panic!("{} çeviri yok", a.kod));
+                for l in ["en", "ar"] {
+                    let t = tr.get(l).unwrap_or_else(|| panic!("{} {l}", a.kod));
+                    assert!(!t.ad.is_empty() && !t.kisa_ad.is_empty() && !t.aciklama.is_empty(), "{} {l}", a.kod);
+                }
+                let mut seen = std::collections::HashSet::new();
+                for d in &a.dozlar {
+                    assert!(seen.insert(&d.etiket), "{} {} iki kez", a.kod, d.etiket);
+                    assert!(label_ok(&d.etiket), "{} etiket {:?}", a.kod, d.etiket);
+                    assert!(period_ok(&d.yas_metin), "{} yaş metni {:?}", a.kod, d.yas_metin);
+                    assert!(d.yas_ay <= 216, "{} {}", a.kod, d.etiket);
+                    if let Some(m) = d.min_ara_gun {
+                        assert!((7..=3650).contains(&m), "{} {} aralık {m}", a.kod, d.etiket);
+                    }
+                    if let Some(o) = &d.onceki {
+                        assert!(c.asilar.iter().any(|v| v.kod == o.kod && v.ulke == k.ulke && v.dozlar.iter().any(|x| x.etiket == o.etiket)), "{} önceki {:?}", a.kod, o);
+                    }
+                }
+            }
+            let birth = d(2026, 1, 10);
+            let g = generate_doses_for(&k.ulke, birth);
+            assert!(!g.is_empty(), "{}", k.ulke);
+            assert!(g.iter().all(|x| x.vaccine_code.starts_with(&format!("{}_", k.ulke))));
+            // zincir hesabı ülke takviminde de çalışır (döngü, eksik referans yok)
+            let doses: Vec<ChainDose> = g.iter().enumerate().map(|(i, p)| cd(i as i64 + 1, &p.vaccine_code, &p.dose_label, p.due_date, "planned", None)).collect();
+            let r = catchup_chain(birth, &doses);
+            assert_eq!(r.len(), doses.len(), "{}", k.ulke);
+        }
     }
 
     fn cd(id: i64, code: &str, label: &str, due: NaiveDate, status: &str, done: Option<NaiveDate>) -> ChainDose {

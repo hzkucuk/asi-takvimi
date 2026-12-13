@@ -63,10 +63,10 @@ fn seed(conn: &mut Connection, today: NaiveDate) -> AppResult<()> {
     // Defne: 8 aylık, 9. ay dozu yaklaşıyor. Mert: 3 yaş 8 aylık, 48. ay dozları bekliyor.
     let defne_birth = months_ago(today, 8, 3);
     let defne = store::add_child(conn, &ChildInput {
-        name: "Defne".into(), birth_date: iso(defne_birth), gender: Some("k".into()), color: 1, photo_path: None,
+        name: "Defne".into(), birth_date: iso(defne_birth), gender: Some("k".into()), color: 1, photo_path: None, country: None
     }, true, today)?;
     let mert = store::add_child(conn, &ChildInput {
-        name: "Mert".into(), birth_date: iso(months_ago(today, 44, 10)), gender: Some("e".into()), color: 0, photo_path: None,
+        name: "Mert".into(), birth_date: iso(months_ago(today, 44, 10)), gender: Some("e".into()), color: 0, photo_path: None, country: None
     }, true, today)?;
     store::set_child_doctor(conn, defne.id, Some(doc.id))?;
     store::set_child_doctor(conn, mert.id, Some(doc.id))?;

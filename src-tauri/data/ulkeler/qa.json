@@ -1,0 +1,538 @@
+{
+ "ulke": "QA",
+ "ulke_ad": {
+  "tr": "Katar",
+  "en": "Qatar",
+  "ar": "قطر"
+ },
+ "bolge": "orta_dogu",
+ "surum": "2025",
+ "kaynak_ozet": "DSÖ Bağışıklama Veri Portalı (WIISE), 'Katar (QAT) aşılama takvimi' kaydı, 2025 yılı verisi; ülkenin DSÖ/UNICEF'e bildirdiği ulusal rutin çocukluk takvimi (portaldaki vaccine-schedule-data dışa aktarımından alındı). Ülke sağlık bakanlığının kendi sayfası doğrulanamadı.",
+ "kaynak_url": "https://immunizationdata.who.int/global/wiise-detail-page/vaccination-schedule-for-country_name",
+ "min_ara_kaynak": "Minimum dozlar arasi sureler (gun): CDC 'Catch-up immunization schedule for children and adolescents' (https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-catch-up.html, 2 Temmuz 2025 tarihli surum). 1 hafta=7 gun, 6 ay=180 gun (takvimde 6 ay 181-184 gundur; 180 secildi ki zamaninda yapilan dozlar yanlislikla 'kaymis' sayilmasin; CDC de 4 gun tolerans taniyor), 3 ay=92 gun. Belirsiz yerlerde uzun olan secildi (KPA rapel: 8 hafta). Ulke takvimindeki aralik bu minimumdan kisaysa ulke takvimi esas alinmistir.",
+ "asilar": [
+  {
+   "ulke": "QA",
+   "kod": "QA_BCG",
+   "ad": "BCG (Verem)",
+   "kisa_ad": "BCG",
+   "tam_ad": "BCG Aşısı (Verem Aşısı)",
+   "aciklama": "Veremin (tüberkülozun) özellikle çocuklarda görülen ağır formlarına karşı korur.",
+   "ceviri": {
+    "en": {
+     "ad": "BCG (Tuberculosis)",
+     "kisa_ad": "BCG",
+     "tam_ad": "BCG Vaccine (Tuberculosis Vaccine)",
+     "aciklama": "Protects against the severe forms of tuberculosis (TB) that mainly affect children."
+    },
+    "ar": {
+     "ad": "الدرن (BCG)",
+     "kisa_ad": "BCG",
+     "tam_ad": "لقاح الدرن (BCG)",
+     "aciklama": "يحمي من الأشكال الشديدة للدرن (السل) التي تصيب الأطفال خاصةً."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 0,
+     "yas_metin": "Doğumda",
+     "min_ara_gun": null
+    }
+   ]
+  },
+  {
+   "ulke": "QA",
+   "kod": "QA_HEPB",
+   "ad": "Hepatit B",
+   "kisa_ad": "Hepatit B",
+   "tam_ad": "Hepatit B Aşısı (Hep-B)",
+   "aciklama": "Karaciğeri etkileyen hepatit B virüsüne karşı korur.",
+   "ceviri": {
+    "en": {
+     "ad": "Hepatitis B",
+     "kisa_ad": "Hepatitis B",
+     "tam_ad": "Hepatitis B Vaccine (HepB)",
+     "aciklama": "Protects against the hepatitis B virus, which affects the liver."
+    },
+    "ar": {
+     "ad": "التهاب الكبد ب",
+     "kisa_ad": "التهاب الكبد ب",
+     "tam_ad": "لقاح التهاب الكبد الوبائي ب",
+     "aciklama": "يحمي من فيروس التهاب الكبد ب الذي يصيب الكبد."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 0,
+     "yas_metin": "Doğumda",
+     "min_ara_gun": null
+    }
+   ]
+  },
+  {
+   "ulke": "QA",
+   "kod": "QA_HEXA",
+   "ad": "Altılı karma",
+   "kisa_ad": "Altılı karma",
+   "tam_ad": "DaBT-İPA-Hib-HepB (Difteri, asellüler boğmaca, tetanos, inaktif polio, Hib, Hepatit B) altılı karma aşı",
+   "aciklama": "Tek iğneyle difteri, boğmaca, tetanos, çocuk felci, Hib (menenjit/zatürre yapan bakteri) ve hepatit B'ye karşı korur.",
+   "ceviri": {
+    "en": {
+     "ad": "Hexavalent combined",
+     "kisa_ad": "Hexavalent",
+     "tam_ad": "DTaP-IPV-Hib-HepB (diphtheria, acellular pertussis, tetanus, inactivated polio, Hib, hepatitis B) hexavalent combination vaccine",
+     "aciklama": "One injection protects against diphtheria, whooping cough, tetanus, polio, Hib (a bacteria causing meningitis and pneumonia) and hepatitis B."
+    },
+    "ar": {
+     "ad": "اللقاح السداسي",
+     "kisa_ad": "السداسي",
+     "tam_ad": "اللقاح السداسي (الدفتيريا والسعال الديكي اللاخلوي والكزاز وشلل الأطفال المعطّل والمستدمية النزلية ب والتهاب الكبد ب)",
+     "aciklama": "بحقنة واحدة يحمي من الدفتيريا والسعال الديكي والكزاز وشلل الأطفال والمستدمية النزلية ب (بكتيريا تسبب التهاب السحايا والالتهاب الرئوي) والتهاب الكبد ب."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 2,
+     "yas_metin": "2. ay",
+     "min_ara_gun": null
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 4,
+     "yas_metin": "4. ay",
+     "min_ara_gun": 28,
+     "min_ara_not": "HEXA 1->2: 4 hafta"
+    },
+    {
+     "doz": 3,
+     "etiket": "3. doz",
+     "yas_ay": 6,
+     "yas_metin": "6. ay",
+     "min_ara_gun": 28,
+     "min_ara_not": "HEXA 2->3: 4 hafta"
+    }
+   ]
+  },
+  {
+   "ulke": "QA",
+   "kod": "QA_DTAPHIBHEPB",
+   "ad": "DaBT-Hib-HepB (rapel)",
+   "kisa_ad": "DaBT-Hib-HepB",
+   "tam_ad": "DaBT-Hib-HepB (Difteri, asellüler boğmaca, tetanos, Hib, Hepatit B) Rapel",
+   "aciklama": "Bebeklik serisinden sonra difteri, boğmaca, tetanos, Hib ve hepatit B'ye karşı korumayı pekiştirir.",
+   "ceviri": {
+    "en": {
+     "ad": "DTaP-Hib-HepB (booster)",
+     "kisa_ad": "DTaP-Hib-HepB",
+     "tam_ad": "DTaP-Hib-HepB (diphtheria, acellular pertussis, tetanus, Hib, hepatitis B) booster",
+     "aciklama": "Strengthens protection against diphtheria, whooping cough, tetanus, Hib and hepatitis B after the infant series."
+    },
+    "ar": {
+     "ad": "DTaP-Hib-HepB (جرعة منشّطة)",
+     "kisa_ad": "DTaP-Hib-HepB",
+     "tam_ad": "لقاح DTaP-Hib-HepB (الدفتيريا والسعال الديكي اللاخلوي والكزاز والمستدمية النزلية ب والتهاب الكبد ب) - جرعة منشّطة",
+     "aciklama": "يعزز الحماية من الدفتيريا والسعال الديكي والكزاز والمستدمية النزلية ب والتهاب الكبد ب."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 4,
+     "etiket": "Rapel",
+     "yas_ay": 18,
+     "yas_metin": "18. ay",
+     "min_ara_gun": 180,
+     "min_ara_not": "DTaP 3->4: 6 ay (180 gün)",
+     "onceki": {
+      "kod": "QA_HEXA",
+      "etiket": "3. doz"
+     }
+    }
+   ]
+  },
+  {
+   "ulke": "QA",
+   "kod": "QA_DTAPIPV",
+   "ad": "DaBT-İPA (4'lü)",
+   "kisa_ad": "DaBT-İPA",
+   "tam_ad": "DaBT-İPA (Difteri, asellüler boğmaca, tetanos, inaktif polio) Aşısı",
+   "aciklama": "Difteri, boğmaca, tetanos ve çocuk felcine karşı korumayı pekiştirir.",
+   "ceviri": {
+    "en": {
+     "ad": "DTaP-IPV (4-in-1)",
+     "kisa_ad": "DTaP-IPV",
+     "tam_ad": "DTaP-IPV (diphtheria, acellular pertussis, tetanus, inactivated polio) Vaccine",
+     "aciklama": "Strengthens protection against diphtheria, whooping cough, tetanus and polio."
+    },
+    "ar": {
+     "ad": "الرباعي (DTaP-IPV)",
+     "kisa_ad": "DTaP-IPV",
+     "tam_ad": "لقاح الدفتيريا والسعال الديكي اللاخلوي والكزاز وشلل الأطفال المعطّل (DTaP-IPV)",
+     "aciklama": "يعزز الحماية من الدفتيريا والسعال الديكي والكزاز وشلل الأطفال."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 5,
+     "etiket": "Rapel 2",
+     "yas_ay": 48,
+     "yas_metin": "4 yaş",
+     "min_ara_gun": 180,
+     "min_ara_not": "DTaP 4->5: 6 ay (180 gün)",
+     "onceki": {
+      "kod": "QA_DTAPHIBHEPB",
+      "etiket": "Rapel"
+     },
+     "kaynak_not": "Kaynak: 4-6 yaş arası"
+    }
+   ]
+  },
+  {
+   "ulke": "QA",
+   "kod": "QA_OPV",
+   "ad": "Çocuk felci (Oral)",
+   "kisa_ad": "OPA",
+   "tam_ad": "Oral Polio Aşısı (OPA)",
+   "aciklama": "Ağızdan damla olarak verilir; çocuk felcine (polio) karşı korur.",
+   "ceviri": {
+    "en": {
+     "ad": "Polio (Oral)",
+     "kisa_ad": "OPV",
+     "tam_ad": "Oral Polio Vaccine (OPV)",
+     "aciklama": "Given as oral drops; protects against polio."
+    },
+    "ar": {
+     "ad": "شلل الأطفال (الفموي)",
+     "kisa_ad": "OPV",
+     "tam_ad": "لقاح شلل الأطفال الفموي (OPV)",
+     "aciklama": "يُعطى على شكل قطرات عن طريق الفم ويحمي من شلل الأطفال."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 6,
+     "yas_metin": "6. ay",
+     "min_ara_gun": null
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 18,
+     "yas_metin": "18. ay",
+     "min_ara_gun": 28,
+     "min_ara_not": "OPV 1->2: 4 hafta"
+    },
+    {
+     "doz": 3,
+     "etiket": "3. doz",
+     "yas_ay": 48,
+     "yas_metin": "4 yaş",
+     "min_ara_gun": 28,
+     "min_ara_not": "OPV 2->3: 4 hafta",
+     "kaynak_not": "Kaynak: 4-6 yaş arası"
+    }
+   ]
+  },
+  {
+   "ulke": "QA",
+   "kod": "QA_PCV",
+   "ad": "Zatürre (Pnömokok)",
+   "kisa_ad": "KPA",
+   "tam_ad": "Konjuge Pnömokok Aşısı (KPA)",
+   "aciklama": "Pnömokok bakterisinin yol açtığı zatürre, menenjit ve kulak enfeksiyonu gibi ağır hastalıklara karşı korur.",
+   "ceviri": {
+    "en": {
+     "ad": "Pneumonia (Pneumococcal)",
+     "kisa_ad": "PCV",
+     "tam_ad": "Pneumococcal Conjugate Vaccine (PCV)",
+     "aciklama": "Protects against serious illness caused by pneumococcal bacteria, such as pneumonia, meningitis and ear infections."
+    },
+    "ar": {
+     "ad": "المكورات الرئوية",
+     "kisa_ad": "PCV",
+     "tam_ad": "لقاح المكورات الرئوية المقترن (PCV)",
+     "aciklama": "يحمي من الأمراض الخطيرة التي تسببها بكتيريا المكورات الرئوية، مثل الالتهاب الرئوي والتهاب السحايا والتهاب الأذن."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 2,
+     "yas_metin": "2. ay",
+     "min_ara_gun": null
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 4,
+     "yas_metin": "4. ay",
+     "min_ara_gun": 28,
+     "min_ara_not": "PCV 1->2: 4 hafta"
+    },
+    {
+     "doz": 3,
+     "etiket": "3. doz",
+     "yas_ay": 6,
+     "yas_metin": "6. ay",
+     "min_ara_gun": 28,
+     "min_ara_not": "PCV 2->3: 4 hafta"
+    },
+    {
+     "doz": 4,
+     "etiket": "Rapel",
+     "yas_ay": 12,
+     "yas_metin": "12. ay",
+     "min_ara_gun": 56,
+     "min_ara_not": "PCV 3->4: 8 hafta"
+    }
+   ]
+  },
+  {
+   "ulke": "QA",
+   "kod": "QA_ROTA",
+   "ad": "Rotavirüs",
+   "kisa_ad": "Rotavirüs",
+   "tam_ad": "Rotavirüs Aşısı (ağızdan)",
+   "aciklama": "Bebeklerde ağır ishale yol açan rotavirüse karşı korur. Ağızdan damla olarak verilir.",
+   "ceviri": {
+    "en": {
+     "ad": "Rotavirus",
+     "kisa_ad": "Rotavirus",
+     "tam_ad": "Rotavirus Vaccine (oral)",
+     "aciklama": "Protects against rotavirus, a cause of severe diarrhea in infants. Given as oral drops."
+    },
+    "ar": {
+     "ad": "فيروس الروتا",
+     "kisa_ad": "الروتا",
+     "tam_ad": "لقاح فيروس الروتا (فموي)",
+     "aciklama": "يحمي من فيروس الروتا الذي يسبب الإسهال الشديد عند الرضع. يُعطى على شكل قطرات عن طريق الفم."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 2,
+     "yas_metin": "2. ay",
+     "min_ara_gun": null
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 4,
+     "yas_metin": "4. ay",
+     "min_ara_gun": 28,
+     "min_ara_not": "ROTA 1->2: 4 hafta"
+    }
+   ]
+  },
+  {
+   "ulke": "QA",
+   "kod": "QA_HEPA",
+   "ad": "Hepatit A",
+   "kisa_ad": "Hepatit A",
+   "tam_ad": "Hepatit A Aşısı (Hep-A)",
+   "aciklama": "Bulaşık su ve gıdayla geçen, karaciğeri etkileyen hepatit A virüsüne karşı korur.",
+   "ceviri": {
+    "en": {
+     "ad": "Hepatitis A",
+     "kisa_ad": "Hepatitis A",
+     "tam_ad": "Hepatitis A Vaccine (HepA)",
+     "aciklama": "Protects against the hepatitis A virus, spread by contaminated food and water, which affects the liver."
+    },
+    "ar": {
+     "ad": "التهاب الكبد أ",
+     "kisa_ad": "التهاب الكبد أ",
+     "tam_ad": "لقاح التهاب الكبد الوبائي أ",
+     "aciklama": "يحمي من فيروس التهاب الكبد أ الذي ينتقل عبر الطعام والماء الملوثين ويصيب الكبد."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 12,
+     "yas_metin": "12. ay",
+     "min_ara_gun": null
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 18,
+     "yas_metin": "18. ay",
+     "min_ara_gun": 180,
+     "min_ara_not": "HEPA 1->2: 6 ay (180 gün)"
+    }
+   ]
+  },
+  {
+   "ulke": "QA",
+   "kod": "QA_MMR",
+   "ad": "Kızamık-Kızamıkçık-Kabakulak",
+   "kisa_ad": "KKK",
+   "tam_ad": "KKK (Kızamık, Kızamıkçık, Kabakulak) Aşısı",
+   "aciklama": "Kızamık, kızamıkçık ve kabakulak hastalıklarına karşı tek aşıyla korur.",
+   "ceviri": {
+    "en": {
+     "ad": "Measles-Mumps-Rubella",
+     "kisa_ad": "MMR",
+     "tam_ad": "MMR (Measles, Mumps, Rubella) Vaccine",
+     "aciklama": "One vaccine protects against measles, mumps and rubella."
+    },
+    "ar": {
+     "ad": "الحصبة والنكاف والحصبة الألمانية",
+     "kisa_ad": "MMR",
+     "tam_ad": "لقاح الحصبة والنكاف والحصبة الألمانية (MMR)",
+     "aciklama": "لقاح واحد يحمي من الحصبة والنكاف والحصبة الألمانية."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 12,
+     "yas_metin": "12. ay",
+     "min_ara_gun": null
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 18,
+     "yas_metin": "18. ay",
+     "min_ara_gun": 28,
+     "min_ara_not": "MMR 1->2: 4 hafta"
+    }
+   ]
+  },
+  {
+   "ulke": "QA",
+   "kod": "QA_VAR",
+   "ad": "Su çiçeği",
+   "kisa_ad": "Su çiçeği",
+   "tam_ad": "Suçiçeği (Varisella) Aşısı",
+   "aciklama": "Su çiçeği hastalığına karşı korur.",
+   "ceviri": {
+    "en": {
+     "ad": "Chickenpox (Varicella)",
+     "kisa_ad": "Varicella",
+     "tam_ad": "Varicella (Chickenpox) Vaccine",
+     "aciklama": "Protects against chickenpox."
+    },
+    "ar": {
+     "ad": "الجديري المائي",
+     "kisa_ad": "الجديري المائي",
+     "tam_ad": "لقاح الجديري المائي",
+     "aciklama": "يحمي من مرض الجديري المائي."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 12,
+     "yas_metin": "12. ay",
+     "min_ara_gun": null
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 18,
+     "yas_metin": "18. ay",
+     "min_ara_gun": 92,
+     "min_ara_not": "VAR 1->2: 3 ay (92 gün)"
+    }
+   ]
+  },
+  {
+   "ulke": "QA",
+   "kod": "QA_HPV",
+   "ad": "HPV (Human Papilloma Virüsü)",
+   "kisa_ad": "HPV",
+   "tam_ad": "HPV (Human Papilloma Virüsü) Aşısı",
+   "aciklama": "HPV virüsünün yol açtığı rahim ağzı kanseri ve diğer HPV ilişkili kanserlere ve siğillere karşı korur.",
+   "ceviri": {
+    "en": {
+     "ad": "HPV (Human Papillomavirus)",
+     "kisa_ad": "HPV",
+     "tam_ad": "HPV (Human Papillomavirus) Vaccine",
+     "aciklama": "Protects against cervical cancer, other HPV-related cancers and genital warts caused by HPV."
+    },
+    "ar": {
+     "ad": "فيروس الورم الحليمي البشري (HPV)",
+     "kisa_ad": "HPV",
+     "tam_ad": "لقاح فيروس الورم الحليمي البشري (HPV)",
+     "aciklama": "يحمي من سرطان عنق الرحم والسرطانات الأخرى والثآليل التناسلية الناتجة عن فيروس الورم الحليمي البشري."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 108,
+     "yas_metin": "9 yaş",
+     "min_ara_gun": null,
+     "kaynak_not": "Kaynak: 9-14 yaş arası (kız ve erkek); 2 doz, 0 ve 6. ay. 15 yaş ve üzerinde başlanırsa 3 doz (0, 1, 6. ay)."
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 114,
+     "yas_metin": "9 yaş + 6 ay",
+     "min_ara_gun": 150,
+     "min_ara_not": "HPV 1->2: 5 ay"
+    }
+   ]
+  },
+  {
+   "ulke": "QA",
+   "kod": "QA_TDAP",
+   "ad": "Tdap (Tetanos-difteri-boğmaca)",
+   "kisa_ad": "Tdap",
+   "tam_ad": "Tdap (Tetanos, difteri, asellüler boğmaca - ergin tipi) Rapel",
+   "aciklama": "Ergenlikte tetanos, difteri ve boğmacaya karşı korumayı tazeler.",
+   "ceviri": {
+    "en": {
+     "ad": "Tdap (Tetanus-diphtheria-pertussis)",
+     "kisa_ad": "Tdap",
+     "tam_ad": "Tdap (tetanus, diphtheria, acellular pertussis - adolescent/adult type) Booster",
+     "aciklama": "Renews protection against tetanus, diphtheria and whooping cough in adolescence."
+    },
+    "ar": {
+     "ad": "الكزاز والدفتيريا والسعال الديكي (Tdap)",
+     "kisa_ad": "Tdap",
+     "tam_ad": "لقاح الكزاز والدفتيريا والسعال الديكي اللاخلوي (Tdap) - جرعة منشّطة",
+     "aciklama": "يجدد الحماية من الكزاز والدفتيريا والسعال الديكي في سن المراهقة."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "Rapel",
+     "yas_ay": 156,
+     "yas_metin": "13 yaş",
+     "min_ara_gun": null,
+     "kaynak_not": "Kaynak: 13-18 yaş arası"
+    }
+   ]
+  }
+ ],
+ "ozel_oneriler": [
+  {
+   "ad": "Meningokok ACWY",
+   "not": "Yalnızca risk grupları ve endemik bölgelere seyahat edenler için; rutin değil."
+  },
+  {
+   "ad": "COVID-19, grip",
+   "not": "Kronik hastalığı olan çocuklar için; rutin değil."
+  }
+ ]
+}

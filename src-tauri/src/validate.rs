@@ -185,6 +185,15 @@ pub fn phone(raw: &str) -> AppResult<String> {
     tr_national(digits)
 }
 
+/// Takvim ülkesi: boşsa Türkiye; katalogda olmayan kod reddedilir.
+pub fn country(c: Option<&str>) -> AppResult<String> {
+    match c.map(str::trim) {
+        None | Some("") => Ok(crate::calendar::DEFAULT_COUNTRY.to_string()),
+        Some(s) if crate::calendar::is_country(s) => Ok(s.to_string()),
+        Some(_) => Err(AppError::validation("Bu ülkenin aşı takvimi uygulamada yok.")),
+    }
+}
+
 /// İsteğe bağlı telefon: boş ise `None`, değilse E.164.
 pub fn optional_phone(p: &Option<String>) -> AppResult<Option<String>> {
     match p.as_deref().map(str::trim) {

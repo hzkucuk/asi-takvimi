@@ -16,10 +16,13 @@
   let { childId }: Props = $props();
 
   const NAME_MAX = 60;
-  const suggestions = $derived((app.catalog?.ozel_oneriler ?? []).map(localizeSuggestion));
 
   let picked = $state<number | null>(untrack(() => childId) ?? app.activeChildId ?? app.children[0]?.id ?? null);
   const child = $derived(app.children.find((c) => c.id === picked));
+  // Öneriler çocuğun takvim ülkesine göre.
+  const suggestions = $derived(
+    (app.catalog?.ozel_oneriler ?? []).filter((s) => (s.ulke ?? "TR") === (child?.country ?? "TR")).map(localizeSuggestion),
+  );
   // Seçilen çocuk uygulamanın rengini de belirler (kız: pembe).
   $effect(() => { if (child) app.activeChildId = child.id; });
 

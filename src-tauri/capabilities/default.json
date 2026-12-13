@@ -5,6 +5,7 @@
   "windows": ["main"],
   "permissions": [
     "asi-native:allow-scan-document",
+    "asi-native:allow-recognize-text",
     "asi-native:allow-pick-image",
     "asi-native:allow-html-to-pdf",
     "asi-native:allow-share-file",

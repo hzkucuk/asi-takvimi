@@ -1,4 +1,5 @@
 // Uygulama durumu: arka uçtan gelen verinin önbelleği. Her değişiklikten sonra `refresh()` çağrılır.
+import { registerCatalog } from "./catalog-i18n";
 import {
   api, type Catalog, type Child, type Contact, type Dose, type NotificationPermission, type Settings, type Summary,
 } from "./api";
@@ -137,6 +138,7 @@ export async function init(): Promise<void> {
   try {
     const [catalog] = await Promise.all([api.getCatalog(), loadSettings(), refresh(), refreshContacts()]);
     app.catalog = catalog;
+    registerCatalog(catalog);
     app.index = buildIndex(catalog);
     app.ready = true;
     void loadPermission();

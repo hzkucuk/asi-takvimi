@@ -185,6 +185,8 @@ const MIGRATIONS: &[&str] = &[
         PRIMARY KEY (tbl, row_uid)
     ) WITHOUT ROWID;
     ",
+    // Çocuğun aşı takviminin ülkesi; eski kayıtlar Türkiye.
+    "ALTER TABLE children ADD COLUMN country TEXT NOT NULL DEFAULT 'TR';",
 ];
 
 /// Kararlı global kimlik: 16 rastgele bayt, UUID v4 bit düzeni, 32 karakter küçük harfli onaltılık.

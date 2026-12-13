@@ -389,7 +389,7 @@ mod tests {
         let today = d("2026-12-04");
         let child = crate::store::add_child(
             &mut conn,
-            &crate::store::ChildInput { name: "Örnek".into(), birth_date: "2012-11-28".into(), gender: Some("e".into()), color: 0, photo_path: None },
+            &crate::store::ChildInput { name: "Örnek".into(), birth_date: "2012-11-28".into(), gender: Some("e".into()), color: 0, photo_path: None, country: None },
             false,
             today,
         )

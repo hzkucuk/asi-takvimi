@@ -17,6 +17,8 @@ export interface Child {
   created_at: string;
   uid: string; // kararlı global kimlik
   updated_at: string;
+  /** Aşı takviminin ülkesi (ISO kodu, "TR" varsayılan). */
+  country: string;
 }
 export interface ChildInput {
   name: string;
@@ -24,6 +26,8 @@ export interface ChildInput {
   gender?: Gender;
   color?: number;
   photo_path?: string | null;
+  /** Verilmezse eklemede Türkiye, güncellemede değişmez. */
+  country?: string | null;
 }
 export interface Dose {
   id: number;
@@ -85,13 +89,26 @@ export interface CatalogDose {
   yas_ust_ay?: number | null;
   kaynak_not?: string | null;
 }
+export interface CatalogVaccineText { ad: string; kisa_ad: string; tam_ad: string; aciklama: string }
 export interface CatalogVaccine {
+  /** Takvimin ülkesi ("TR", "DE", ... "WHO"). */
+  ulke: string;
   kod: string; ad: string; kisa_ad: string; tam_ad: string; aciklama: string; dozlar: CatalogDose[];
+  /** Ülke takvimlerinde "en"/"ar" çevirisi (Türkiye'ninki catalog.en/ar.ts'de). */
+  ceviri?: Partial<Record<"en" | "ar", CatalogVaccineText>>;
+}
+export interface CatalogCountry {
+  ulke: string;
+  ulke_ad: Partial<Record<"tr" | "en" | "ar", string>>;
+  /** "turkiye", "avrupa", "amerika", "orta_dogu", "asya", "okyanusya", "afrika", "dunya" */
+  bolge: string;
+  surum: string; kaynak_ozet: string; kaynak_url: string;
 }
 export interface Catalog {
   surum: string; kaynak_ozet: string; kaynak_url: string;
   asilar: CatalogVaccine[];
-  ozel_oneriler: { ad: string; not: string }[];
+  ozel_oneriler: { ulke: string; ad: string; not: string }[];
+  ulkeler: CatalogCountry[];
 }
 export type SettingKey =
   | "reminder_days_before" | "reminder_hour" | "overdue_repeat_days" | "theme" | "lock_enabled"
@@ -212,6 +229,8 @@ export const api = {
     invoke<number>("bulk_mark_doses", { ids, status, doneDate: doneDate ?? null }),
   /** PDF seçtirir ve okur; hiçbir şey yazmaz. İptalde `null`. */
   enabizPick: (childId: number) => invoke<ENabizPreview | null>("enabiz_pick", { childId }),
+  /** Kâğıt kart: telefonda okunan satırlardan önizleme (yazma yok). */
+  cardOcrPreview: (childId: number, lines: import("./native").OcrLine[]) => invoke<ENabizPreview>("card_ocr_preview", { childId, lines }),
   /** Yalnızca debug derlemesi (ekran görüntüleri): kurgu veri / açılış rotası; release'te null. */
   debugBoot: () => invoke<{ route: string | null; lang: "tr" | "en" | "ar" | null } | null>("debug_boot"),
   enabizApply: (childId: number, items: ENabizImportItem[], note: string) =>
@@ -258,6 +277,7 @@ export const api = {
   contactAction: (contactId: number, action: ContactAction) =>
     invoke<void>("contact_action", { contactId, action }),
   openSource: (link: SourceLink) => invoke<void>("open_source", { link }),
+  openCountrySource: (country: string) => invoke<void>("open_country_source", { country }),
   listGrowth: (childId: number) => invoke<Growth[]>("list_growth", { childId }),
   addGrowth: (childId: number, input: GrowthInput) => invoke<Growth>("add_growth", { childId, input }),
   updateGrowth: (id: number, input: GrowthInput) => invoke<Growth>("update_growth", { id, input }),

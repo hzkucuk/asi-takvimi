@@ -8,6 +8,7 @@ mod enabiz;
 mod error;
 mod growth;
 mod gunluk;
+mod kart_okuma;
 mod i18n;
 #[cfg_attr(not(mobile), allow(dead_code))]
 mod event;
@@ -85,6 +86,7 @@ pub fn run() {
             commands::enabiz_pick,
             commands::debug_boot,
             commands::enabiz_apply,
+            commands::card_ocr_preview,
             commands::get_summary,
             commands::get_settings,
             commands::set_setting,
@@ -135,6 +137,7 @@ pub fn run() {
             commands::share_report,
             commands::contact_action,
             commands::open_source,
+            commands::open_country_source,
             voice::take_voice_link,
         ])
         .run(tauri::generate_context!())

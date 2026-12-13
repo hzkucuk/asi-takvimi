@@ -2,7 +2,7 @@
 // Dil Türkçeyken her şey olduğu gibi döner; en/ar için locales/catalog.*.ts tabloları `kod`a göre bindirilir.
 // Veritabanına hiçbir zaman çevrilmiş metin yazılmaz: doz etiketleri ("1. doz", "Rapel") ve yaş dönemleri
 // Türkçe saklanır, burada yalnızca gösterilirken çevrilir.
-import type { Catalog, CatalogVaccine, Dose } from "./api";
+import type { Catalog, CatalogCountry, CatalogVaccine, Dose } from "./api";
 import { ineligibleReason } from "./family";
 import { bidi, i18n, t } from "./i18n.svelte";
 import catalogAr from "./locales/catalog.ar";
@@ -15,7 +15,18 @@ function table(): CatalogTexts | undefined {
   return TABLES[i18n.lang];
 }
 
+/** Ülke takvimlerinin çevirileri katalogla gelir (`ceviri`); katalog yüklenince kaydedilir. */
+let countryTexts = new Map<string, Partial<Record<"en" | "ar", VaccineText>>>();
+export function registerCatalog(cat: Catalog): void {
+  countryTexts = new Map(cat.asilar.filter((v) => v.ceviri).map((v) => [v.kod, v.ceviri!]));
+}
+
 function vaccineText(code: string): VaccineText | undefined {
+  const lang = i18n.lang;
+  if (lang === "en" || lang === "ar") {
+    const c = countryTexts.get(code)?.[lang];
+    if (c) return c;
+  }
   return (table()?.vaccines as Record<string, VaccineText> | undefined)?.[code];
 }
 
@@ -43,6 +54,30 @@ export function localizeSuggestion(s: { ad: string; not: string }): { ad: string
   return o ? { ad: o.ad, not: bidi(o.not) } : s;
 }
 
+/** Ülke adı geçerli dilde (yoksa Türkçe, o da yoksa kod). */
+export function countryName(c: CatalogCountry | undefined | null): string {
+  if (!c) return "";
+  return c.ulke_ad[i18n.lang] ?? c.ulke_ad.tr ?? c.ulke;
+}
+
+/** Ülkenin katalog bilgisi; yoksa Türkiye. */
+export function countryOf(cat: Catalog | null | undefined, code: string | undefined): CatalogCountry | undefined {
+  return cat?.ulkeler.find((c) => c.ulke === code) ?? cat?.ulkeler[0];
+}
+
+const REGIONS = ["turkiye", "avrupa", "orta_dogu", "asya", "amerika", "okyanusya", "afrika", "dunya"];
+
+/** Seçim listesi: bölge sırasıyla, bölge içinde ada göre (Türkiye en başta). */
+export function groupCountries(list: CatalogCountry[]): { region: string; countries: CatalogCountry[] }[] {
+  const coll = new Intl.Collator(i18n.lang);
+  const rank = (r: string) => (REGIONS.indexOf(r) + 1 || REGIONS.length + 1);
+  const regions = [...new Set(list.map((c) => c.bolge))].sort((a, b) => rank(a) - rank(b));
+  return regions.map((region) => ({
+    region,
+    countries: list.filter((c) => c.bolge === region).sort((a, b) => coll.compare(countryName(a), countryName(b))),
+  }));
+}
+
 /** Katalog kaynak özeti (`kaynak_ozet`). */
 export function sourceSummary(c: Pick<Catalog, "surum" | "kaynak_ozet"> | null | undefined): string {
   if (!c) return "";
@@ -55,8 +90,11 @@ export function doseLabel(label: string): string {
   const m = /^(\d+)\. doz$/.exec(label);
   if (m) return t("dose.nth", { n: +m[1] });
   if (label === "Rapel") return t("dose.booster");
+  const b = /^Rapel (\d+)$/.exec(label);
+  if (b) return t("dose.boosterN", { n: +b[1] });
   if (label === "Ek doz") return t("dose.extra");
   if (label === "Tek doz") return t("dose.single");
+  if (label === "Doğum dozu") return t("dose.birthDose");
   return label;
 }
 
@@ -70,6 +108,16 @@ export function periodLabel(text: string): string {
   if (m) return t("period.monthYears", { n: +m[1], y: +m[2] });
   m = /^(\d+) yaş$/.exec(text);
   if (m) return t("period.years", { n: +m[1] });
+  m = /^(\d+)\. ay$/.exec(text);
+  if (m) return t("period.month", { n: +m[1] });
+  m = /^(\d+)\. hafta$/.exec(text);
+  if (m) return t("period.week", { n: +m[1] });
+  m = /^(\d+)\. gün$/.exec(text);
+  if (m) return t("period.day", { n: +m[1] });
+  m = /^(\d+),5 yaş$/.exec(text);
+  if (m) return t("period.years", { n: i18n.lang === "ar" ? `${m[1]}٫5` : `${m[1]}.5` });
+  m = /^(\d+) yaş \+ (\d+) ay$/.exec(text);
+  if (m) return t("period.yearsMonths", { y: +m[1], m: +m[2] });
   return text;
 }
 

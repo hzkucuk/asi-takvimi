@@ -131,7 +131,24 @@ pub fn vaccine_name(l: Lang, code: &str, fallback: &str) -> String {
 
 /// Aşı kısa adı (kataloğa göre); katalogda yoksa verilen yedek ad.
 pub fn vaccine_short(l: Lang, code: &str, fallback: &str) -> String {
-    raw(l, &format!("vk.{code}")).map(str::to_string).unwrap_or_else(|| fallback.to_string())
+    if let Some(s) = raw(l, &format!("vk.{code}")) {
+        return s.to_string();
+    }
+    // Ülke takvimlerinin çevirisi katalogdadır.
+    let key = match l {
+        Lang::Tr => None,
+        Lang::En => Some("en"),
+        Lang::Ar => Some("ar"),
+    };
+    key.and_then(|k| {
+        crate::calendar::catalog()
+            .asilar
+            .iter()
+            .find(|a| a.kod == code)
+            .and_then(|a| a.ceviri.as_ref()?.get(k))
+            .map(|t| t.kisa_ad.clone())
+    })
+    .unwrap_or_else(|| fallback.to_string())
 }
 
 // ---------- hata iletileri ----------

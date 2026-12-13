@@ -161,7 +161,7 @@ mod tests {
         d
     }
     fn child(c: &mut Connection, name: &str) {
-        let i = ChildInput { name: name.into(), birth_date: "2025-06-15".into(), gender: Some("k".into()), color: 1, photo_path: None };
+        let i = ChildInput { name: name.into(), birth_date: "2025-06-15".into(), gender: Some("k".into()), color: 1, photo_path: None, country: None };
         store::add_child(c, &i, true, today()).unwrap();
     }
 

@@ -1,12 +1,22 @@
 <script lang="ts">
   import { app } from "../lib/state.svelte";
-  import { localizeVaccine, sourceSummary } from "../lib/catalog-i18n";
+  import { countryName, countryOf, localizeVaccine, sourceSummary } from "../lib/catalog-i18n";
+  import CountrySource from "../components/CountrySource.svelte";
   import { lowerLocale, t } from "../lib/i18n.svelte";
   import BottomNav from "../components/BottomNav.svelte";
   import SourceLinks from "../components/SourceLinks.svelte";
 
   let q = $state("");
-  const vaccines = $derived(app.catalog?.asilar ?? []);
+  // Hangi ülkenin takvimi: çocukların ülkeleri (hiç çocuk yoksa Türkiye); seçili çocuğunki önce gelir.
+  const countries = $derived.by(() => {
+    const active = app.children.find((c) => c.id === app.activeChildId)?.country;
+    const set = [...new Set([active, ...app.children.map((c) => c.country)].filter((x): x is string => !!x))];
+    return set.length ? set : ["TR"];
+  });
+  let pickedCountry = $state<string | null>(null);
+  const country = $derived(pickedCountry && countries.includes(pickedCountry) ? pickedCountry : countries[0]);
+  const countryInfo = $derived(countryOf(app.catalog, country));
+  const vaccines = $derived((app.catalog?.asilar ?? []).filter((v) => v.ulke === country));
   const needle = $derived(lowerLocale(q.trim()));
   // Çeviri bindirilmiş metin gösterilir; arama hem çeviride hem Türkçe özgün adlarda (hekimin söylediği) eşleşir.
   const shown = $derived(vaccines.map((v) => ({ v: localizeVaccine(v), orig: v })));
@@ -33,6 +43,13 @@
   </header>
 
   <div class="list">
+    {#if countries.length > 1}
+      <div class="kids" role="group" aria-label={t("guide.countryPick")}>
+        {#each countries as c (c)}
+          <button type="button" class="chip" aria-pressed={c === country} onclick={() => (pickedCountry = c)}>{countryName(countryOf(app.catalog, c))}</button>
+        {/each}
+      </div>
+    {/if}
     <h2 class="subh" aria-live="polite">{t("guide.heading", { count: list.length })}</h2>
     {#each list as { v } (v.kod)}
       <a class="v" href="#/asi/{encodeURIComponent(v.kod)}">
@@ -62,7 +79,7 @@
       {/if}
     {/if}
 
-    {#if !needle}
+    {#if !needle && country === "TR"}
       <!-- Gebelik bilgisi yalnızca Sağlık Bakanlığı Aşı Portalı "Erişkin Aşılama" sayfasından (doğrulandı, 2026-12-04):
            https://asi.saglik.gov.tr/kimlere-asi-yapilir/eriskin-asilama.html
            ("tüm gebelere grip aşısı uygulaması gereklidir", gebeliğin her döneminde, tek doz, her gebelikte tekrar;
@@ -76,15 +93,20 @@
       </div>
     {/if}
 
-    {#if app.catalog}
+    {#if app.catalog && country === "TR"}
       <p class="src">{t("guide.source", { source: sourceSummary(app.catalog) })}</p>
       <SourceLinks links={["schedule", "card", "updates"]} />
+    {:else if countryInfo}
+      <CountrySource country={countryInfo} />
     {/if}
   </div>
   <BottomNav active="rehber" />
 </main>
 
 <style>
+  .kids { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--line-strong); background: var(--card); font-size: 14px; font-weight: 600; }
+  .chip[aria-pressed="true"] { background: var(--primary-solid); border-color: var(--primary-solid); color: var(--on-primary); }
   header { padding: var(--top) calc(20px + env(safe-area-inset-right, 0px)) 12px calc(20px + env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 14px; }
   h1 { font-weight: 800; font-size: 28px; letter-spacing: -0.5px; }
   .search { display: flex; align-items: center; gap: 10px; height: 48px; border-radius: 14px; background: var(--card); border: 1px solid var(--line-strong); padding: 0 14px; color: var(--text-2); }

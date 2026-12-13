@@ -146,6 +146,7 @@
               {#if g.some((d) => d.shifted)}<span class="shn">{t("dose.shifted")}</span>{/if}
             </div>
           </div>
+          {#if i === 0}<p class="lwhy">{t("today.lateWhy")}</p>{/if}
           <div class="lbtns">
             <a class="b1" href={withQuery(router.route, { kaydet: g[0].id })}>{t("today.done")}</a>
             <a class="b2" href={withQuery(router.route, { kaydet: g[0].id, durum: "ertelendi" })}>{t("today.enterDate")}</a>
@@ -236,6 +237,7 @@
   .ltxt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .ltxt b { font-family: var(--font-head); font-weight: 700; font-size: 17px; }
   .ltxt span { font-size: 14px; color: var(--text-2); line-height: 1.4; }
+  .lwhy { margin: 0; font-size: 13px; line-height: 1.5; color: var(--warn-ink); }
   .lbtns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .lbtns a { min-height: 46px; border-radius: 999px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; font-size: 15px; text-decoration: none; padding: 0 8px; }
   .b1 { background: var(--danger-solid); color: var(--on-danger); }

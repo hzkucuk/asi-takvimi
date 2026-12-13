@@ -1,0 +1,368 @@
+{
+ "ulke": "IT",
+ "ulke_ad": {
+  "tr": "İtalya",
+  "en": "Italy",
+  "ar": "إيطاليا"
+ },
+ "bolge": "avrupa",
+ "surum": "2025-04",
+ "kaynak_ozet": "Ulusal Aşı Takvimi (PNPV 2023-2025'e dayalı), ISS EpiCentro 'Calendario vaccinale' sayfası, son güncelleme 24 Nisan 2025. Not: Sağlık Bakanlığı sitesine (salute.gov.it) bot koruması nedeniyle erişilemedi; PNPV'nin 2026'ya uzatıldığı arama sonuçlarında geçiyor ama doğrulanamadı",
+ "kaynak_url": "https://www.epicentro.iss.it/vaccini/calendario",
+ "min_ara_kaynak": "Minimum dozlar arasi sureler (gun): CDC 'Catch-up immunization schedule for children and adolescents' (https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-catch-up.html, 2 Temmuz 2025 tarihli surum). 1 hafta=7 gun, 6 ay=180 gun (takvimde 6 ay 181-184 gundur; 180 secildi ki zamaninda yapilan dozlar yanlislikla 'kaymis' sayilmasin; CDC de 4 gun tolerans taniyor), 3 ay=92 gun. Belirsiz yerlerde uzun olan secildi (KPA rapel: 8 hafta).",
+ "asilar": [
+  {
+   "kod": "IT_ALTILI",
+   "ad": "Altılı karma (DTPa-İPA-HepB-Hib)",
+   "kisa_ad": "Altılı karma",
+   "tam_ad": "DaBT-İPA-Hib-HepB (Difteri, asellüler boğmaca, tetanos, inaktif polio, Hib, Hepatit B) altılı karma aşı",
+   "aciklama": "Tek iğneyle difteri, boğmaca, tetanos, çocuk felci, Hib (menenjit/zatürre yapan bakteri) ve hepatit B'ye karşı korur.",
+   "ceviri": {
+    "en": {
+     "ad": "Hexavalent (DTaP-IPV-Hib-HepB)",
+     "kisa_ad": "6-in-1",
+     "tam_ad": "DTaP-IPV-Hib-HepB (diphtheria, tetanus, acellular pertussis, inactivated polio, Hib, hepatitis B) hexavalent combination vaccine",
+     "aciklama": "One injection protects against diphtheria, whooping cough, tetanus, polio, Hib (a bacterium that causes meningitis and pneumonia) and hepatitis B."
+    },
+    "ar": {
+     "ad": "اللقاح السداسي (DTaP-IPV-Hib-HepB)",
+     "kisa_ad": "اللقاح السداسي",
+     "tam_ad": "اللقاح السداسي المركّب (الدفتيريا والكزاز والسعال الديكي اللاخلوي وشلل الأطفال المعطّل والمستدمية النزلية من النوع ب والتهاب الكبد B)",
+     "aciklama": "حقنة واحدة تحمي من الدفتيريا (الخناق) والسعال الديكي والكزاز وشلل الأطفال والمستدمية النزلية من النوع ب (جرثومة تسبب التهاب السحايا والالتهاب الرئوي) والتهاب الكبد B."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 2,
+     "yas_metin": "2. ay",
+     "min_ara_gun": null,
+     "kaynak_not": "2 ay doldurunca (61. günden)."
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 4,
+     "yas_metin": "4. ay",
+     "min_ara_gun": 28,
+     "min_ara_not": "DTaP 1->2: 4 hafta",
+     "kaynak_not": "4 ay doldurunca (121. günden)."
+    },
+    {
+     "doz": 3,
+     "etiket": "Rapel",
+     "yas_ay": 10,
+     "yas_metin": "10. ay",
+     "min_ara_gun": 28,
+     "min_ara_not": "DTaP 2->3: 4 hafta (CDC alt sınırı; ülke takvimi daha uzun aralık öneriyor olabilir)",
+     "kaynak_not": "10 ay doldurunca (301. günden), PCV ile birlikte."
+    },
+    {
+     "doz": 4,
+     "etiket": "Rapel 2",
+     "yas_ay": 60,
+     "yas_metin": "5 yaş",
+     "min_ara_gun": 180,
+     "min_ara_not": "DTaP 3->4 / 4->5: 6 ay (180 gün)",
+     "kaynak_not": "5 yaşı doldurunca 4. ve son doz (DTaP-IPV/dTaP-IPV)."
+    }
+   ]
+  },
+  {
+   "kod": "IT_KPA",
+   "ad": "Zatürre (Pnömokok)",
+   "kisa_ad": "KPA",
+   "tam_ad": "Konjuge Pnömokok Aşısı (KPA)",
+   "aciklama": "Pnömokok bakterisinin yol açtığı zatürre, menenjit ve kulak enfeksiyonu gibi ağır hastalıklara karşı korur.",
+   "ceviri": {
+    "en": {
+     "ad": "Pneumonia (Pneumococcal)",
+     "kisa_ad": "PCV",
+     "tam_ad": "Pneumococcal conjugate vaccine (PCV)",
+     "aciklama": "Protects against severe diseases caused by pneumococcal bacteria, such as pneumonia, meningitis and ear infections."
+    },
+    "ar": {
+     "ad": "الالتهاب الرئوي (المكورات الرئوية)",
+     "kisa_ad": "PCV",
+     "tam_ad": "لقاح المكورات الرئوية المقترن (PCV)",
+     "aciklama": "يحمي من الأمراض الخطيرة التي تسببها جرثومة المكورات الرئوية، مثل الالتهاب الرئوي والتهاب السحايا والتهاب الأذن."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 2,
+     "yas_metin": "2. ay",
+     "min_ara_gun": null
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 4,
+     "yas_metin": "4. ay",
+     "min_ara_gun": 28,
+     "min_ara_not": "PCV 1->2: 4 hafta (1. doz 1 yaştan önce)"
+    },
+    {
+     "doz": 3,
+     "etiket": "Rapel",
+     "yas_ay": 10,
+     "yas_metin": "10. ay",
+     "min_ara_gun": 56,
+     "min_ara_not": "PCV 2->3: koşula bağlı 4 ya da 8 hafta; temkinli olarak 8 hafta"
+    }
+   ]
+  },
+  {
+   "kod": "IT_MENB",
+   "ad": "Menenjit B (Meningokok B)",
+   "kisa_ad": "Men B",
+   "tam_ad": "Meningokok B Aşısı (MenB)",
+   "aciklama": "B grubu meningokok bakterisinin yol açtığı menenjit ve kan zehirlenmesine karşı korur.",
+   "ceviri": {
+    "en": {
+     "ad": "Meningitis B (Meningococcal B)",
+     "kisa_ad": "MenB",
+     "tam_ad": "Meningococcal group B vaccine (MenB)",
+     "aciklama": "Protects against meningitis and blood poisoning (sepsis) caused by group B meningococcal bacteria."
+    },
+    "ar": {
+     "ad": "التهاب السحايا ب (المكورات السحائية ب)",
+     "kisa_ad": "MenB",
+     "tam_ad": "لقاح المكورات السحائية من المجموعة ب (MenB)",
+     "aciklama": "يحمي من التهاب السحايا وتسمم الدم الناتجَين عن جرثومة المكورات السحائية من المجموعة ب."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 3,
+     "yas_metin": "3. ay",
+     "min_ara_gun": null,
+     "kaynak_not": "3 ay doldurunca (91. günden); 2 aydan itibaren de başlanabilir."
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 5,
+     "yas_metin": "5. ay",
+     "min_ara_gun": null,
+     "kaynak_not": "5 ay doldurunca (151. günden)."
+    },
+    {
+     "doz": 3,
+     "etiket": "Rapel",
+     "yas_ay": 15,
+     "yas_metin": "15. ay",
+     "min_ara_gun": null
+    }
+   ]
+  },
+  {
+   "kod": "IT_ROTA",
+   "ad": "Rotavirüs",
+   "kisa_ad": "Rotavirüs",
+   "tam_ad": "Rotavirüs Aşısı (ağızdan)",
+   "aciklama": "Ağızdan damla olarak verilir; bebeklerde ağır ishale yol açan rotavirüse karşı korur.",
+   "ceviri": {
+    "en": {
+     "ad": "Rotavirus",
+     "kisa_ad": "Rotavirus",
+     "tam_ad": "Rotavirus vaccine (oral)",
+     "aciklama": "Given as drops by mouth; protects against rotavirus, which causes severe diarrhoea in babies."
+    },
+    "ar": {
+     "ad": "فيروس الروتا",
+     "kisa_ad": "الروتا",
+     "tam_ad": "لقاح فيروس الروتا (عن طريق الفم)",
+     "aciklama": "يُعطى على شكل قطرات عن طريق الفم؛ يحمي الرضّع من فيروس الروتا الذي يسبب إسهالاً شديداً."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 1,
+     "yas_metin": "6. hafta",
+     "min_ara_gun": null,
+     "kaynak_not": "6. haftadan itibaren, tüm bebeklere önerilir."
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 2,
+     "yas_metin": "2. ay",
+     "min_ara_gun": 28,
+     "min_ara_not": "Rotavirüs 1->2: 4 hafta",
+     "kaynak_not": "Ürüne göre 2 ya da 3 doz; 24 ya da 32. haftaya kadar tamamlanmalı."
+    }
+   ]
+  },
+  {
+   "kod": "IT_KKKS",
+   "ad": "Kızamık-Kızamıkçık-Kabakulak-Suçiçeği (MPRV)",
+   "kisa_ad": "MPRV",
+   "tam_ad": "KKKS (Kızamık, Kızamıkçık, Kabakulak, Suçiçeği) Aşısı",
+   "aciklama": "Kızamık, kızamıkçık, kabakulak ve suçiçeği hastalıklarına karşı tek aşıyla korur.",
+   "ceviri": {
+    "en": {
+     "ad": "Measles-Mumps-Rubella-Varicella (MMRV)",
+     "kisa_ad": "MMRV",
+     "tam_ad": "MMRV (measles, mumps, rubella, varicella) vaccine",
+     "aciklama": "One vaccine protects against measles, mumps, rubella and chickenpox."
+    },
+    "ar": {
+     "ad": "الحصبة والنكاف والحصبة الألمانية والجديري المائي (MMRV)",
+     "kisa_ad": "MMRV",
+     "tam_ad": "لقاح MMRV (الحصبة والنكاف والحصبة الألمانية والجديري المائي)",
+     "aciklama": "لقاح واحد يحمي من الحصبة والنكاف والحصبة الألمانية والجديري المائي (الحماق)."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 12,
+     "yas_metin": "12. ay",
+     "min_ara_gun": null,
+     "kaynak_not": "KKKS (dörtlü) ya da KKK + ayrı suçiçeği olarak; MenACWY ile birlikte."
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 60,
+     "yas_metin": "5 yaş",
+     "min_ara_gun": 92,
+     "min_ara_not": "MMRV / suçiçeği 1->2: 3 ay (13 yaş altı)"
+    }
+   ]
+  },
+  {
+   "kod": "IT_MENACWY",
+   "ad": "Menenjit ACWY (Meningokok ACWY)",
+   "kisa_ad": "Men ACWY",
+   "tam_ad": "Meningokok ACWY Aşısı (A, C, W, Y grupları)",
+   "aciklama": "A, C, W ve Y grubu meningokok bakterilerinin yol açtığı menenjit ve kan zehirlenmesine karşı korur.",
+   "ceviri": {
+    "en": {
+     "ad": "Meningitis ACWY (Meningococcal ACWY)",
+     "kisa_ad": "MenACWY",
+     "tam_ad": "Meningococcal ACWY vaccine (groups A, C, W, Y)",
+     "aciklama": "Protects against meningitis and blood poisoning (sepsis) caused by group A, C, W and Y meningococcal bacteria."
+    },
+    "ar": {
+     "ad": "التهاب السحايا ACWY (المكورات السحائية)",
+     "kisa_ad": "MenACWY",
+     "tam_ad": "لقاح المكورات السحائية الرباعي (المجموعات A وC وW وY)",
+     "aciklama": "يحمي من التهاب السحايا وتسمم الدم الناتجَين عن جرثومة المكورات السحائية من المجموعات A وC وW وY."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 12,
+     "yas_metin": "12. ay",
+     "min_ara_gun": null
+    },
+    {
+     "doz": 2,
+     "etiket": "Rapel",
+     "yas_ay": 144,
+     "yas_metin": "12 yaş",
+     "min_ara_gun": 56,
+     "min_ara_not": "MenACWY dozları arası: 8 hafta",
+     "kaynak_not": "12 yaşını doldurunca tek doz (daha önce MenC/ACWY yapılmış olsa da)."
+    }
+   ]
+  },
+  {
+   "kod": "IT_HPV",
+   "ad": "HPV (Human Papilloma Virüsü)",
+   "kisa_ad": "HPV",
+   "tam_ad": "HPV (Human Papilloma Virüsü) Aşısı",
+   "aciklama": "Rahim ağzı kanseri ve diğer bazı kanserlerle genital siğillere yol açan HPV virüsüne karşı korur.",
+   "ceviri": {
+    "en": {
+     "ad": "HPV (Human papillomavirus)",
+     "kisa_ad": "HPV",
+     "tam_ad": "HPV (human papillomavirus) vaccine",
+     "aciklama": "Protects against the HPV virus, which causes cervical and some other cancers and genital warts."
+    },
+    "ar": {
+     "ad": "فيروس الورم الحليمي البشري (HPV)",
+     "kisa_ad": "HPV",
+     "tam_ad": "لقاح فيروس الورم الحليمي البشري (HPV)",
+     "aciklama": "يحمي من فيروس الورم الحليمي البشري المسبب لسرطان عنق الرحم وبعض السرطانات الأخرى وثآليل الأعضاء التناسلية."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "1. doz",
+     "yas_ay": 132,
+     "yas_metin": "11 yaş",
+     "min_ara_gun": null,
+     "kaynak_not": "11. yaşı doldurunca kız ve erkek; 0 ve 6. ay (2 doz), 15 yaşından başlayanlarda 3 doz."
+    },
+    {
+     "doz": 2,
+     "etiket": "2. doz",
+     "yas_ay": 138,
+     "yas_metin": "11,5 yaş",
+     "min_ara_gun": 150,
+     "min_ara_not": "HPV 1->2: 5 ay (2 dozluk şema, 15 yaş öncesi başlayan)",
+     "kaynak_not": "1. dozdan 6 ay sonra."
+    }
+   ]
+  },
+  {
+   "kod": "IT_DBTIPA",
+   "ad": "dBT-İPA rapeli (ergen)",
+   "kisa_ad": "dBT-İPA rapel",
+   "tam_ad": "DaBT-İPA (Difteri, asellüler boğmaca, tetanos, inaktif polio) Rapel",
+   "aciklama": "Pekiştirme dozu; difteri, boğmaca, tetanos ve çocuk felcine karşı korumayı tazeler.",
+   "ceviri": {
+    "en": {
+     "ad": "DTaP-IPV (4-in-1 booster)",
+     "kisa_ad": "4-in-1 booster",
+     "tam_ad": "DTaP-IPV (diphtheria, tetanus, acellular pertussis, inactivated polio) booster",
+     "aciklama": "Booster dose that renews protection against diphtheria, whooping cough, tetanus and polio."
+    },
+    "ar": {
+     "ad": "الجرعة المعززة الرباعية (DTaP-IPV)",
+     "kisa_ad": "المعززة الرباعية",
+     "tam_ad": "جرعة معززة رباعية (الدفتيريا والكزاز والسعال الديكي اللاخلوي وشلل الأطفال المعطّل)",
+     "aciklama": "جرعة معززة تجدد الحماية من الدفتيريا والسعال الديكي والكزاز وشلل الأطفال."
+    }
+   },
+   "dozlar": [
+    {
+     "doz": 1,
+     "etiket": "Rapel",
+     "yas_ay": 144,
+     "yas_metin": "12 yaş",
+     "min_ara_gun": null,
+     "kaynak_not": "12 yaşını doldurunca dTaP-IPV (azaltılmış doz) ilk rapel."
+    }
+   ]
+  }
+ ],
+ "ozel_oneriler": [
+  {
+   "ad": "Grip",
+   "not": "Yıllık, Sağlık Bakanlığı genelgesine göre; rutin listeye alınmadı."
+  },
+  {
+   "ad": "Menenjit B (ergen)",
+   "not": "Bölgenin salgın durumuna göre ergenlikte eklenebilir."
+  },
+  {
+   "ad": "Hepatit B (anne HBsAg+)",
+   "not": "Yalnızca hepatit B taşıyıcısı annelerin bebeklerine doğumdan 12-24 saat içinde."
+  }
+ ]
+}

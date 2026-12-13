@@ -188,7 +188,7 @@ pub fn row_fields(conn: &Connection, tbl: &str, id: i64) -> AppResult<Option<(St
     let uid: Option<String> = match tbl {
         "children" => conn
             .query_row(
-                "SELECT c.uid,c.name,c.birth_date,c.gender,c.color,(SELECT uid FROM contacts WHERE id=c.doctor_id)
+                "SELECT c.uid,c.name,c.birth_date,c.gender,c.color,(SELECT uid FROM contacts WHERE id=c.doctor_id),c.country
                  FROM children c WHERE c.id=?1",
                 [id],
                 |r| {
@@ -197,6 +197,11 @@ pub fn row_fields(conn: &Connection, tbl: &str, id: i64) -> AppResult<Option<(St
                     f.insert("gender".into(), opt(r.get::<_, Option<String>>(3)?));
                     f.insert("color".into(), json!(r.get::<_, i64>(4)?));
                     f.insert("doctor_uid".into(), opt(r.get::<_, Option<String>>(5)?));
+                    // Türkiye yazılmaz: eski sürümdeki eş bilinmeyen alanı reddederdi; alan yok = Türkiye.
+                    let country: String = r.get(6)?;
+                    if country != crate::calendar::DEFAULT_COUNTRY {
+                        f.insert("country".into(), json!(country));
+                    }
                     r.get(0)
                 },
             )

@@ -85,6 +85,8 @@ dependencies {
     implementation("com.google.android.material:material:1.12.0")
     // Belge tarayıcı Google Play hizmetlerinde çalışır (uygulamaya ağ izni gerekmez).
     implementation("com.google.android.gms:play-services-mlkit-document-scanner:16.0.0")
+    // Kâğıt kart okuma: gömülü model (indirme yok, telefonda çalışır).
+    implementation("com.google.mlkit:text-recognition:16.0.1")
     implementation("androidx.exifinterface:exifinterface:1.4.1")
     implementation("androidx.lifecycle:lifecycle-process:2.10.0")
     testImplementation("junit:junit:4.13.2")

@@ -3,6 +3,7 @@ import PhotosUI
 import Tauri
 import UIKit
 import UniformTypeIdentifiers
+import Vision
 import VisionKit
 import WebKit
 
@@ -25,6 +26,12 @@ struct PagesOut: Encodable {
 
 struct PathOut: Encodable {
   let path: String
+}
+
+struct OcrArgs: Decodable {
+  let path: String
+  /// Okumadan sonra silinecek kardeş dosya (sayfanın eşitleme kopyası).
+  let remove: String?
 }
 
 struct HtmlPdfArgs: Decodable {
@@ -321,6 +328,51 @@ extension NativePlugin {
     }
   }
 
+  /// Kâğıt aşı kartı: uygulamanın önbelleğindeki JPEG'deki yazıyı telefonda okur (Vision, ağ yok).
+  /// Satırlar sol üst köşeye göre 0..1 konumla döner.
+  @objc public func recognizeText(_ invoke: Invoke) throws {
+    let args = try invoke.parseArgs(OcrArgs.self)
+    let url = URL(fileURLWithPath: args.path).standardizedFileURL.resolvingSymlinksInPath()
+    let dir = AsiCache.media.standardizedFileURL.resolvingSymlinksInPath().path + "/"
+    guard url.path.hasPrefix(dir), FileManager.default.fileExists(atPath: url.path),
+          let img = UIImage(contentsOfFile: url.path), let cg = img.cgImage else {
+      invoke.reject("Dosya bulunamadı")
+      return
+    }
+    DispatchQueue.global(qos: .userInitiated).async {
+      // Kart fotoğrafı yalnız okumak içindir: okuma bitince silinir.
+      defer {
+        try? FileManager.default.removeItem(at: url)
+        if let r = args.remove {
+          let extra = URL(fileURLWithPath: r).standardizedFileURL.resolvingSymlinksInPath()
+          if extra.path.hasPrefix(dir) { try? FileManager.default.removeItem(at: extra) }
+        }
+      }
+      let req = VNRecognizeTextRequest()
+      req.recognitionLevel = .accurate
+      // Tarih ve kısaltmalar (KKK, BCG) sözlükle "düzeltilmesin".
+      req.usesLanguageCorrection = false
+      let wanted = ["tr-TR", "en-US"]
+      if let ok = try? req.supportedRecognitionLanguages() {
+        let langs = wanted.filter { ok.contains($0) }
+        if !langs.isEmpty { req.recognitionLanguages = langs }
+      }
+      let handler = VNImageRequestHandler(cgImage: cg, orientation: CGImagePropertyOrientation(img.imageOrientation), options: [:])
+      do {
+        try handler.perform([req])
+        var lines: [[String: Any]] = []
+        for o in req.results ?? [] {
+          guard let c = o.topCandidates(1).first else { continue }
+          let r = o.boundingBox  // sol alt köken, 0..1
+          lines.append(["text": c.string, "x": r.minX, "y": 1 - r.maxY, "w": r.width, "h": r.height])
+        }
+        invoke.resolve(["lines": lines])
+      } catch {
+        invoke.reject("Yazı okunamadı")
+      }
+    }
+  }
+
   @objc public func pickImage(_ invoke: Invoke) throws {
     DispatchQueue.main.async {
       guard let vc = invoke.presentingViewController() else {
@@ -366,6 +418,22 @@ extension NativePlugin {
       }
       vc.present(activity, animated: true)
       invoke.resolve()
+    }
+  }
+}
+
+extension CGImagePropertyOrientation {
+  init(_ o: UIImage.Orientation) {
+    switch o {
+    case .up: self = .up
+    case .down: self = .down
+    case .left: self = .left
+    case .right: self = .right
+    case .upMirrored: self = .upMirrored
+    case .downMirrored: self = .downMirrored
+    case .leftMirrored: self = .leftMirrored
+    case .rightMirrored: self = .rightMirrored
+    @unknown default: self = .up
     }
   }
 }

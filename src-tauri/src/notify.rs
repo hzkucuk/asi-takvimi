@@ -278,7 +278,9 @@ pub fn plan_with(
             // günde bir; bugün/yarına sabitlenmez. Bu hesap durumsuzdur, yeniden planlayınca kaymaz.
             let gap = (start_day - earliest).num_days().max(0);
             let first_k = ((gap + cfg.overdue_repeat_days - 1) / cfg.overdue_repeat_days).max(1);
-            for k in 0..OVERDUE_MAX_REPEATS {
+            // Her gün seçildiyse bir hafta boyunca; uygulama açıldıkça yeniden planlanır.
+            let repeats = if cfg.overdue_repeat_days == 1 { 7 } else { OVERDUE_MAX_REPEATS };
+            for k in 0..repeats {
                 let day = earliest + Duration::days((first_k + k) * cfg.overdue_repeat_days);
                 let Some(at) = fire_time(day, cfg.hour) else { continue };
                 cands.push(Cand { at, key: (day, child_id, 2), title: title.clone(), body: body.clone() });
@@ -676,6 +678,9 @@ mod tests {
         let c1 = PlanConfig { overdue_repeat_days: 1, ..c };
         let p = plan(&[nd(1, "Defne", "BCG", "1. doz", d(2026, 2, 27))], c1, now(), 48);
         assert_eq!(p[0].at.date_naive(), d(2026, 3, 1));
+        // her gün: bir hafta boyunca her sabah
+        assert_eq!(p.len(), 7);
+        assert_eq!(p[6].at.date_naive(), d(2026, 3, 7));
     }
 
     #[test]

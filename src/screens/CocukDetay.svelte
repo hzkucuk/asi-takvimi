@@ -114,12 +114,16 @@
     </div>
   {:else}
   <div class="list">
+    {#if visible.some((v) => v.items.some((d) => isOverdue(d, app.today)))}
+      <div class="why"><Icon name="info" size={18} stroke={2.2} /><p>{t("detail.lateWhy")}</p></div>
+    {/if}
     {#each visible as { g, items } (g.key)}
       {@const isNext = g.key === nextKey}
       {@const done = allDone(g)}
+      {@const late = g.doses.some((d) => isOverdue(d, app.today))}
       <div class="grp">
         <div class="rail" aria-hidden="true">
-          <span class="dot" class:done class:next={isNext && !done}>
+          <span class="dot" class:done class:next={isNext && !done} class:late>
             {#if done}<Icon name="check" size={13} stroke={3} />{/if}
           </span>
           <span class="line"></span>
@@ -127,9 +131,9 @@
         <div class="gbody">
           <div class="gh">
             <h2>{g.title}</h2>
-            <span class:nextc={isNext}>{formatShort(g.date)}</span>
+            <span class:nextc={isNext && !late} class:latec={late}>{formatShort(g.date)}</span>
           </div>
-          <div class="gcard" class:next={isNext} class:plan={!isNext && !done}>
+          <div class="gcard" class:next={isNext && !late} class:plan={!isNext && !done && !late} class:late>
             {#each items as d (d.id)}
               {@const tg = tag(d, isNext)}
               <a class="it" href={withQuery(router.route, { kaydet: d.id })}>
@@ -155,10 +159,16 @@
       <Icon name="plus" size={18} stroke={2.2} />
       {t("detail.addCustom")}
     </a>
-    <a class="custom" href="#/cocuk/{childId}/enabiz">
-      <Icon name="download" size={18} stroke={2.2} />
-      {t("enabiz.link")}
-    </a>
+    {#if (child?.country ?? "TR") === "TR"}
+      <a class="custom" href="#/cocuk/{childId}/enabiz?kart=1">
+        <Icon name="file" size={18} stroke={2.2} />
+        {t("kart.ocr.link")}
+      </a>
+      <a class="custom" href="#/cocuk/{childId}/enabiz">
+        <Icon name="download" size={18} stroke={2.2} />
+        {t("enabiz.link")}
+      </a>
+    {/if}
   </div>
   {/if}
 </main>
@@ -209,6 +219,12 @@
   .tag.done { color: var(--primary-ink); background: var(--primary-soft); }
   .tag.soon { color: var(--on-primary); background: var(--primary-solid); }
   .tag.plan { color: var(--text-2); background: var(--chip); }
+  .gh .latec { color: var(--warn); font-weight: 600; }
+  .gcard.late { background: var(--warn-soft); border: 1.5px solid var(--warn-line); }
+  .dot.late { background: var(--warn); border-color: var(--warn); }
+  .why { display: flex; gap: 10px; align-items: flex-start; background: var(--warn-soft); border: 1px solid var(--warn-line); border-radius: 14px; padding: 12px 14px; color: var(--warn); }
+  .why p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--warn-ink); }
+  .why :global(svg) { flex-shrink: 0; margin-top: 1px; }
   .tag.late { color: var(--warn); background: var(--warn-soft); border: 1px solid var(--warn-line); }
   .tag.post { color: var(--amber); background: var(--warn-soft); }
   .none { color: var(--text-2); font-size: 14px; padding: 8px 0 24px; }

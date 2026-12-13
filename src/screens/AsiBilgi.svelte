@@ -1,6 +1,7 @@
 <script lang="ts">
   import { app, dosesOf } from "../lib/state.svelte";
-  import { doseLabel, localizeVaccine, periodLabel, sourceSummary } from "../lib/catalog-i18n";
+  import { countryName, countryOf, doseLabel, localizeVaccine, periodLabel, sourceSummary } from "../lib/catalog-i18n";
+  import CountrySource from "../components/CountrySource.svelte";
   import { t } from "../lib/i18n.svelte";
   import { diffDays, formatDayMonth, relativeDays } from "../lib/date";
   import { isOverdue, isPending } from "../lib/schedule";
@@ -19,9 +20,13 @@
 
   // Seçili çocuk: ?cocuk=ID, yoksa uygulamanın seçili çocuğu (renk teması), o da yoksa ilk çocuk.
   const fromQuery = intParam(router.route.query.get("cocuk") ?? undefined);
-  const has = (id: number | null) => id !== null && app.children.some((c) => c.id === id);
+  // Yalnız bu aşının ülkesindeki çocuklar (Türkiye aşısı Almanya'daki çocukta gösterilmez).
+  const ulke = $derived(app.index.vaccines.get(kod)?.ulke ?? "TR");
+  const kids = $derived(app.children.filter((c) => c.country === ulke));
+  const info = $derived(countryOf(app.catalog, ulke));
+  const has = (id: number | null) => id !== null && kids.some((c) => c.id === id);
   let picked = $state<number | null>(has(fromQuery) ? fromQuery : has(app.activeChildId) ? app.activeChildId : null);
-  const childId = $derived(picked ?? app.children[0]?.id ?? null);
+  const childId = $derived(picked ?? kids[0]?.id ?? null);
   const child = $derived(app.children.find((c) => c.id === childId));
   // Seçim uygulamanın rengini de belirler (kız: pembe), Bugün seçicisindeki gibi.
   $effect(() => { if (childId !== null) app.activeChildId = childId; });
@@ -38,15 +43,15 @@
     {:else}
       <div class="top">
         <h1>{vaccine.ad}</h1>
-        <span class="badge">{t("vaccine.badge")}</span>
+        <span class="badge">{ulke === "TR" ? t("vaccine.badge") : t("vaccine.badgeCountry", { country: countryName(info) })}</span>
         <p class="full">{vaccine.tam_ad}</p>
         <p class="lead">{vaccine.aciklama}</p>
       </div>
 
       <section class="card doses">
-        {#if app.children.length > 1}
+        {#if kids.length > 1}
           <div class="kids" role="group" aria-label={t("vaccine.pickChild")}>
-            {#each app.children as c (c.id)}
+            {#each kids as c (c.id)}
               <button type="button" class="chip" aria-pressed={c.id === childId} onclick={() => (picked = c.id)}>{c.name}</button>
             {/each}
           </div>
@@ -56,14 +61,14 @@
           {#if child}
             {#each doses as d (d.id)}
               {@const meta = app.index.doses.get(`${kod}|${d.dose_label}`)}
-              <div class="dz" class:next={nextDose?.id === d.id}>
+              <div class="dz" class:next={nextDose?.id === d.id && !isOverdue(d, app.today)} class:late={isOverdue(d, app.today)}>
                 <span class="lbl" class:nx={nextDose?.id === d.id}>{doseLabel(d.dose_label)}</span>
                 <b>{meta ? periodLabel(meta.yasMetin) : ""}</b>
                 <span class="dt">
                   {#if d.status === "done"}{t("tag.done")}{:else if d.status === "skipped"}{t("tag.skipped")}
                   {:else}{formatDayMonth(d.due_date)} · {relativeDays(diffDays(app.today, d.due_date))}{/if}
                 </span>
-                {#if isOverdue(d, app.today)}<span class="sr-only">{t("vaccine.overdue")}</span>{/if}
+                {#if isOverdue(d, app.today)}<span class="lt">{t("vaccine.overdueTag")}</span>{/if}
                 {#if d.shifted && (d.status === "planned" || d.status === "postponed")}<span class="dt">{t("dose.shifted")}</span>{/if}
               </div>
             {:else}
@@ -78,6 +83,7 @@
             {/each}
           {/if}
         </div>
+        {#if child && doses.some((d) => isOverdue(d, app.today))}<p class="why">{t("detail.lateWhy")}</p>{/if}
         {#if !child}<p class="hint">{t("vaccine.addChildHint")}</p>{/if}
       </section>
 
@@ -88,8 +94,12 @@
         <p>{t("vaccine.warn")}</p>
       </section>
 
-      <p class="src">{t("vaccine.source", { source: sourceSummary(app.catalog) })}</p>
-      <SourceLinks links={["schedule", "card"]} />
+      {#if ulke === "TR"}
+        <p class="src">{t("vaccine.source", { source: sourceSummary(app.catalog) })}</p>
+        <SourceLinks links={["schedule", "card"]} />
+      {:else if info}
+        <CountrySource country={info} />
+      {/if}
     {/if}
   </div>
 
@@ -115,6 +125,10 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
   .dz { border: 1px solid var(--line); border-radius: 14px; padding: 12px 10px; display: flex; flex-direction: column; gap: 4px; }
   .dz.next { border: 1.5px solid var(--primary); }
+  .dz.late { background: var(--warn-soft); border: 1.5px solid var(--warn-line); }
+  .dz.late .lbl { color: var(--warn); }
+  .lt { font-size: 12px; font-weight: 700; color: var(--warn); }
+  .why { font-size: 13px; line-height: 1.5; color: var(--warn-ink); margin: 0; }
   .lbl { font-size: 13px; font-weight: 700; color: var(--text-2); }
   .lbl.nx { color: var(--primary); }
   .dz b { font-family: var(--font-head); font-weight: 800; font-size: 16px; }

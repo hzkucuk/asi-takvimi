@@ -21,6 +21,11 @@ import app.tauri.plugin.Plugin
 import com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions
 import com.google.mlkit.vision.documentscanner.GmsDocumentScanning
 import com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult
+import com.google.android.gms.tasks.Tasks
+import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import app.tauri.plugin.JSArray
 import com.zafersoftware.asitakvimi.media.AsiCache
 import com.zafersoftware.asitakvimi.media.HtmlPdf
 import com.zafersoftware.asitakvimi.media.ImagePipeline
@@ -37,6 +42,13 @@ class CalendarArgs {
     var beginMs: Long = 0
     /** Ertesi günün UTC gece yarısı (ms). */
     var endMs: Long = 0
+}
+
+@InvokeArg
+class OcrArgs {
+    lateinit var path: String
+    /** Okumadan sonra silinecek kardeş dosya (sayfanın eşitleme kopyası). */
+    var remove: String? = null
 }
 
 @InvokeArg
@@ -295,5 +307,53 @@ class CalendarPlugin(private val activity: Activity) : Plugin(activity) {
         } catch (ex: Exception) {
             invoke.reject(ex.message)
         }
+    }
+
+    // ---------- Kâğıt aşı kartı okuma ----------
+
+    /**
+     * Uygulamanın kendi önbelleğindeki (tarayıcı/seçici çıktısı) bir JPEG'deki yazıyı telefonda okur.
+     * Model uygulamayla gelir (ML Kit gömülü), internet kullanılmaz. Satırlar 0..1 aralığında konumla döner.
+     */
+    @Command
+    fun recognizeText(invoke: Invoke) {
+        val args = try { invoke.parseArgs(OcrArgs::class.java) } catch (ex: Exception) { invoke.reject("Geçersiz istek"); return }
+        val ctx = activity.applicationContext
+        val f = File(args.path)
+        val dir = AsiCache.media(ctx).canonicalPath + File.separator
+        if (!f.isFile || !f.canonicalPath.startsWith(dir)) {
+            invoke.reject("Dosya bulunamadı")
+            return
+        }
+        Thread {
+            val rec = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+            try {
+                val img = InputImage.fromFilePath(ctx, Uri.fromFile(f))
+                val w = img.width.toDouble().coerceAtLeast(1.0)
+                val h = img.height.toDouble().coerceAtLeast(1.0)
+                val text = Tasks.await(rec.process(img))
+                val lines = JSArray()
+                for (b in text.textBlocks) for (l in b.lines) {
+                    val r = l.boundingBox ?: continue
+                    val o = JSObject()
+                    o.put("text", l.text)
+                    o.put("x", r.left / w)
+                    o.put("y", r.top / h)
+                    o.put("w", r.width() / w)
+                    o.put("h", r.height() / h)
+                    lines.put(o)
+                }
+                val out = JSObject()
+                out.put("lines", lines)
+                invoke.resolve(out)
+            } catch (ex: Exception) {
+                invoke.reject("Yazı okunamadı")
+            } finally {
+                rec.close()
+                // Kart fotoğrafı yalnız okumak içindir: hemen silinir.
+                f.delete()
+                args.remove?.let { File(it) }?.takeIf { it.canonicalPath.startsWith(dir) }?.delete()
+            }
+        }.start()
     }
 }

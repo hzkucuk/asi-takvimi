@@ -69,6 +69,21 @@ pub fn open_source<R: tauri::Runtime>(app: &tauri::AppHandle<R>, link: SourceLin
     })
 }
 
+/// Ülke takviminin resmî kaynağını açar. Adres gömülü katalogdan gelir (dışarıdan adres alınmaz).
+pub fn open_country_source<R: tauri::Runtime>(app: &tauri::AppHandle<R>, country: &str) -> AppResult<()> {
+    use tauri_plugin_opener::OpenerExt;
+    let c = crate::calendar::catalog()
+        .country(country)
+        .ok_or_else(|| AppError::validation("Bu ülkenin aşı takvimi uygulamada yok."))?;
+    if !c.kaynak_url.starts_with("https://") {
+        return Err(AppError::internal("kaynak adresi https değil"));
+    }
+    app.opener().open_url(&c.kaynak_url, None::<&str>).map_err(|e| {
+        crate::gunluk::warn(&format!("ülke kaynağı açılamadı: {e}"));
+        AppError::validation("Bağlantı açılamadı.")
+    })
+}
+
 fn enc(s: &str) -> String {
     utf8_percent_encode(s, COMPONENT).to_string()
 }

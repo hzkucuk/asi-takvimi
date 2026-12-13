@@ -2,7 +2,7 @@
 // bu yüzden satır içi CSS burada serbesttir (uygulamanın CSP'si geçerli değildir). Kullanıcıdan gelen
 // BÜTÜN metinler escapeHtml'den geçer.
 import type { Catalog, Child, Dose } from "./api";
-import { doseLabel, doseVaccineName, sourceSummary } from "./catalog-i18n";
+import { countryName, countryOf, doseLabel, doseVaccineName, sourceSummary } from "./catalog-i18n";
 import { formatLong, formatShort } from "./date";
 import { i18n, stripBidi, t } from "./i18n.svelte";
 
@@ -85,7 +85,11 @@ export function buildCardModel(child: Child, doses: Dose[], catalog: Catalog | n
     customTitle: t("kart.custom"),
     customRows: sorted.filter((d) => d.is_custom).map(row),
     generated: stripBidi(t("kart.generated", { date: formatLong(today) })),
-    source: stripBidi(t("kart.source", { source: sourceSummary(catalog) })),
+    source: stripBidi(
+      (child.country ?? "TR") === "TR"
+        ? t("kart.source", { source: sourceSummary(catalog) })
+        : t("kart.source", { source: `${countryName(countryOf(catalog, child.country))} (${countryOf(catalog, child.country)?.surum ?? ""})` }),
+    ),
     disclaimer: stripBidi(t("kart.disclaimer")),
   };
 }
